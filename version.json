@@ -1,5 +1,5 @@
 {
-  "version": "4.3.0",
-  "build": 430,
-  "notes": "Sửa triệt để lỗi đơ khi bấm Phân tích triều (cache triều O(1), bỏ vòng lặp lồng, bộ nhớ đệm Pareto); tự xóa ô nhập ngay sau khi nạp tàu; AI suy diễn đa chuyến khi vượt sức chở sà lan (tranh thủ nước lớn về bến lấy nước máy 5g / nước giếng 3g khi gấp); thêm tùy chọn tính quãng đường về bến trong Cấu hình."
+  "version": "4.4.0",
+  "build": 440,
+  "notes": "Ưu tiên rời bến đúng đầu con nước ròng & quay về lúc nước lớn mạnh để tiết kiệm tối đa nhiên liệu (~2.7 ga, 11.5 km/h, 0.65 L/km khi xuôi mạnh); đồng bộ danh bạ 48 điểm (Cảng, Phao, Khu neo) trên 8 nhánh sông kèm bộ lọc & nhận diện từ khóa chống nhầm."
 }
