@@ -1,5 +1,5 @@
 {
-  "version": "4.6.0",
-  "build": 460,
-  "notes": "Tối ưu giao diện Báo Giá gọn gàng dễ thao tác hơn (chỉnh giá nhanh −5k/+5k, 2 nút Copy nổi bật); tự động đồng bộ chi phí CAT 5 trạm cố định theo tuyến (Đồng Nai 100k, Trạm 6 200k, Trạm SG 200k, Trạm 1 Soài Rạp/Bờ Băng 200k, Trạm 5 qua Cầu Phước Khánh 200k — mỗi chuyến 330m³ chỉ gặp mỗi trạm 1 lần) và loại bỏ hoàn toàn tick Công an."
+  "version": "4.7.0",
+  "build": 470,
+  "notes": "Khi tắt tick quay về Bến ĐN và hầm còn nước (>0 m³), mặc định sà lan chạy về Cảng Rau Quả (K16 — 16,9 km) đậu chờ và luôn chờ đi 100% xuôi nước (0 km ngược nước); bổ sung Cảng Rau Quả (K16) thành điểm riêng (50 điểm) và tự đồng bộ CAT Trạm SG."
 }
