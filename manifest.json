@@ -1,0 +1,8 @@
+{
+  "name": "AI Điều Độ & Báo Giá Sà Lan",
+  "short_name": "Điều Độ Sà Lan",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120"
+}
