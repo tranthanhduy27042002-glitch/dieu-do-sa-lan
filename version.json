@@ -1,5 +1,5 @@
 {
-  "version": "4.2.0",
-  "build": 420,
-  "notes": "Thay khung Mốc triều trong Lịch trình chi tiết bằng Biểu đồ thủy triều 24h thu phóng gọn gàng (pinch 2 ngón / kéo ngang / + / − / 🎯), hiển thị giờ đi–về và đánh dấu trực tiếp các đoạn chạy xuôi, chạy ngược, dừng chờ con nước và cập bơm tàu."
+  "version": "4.3.0",
+  "build": 430,
+  "notes": "Sửa triệt để lỗi đơ khi bấm Phân tích triều (cache triều O(1), bỏ vòng lặp lồng, bộ nhớ đệm Pareto); tự xóa ô nhập ngay sau khi nạp tàu; AI suy diễn đa chuyến khi vượt sức chở sà lan (tranh thủ nước lớn về bến lấy nước máy 5g / nước giếng 3g khi gấp); thêm tùy chọn tính quãng đường về bến trong Cấu hình."
 }
