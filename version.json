@@ -1,6 +1,5 @@
 {
-  "version": "3.8.0",
-  "build": 380,
-  "updated_at": "2026-12-19",
-  "notes": "Đồng bộ trực tiếp tide_data.json v7.1.2 (Cubic Hermite), sửa lỗi đứng đồng hồ, hỗ trợ cập nhật OTA."
+  "version": "3.8.1",
+  "build": 381,
+  "notes": "Thêm Cảng Vĩnh Hưng (đối diện B20NR), khôi phục đủ các nút AI, sửa lỗi đếm 3 tàu thành 4 tàu và xóa ví dụ tên tàu."
 }
