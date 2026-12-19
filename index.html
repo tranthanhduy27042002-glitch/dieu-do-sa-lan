@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AI Điều Độ & Báo Giá Sà Lan v3.8.1</title>
+<title>AI Điều Độ & Báo Giá Sà Lan v3.8.2</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
@@ -107,7 +107,7 @@ textarea{min-height:96px;resize:vertical}
 <body>
 
 <header class="app-header">
-  <div class="brand">⚓ Điều Độ Sà Lan <span style="font-size:11px;color:var(--muted);font-weight:600">v3.8.1</span></div>
+  <div class="brand">⚓ Điều Độ Sà Lan <span style="font-size:11px;color:var(--muted);font-weight:600">v3.8.2</span></div>
   <div id="liveClock" class="clock-pill">🕒 --/-- • --:--</div>
   <div id="tideSyncBadge" class="status-pill">• v7.1.2</div>
 </header>
@@ -182,7 +182,7 @@ textarea{min-height:96px;resize:vertical}
     <div class="card">
       <div class="card-head">
         <span class="card-title">3. AI Điều độ tối ưu (Top 3)</span>
-        <span class="badge badge-purple">PARETO v3.8.1</span>
+        <span class="badge badge-purple">PARETO v3.8.2</span>
       </div>
       <div class="btn-row-3">
         <button type="button" class="btn btn-purple btn-xs" data-action="ai-optimize">🤖 Chạy lại AI</button>
@@ -221,7 +221,10 @@ textarea{min-height:96px;resize:vertical}
     <div class="card">
       <div class="card-head">
         <span class="card-title">Danh sách tàu trong chuyến</span>
-        <button type="button" class="btn btn-green btn-sm" data-action="add-ship">➕ Thêm tàu</button>
+        <div class="head-tools">
+          <button type="button" class="btn btn-danger btn-sm" data-action="clear-ships">🗑️ Xóa hết</button>
+          <button type="button" class="btn btn-green btn-sm" data-action="add-ship">➕ Thêm tàu</button>
+        </div>
       </div>
       <div id="shipEditorList"></div>
     </div>
@@ -277,7 +280,7 @@ textarea{min-height:96px;resize:vertical}
     <div class="card">
       <div class="card-head">
         <span class="card-title">Cập nhật OTA & Đồng bộ GitHub</span>
-        <span class="badge badge-green">v3.8.1</span>
+        <span class="badge badge-green">v3.8.2</span>
       </div>
       <div class="field">
         <label>Link file tide_data.json (GitHub Raw)</label>
@@ -347,8 +350,8 @@ textarea{min-height:96px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "3.8.1";
-  var APP_BUILD = 381;
+  var APP_VERSION = "3.8.2";
+  var APP_BUILD = 382;
   var STORAGE_KEY = "barge_ai_v380_state";
   var TIDE_CACHE_KEY = "barge_ai_v380_tide_cache";
 
@@ -367,7 +370,7 @@ textarea{min-height:96px;resize:vertical}
     { id:"ben_dn", name:"Bến nước Đồng Nai (Bảo Minh Thịnh)", branch:"Đồng Nai", km:0.0, station:"dongnai", kw:["ben dong nai","bao minh thinh"] },
     { id:"cat_lai", name:"Cảng Cát Lái / Tân Cảng", branch:"Đồng Nai", km:4.5, station:"dongnai", kw:["cat lai","tan cang"] },
     { id:"spitc", name:"Cảng SP-ITC", branch:"Đồng Nai", km:6.8, station:"dongnai", kw:["spitc","sp-itc","itc"] },
-    { id:"phu_huu", name:"Cảng Phú Hữu", branch:"Đồng Nai", km:7.4, station:"dongnai", kw:["phu huu","xi mang phu huu"] },
+    { id:"phu_huu", name:"Cảng Phú Hữu", branch:"Đồng Nai", km:7.4, station:"dongnai", kw:["phu huu","xi mang phu huu","xm phu huu"] },
     { id:"mui_den_do", name:"Mũi Đèn Đỏ", branch:"Sài Gòn", km:9.5, station:"saigon", kw:["mui den do"] },
     { id:"cau_phu_my", name:"Cầu Phú Mỹ / Bến Nghé", branch:"Sài Gòn", km:11.2, station:"saigon", kw:["cau phu my","ben nghe","vict"] },
     { id:"tan_thuan_2", name:"Cảng Tân Thuận 2", branch:"Sài Gòn", km:13.0, station:"saigon", kw:["tan thuan","tt2"] },
@@ -375,7 +378,7 @@ textarea{min-height:96px;resize:vertical}
     { id:"k13", name:"Cảng K13", branch:"Sài Gòn", km:14.6, station:"saigon", kw:["k13","k 13"] },
     { id:"k15", name:"Cảng K15", branch:"Sài Gòn", km:15.1, station:"saigon", kw:["k15","k 15"] },
     { id:"k17", name:"Cảng K17", branch:"Sài Gòn", km:15.6, station:"saigon", kw:["k17","k 17"] },
-    { id:"phao_dt", name:"Phao Đường Thủy 3 (SOWATCO-ĐT1..3)", branch:"Nhà Bè", km:12.6, station:"saigon", kw:["duong thuy","dt3","dt 3","sowatco"] },
+    { id:"phao_dt", name:"Phao Đường Thủy 3 (SOWATCO-ĐT1..3)", branch:"Nhà Bè", km:12.6, station:"saigon", kw:["duong thuy","dt3","dt 3","dt1","dt2","sowatco"] },
     { id:"phao_pl", name:"Phao Phước Long (PL03-05, NB01-02)", branch:"Nhà Bè", km:13.8, station:"saigon", kw:["phuoc long","pl03","pl04","pl05","nb01","nb02"] },
     { id:"bvp3", name:"Phao BVP3 / BP5 Hải An", branch:"Nhà Bè", km:14.8, station:"saigon", kw:["bvp3","bp5","hai an"] },
     { id:"bp8", name:"Phao BP8 Hưng Thái", branch:"Nhà Bè", km:15.4, station:"saigon", kw:["bp8","hung thai"] },
@@ -394,6 +397,8 @@ textarea{min-height:96px;resize:vertical}
     { id:"vung_tau", name:"Khu neo Vũng Tàu", branch:"Vũng Tàu", km:62.0, station:"cangio", kw:["vung tau"] }
   ];
 
+  var UNKNOWN_PORT = { id:"unknown", name:"⚠️ Chưa rõ cảng (bấm đổi)", branch:"Chưa rõ", km:15.0, station:"saigon", kw:[] };
+
   var DEFAULT_CONFIG = {
     cap: 330, speed: 10, pumpRate: 60, pumpFuel: 20, runFuel: 1.0,
     fuelPrice: 20500, waterPrice: 65000,
@@ -402,6 +407,7 @@ textarea{min-height:96px;resize:vertical}
   };
 
   var state = {
+    schemaBuild: APP_BUILD,
     tab: "ai",
     station: "saigon",
     depDate: "",
@@ -409,6 +415,7 @@ textarea{min-height:96px;resize:vertical}
     selectedPlanIdx: 0,
     showAnalysis: false,
     showAiConfig: false,
+    lastParsedInput: "",
     ships: [],
     config: Object.assign({}, DEFAULT_CONFIG),
     editingPortShipIdx: -1
@@ -443,7 +450,7 @@ textarea{min-height:96px;resize:vertical}
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(el._t);
-    el._t = setTimeout(function(){ el.classList.remove("show"); }, 2500);
+    el._t = setTimeout(function(){ el.classList.remove("show"); }, 2600);
   }
   function copyText(text, okMsg){
     if(window.AndroidBridge && typeof window.AndroidBridge.copyText === "function"){
@@ -475,32 +482,80 @@ textarea{min-height:96px;resize:vertical}
   function stripAccent(str){
     return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
   }
-  function getPort(id){
+  function getPort(id, rawLabel){
     for(var i=0;i<PORTS.length;i++) if(PORTS[i].id === id) return PORTS[i];
-    return PORTS[11];
+    if(rawLabel){
+      return { id:"unknown", name:"⚠️ " + rawLabel + " (chưa có trong danh bạ)", branch:"Chưa rõ", km:15.0, station:"saigon", kw:[] };
+    }
+    return UNKNOWN_PORT;
   }
-  function shortPortName(port){
-    return (port && port.name ? port.name.split("(")[0].trim() : "Chưa rõ");
+  function shortPortName(port, ship){
+    if(ship && ship.portId === "unknown"){
+      return ship.portRaw ? ("⚠️ " + ship.portRaw) : "⚠️ Chưa rõ cảng";
+    }
+    return (port && port.name ? port.name.split("(")[0].trim() : "⚠️ Chưa rõ cảng");
   }
   function saveState(){
+    state.schemaBuild = APP_BUILD;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
   }
+
+  /* ===== TỰ ĐỘNG DỌN DỮ LIỆU LỖI CŨ TỪ v3.8.0 / v3.8.1 ===== */
+  function migrateLegacyShips(ships, oldBuild){
+    if(!Array.isArray(ships) || !ships.length) return [];
+    if(oldBuild >= APP_BUILD) return ships;
+
+    // Nếu phát hiện có tàu ảo "Tàu mới" (80m³, phao_dt) từ lỗi đọc dòng ngày của bản v3.8.0 -> xóa sạch tàu ảo
+    // Đồng thời dọn ghi chú từng bị dính vào tên tàu cũ
+    var noteSplitRe = /\s+(?:k[ýy]\s+\d+\s*receipt|s[áa]ng\s+mai|t[ốo]i\s+mai|chi[ềe]u\s+mai|c[ấa]p\s+s[ớo]m|c[ấa]p\s+t[ốo]i|g[ấa]p\b)/i;
+    var cleaned = [];
+    for(var i=0;i<ships.length;i++){
+      var s = Object.assign({}, ships[i]);
+      var nm = (s.name || "").trim();
+      var nmNorm = stripAccent(nm);
+      if((nmNorm === "tau moi" || nmNorm === "tau moi 1") && Number(s.vol) === 80 && s.portId === "phao_dt" && !s.note){
+        continue; // Loại bỏ tàu ảo sinh ra từ dòng ngày "20/12" ở v3.8.0
+      }
+      var mNote = nm.match(noteSplitRe);
+      if(mNote && mNote.index > 1){
+        var extractedNote = nm.slice(mNote.index).trim();
+        s.name = nm.slice(0, mNote.index).replace(/[\-–,:;.\s]+$/, "").trim();
+        s.note = s.note ? (s.note + " | " + extractedNote) : extractedNote;
+        var nNorm = stripAccent(s.note);
+        if(/cap som|gap|khan|uu tien|som nhe|dau ngay|sang som/.test(nNorm)){
+          s.urgent = true;
+          s.timePref = "early";
+        } else if(/toi mai|toi nay|buoi toi|cap toi/.test(nNorm)){
+          s.timePref = "late";
+        }
+      }
+      cleaned.push(s);
+    }
+    return cleaned;
+  }
+
   function loadState(){
+    var migrated = false;
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if(raw){
         var obj = JSON.parse(raw);
         if(obj && typeof obj === "object"){
-          state.ships = Array.isArray(obj.ships) ? obj.ships : [];
+          var oldBuild = Number(obj.schemaBuild) || 380;
+          var oldShips = Array.isArray(obj.ships) ? obj.ships : [];
+          state.ships = migrateLegacyShips(oldShips, oldBuild);
+          if(oldBuild < APP_BUILD && oldShips.length !== state.ships.length) migrated = true;
           state.station = obj.station || "saigon";
           state.depDate = obj.depDate || isoDate(new Date());
           state.depTime = obj.depTime || "06:00";
           state.selectedPlanIdx = typeof obj.selectedPlanIdx === "number" ? obj.selectedPlanIdx : 0;
+          state.lastParsedInput = obj.lastParsedInput || "";
           state.config = Object.assign({}, DEFAULT_CONFIG, obj.config || {});
         }
       }
     } catch(e){}
     if(!state.depDate) state.depDate = isoDate(new Date());
+    if(migrated) saveState();
   }
   function loadTideCache(){
     try {
@@ -593,41 +648,135 @@ textarea{min-height:96px;resize:vertical}
       });
   }
 
-  /* ===== BÓC TÁCH TIN NHẮN CHUẨN v3.8.1 ===== */
+  /* ===== BỘ ĐỌC TÊN TÀU & VỊ TRÍ THÔNG MINH v3.8.2 ===== */
   function detectPortMatch(text){
-    var norm = stripAccent(text).replace(/\bp\.\s*/g, "phao ");
+    var norm = stripAccent(text)
+      .replace(/\bp\.\s*/g, "phao ")
+      .replace(/\bc\.\s*/g, "cang ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if(!norm) return { id: "unknown", matched: false };
+
+    // Ưu tiên khớp từ khóa dài nhất trước để tránh nhầm tên ngắn
+    var bestId = "unknown", bestLen = 0;
     for(var i=0;i<PORTS.length;i++){
       var kws = PORTS[i].kw;
       for(var j=0;j<kws.length;j++){
-        if(norm.indexOf(kws[j]) !== -1) return { id: PORTS[i].id, matched: true };
+        if(norm.indexOf(kws[j]) !== -1 && kws[j].length > bestLen){
+          bestId = PORTS[i].id;
+          bestLen = kws[j].length;
+        }
       }
     }
-    return { id: "phao_dt", matched: false };
+    return bestId !== "unknown" ? { id: bestId, matched: true } : { id: "unknown", matched: false };
   }
 
   function cleanShipNameStrict(raw){
     var s = (raw || "").replace(/\b\d{1,2}[\/.-]\d{1,2}(?:[\/.-]\d{2,4})?\b/g, " ");
-    s = s.replace(/^[#\-\*\•\+\d\.\)\s\/:>]+/, "").replace(/[\-–,:;\s]+$/, "").replace(/\s+/g, " ").trim();
+    // Gỡ ký tự đánh dấu đầu dòng (*, -, +, •, số thứ tự) và tiền tố "Tàu:" / "Tàu " / "MV "
+    s = s.replace(/^[\s#\-\*\•\+▶👉>]+/, "");
+    s = s.replace(/^\d{1,2}[\.\)\-:]\s*/, "");
+    s = s.replace(/^(?:t[àa]u\s*[:\-–]?|m\/?v\s+|m\/?t\s+)\s*/i, "");
+    s = s.replace(/[\-–,:;.\s]+$/, "").replace(/\s+/g, " ").trim();
     return s;
   }
 
-  function parseMessages(append){
+  function extractShipFromLine(line, curDate, idx){
+    var volUnitRegex = /(\d+(?:[.,]\d+)?)\s*(?:m3|m³|mt|t[ấa]n|kh[ốo]i)\b/i;
+    var volDashRegex = /[-–]\s*(\d{2,3})\s*(?:\)|$)/;
+
+    var vm = line.match(volUnitRegex) || line.match(volDashRegex);
+    if(!vm) return null;
+
+    var vol = Math.round(parseFloat(vm[1].replace(",", ".")));
+    if(isNaN(vol) || vol < 5 || vol > 500) return null;
+
+    var cleanLine = line.replace(/^[\s#\-\*\•\+▶👉>]+/, "").replace(/^\d{1,2}[\.\)\-:]\s*/, "").trim();
+    var name = "";
+    var portRaw = "";
+    var note = "";
+
+    // Tìm cặp ngoặc (...) chứa khối lượng (xử lý tốt dòng có nhiều cặp ngoặc)
+    var parenRe = /\(([^)]+)\)/g;
+    var targetParen = null, m;
+    while((m = parenRe.exec(cleanLine)) !== null){
+      if(volUnitRegex.test(m[1]) || volDashRegex.test(m[1])){
+        targetParen = m;
+        break;
+      }
+    }
+
+    if(targetParen){
+      var before = cleanLine.slice(0, targetParen.index).trim();
+      var inside = targetParen[1].trim();
+      var after = cleanLine.slice(targetParen.index + targetParen[0].length).trim();
+
+      name = cleanShipNameStrict(before);
+      portRaw = inside
+        .replace(volUnitRegex, "")
+        .replace(volDashRegex, "")
+        .replace(/^[\s\-–,:;]+|[\s\-–,:;]+$/g, "")
+        .trim();
+      note = after.replace(/^[\s\-–,:;.]+/, "").trim();
+    } else {
+      // Dạng không ngoặc: TÊN TÀU - Cảng - 80mt ghi chú
+      var volPos = cleanLine.search(volUnitRegex);
+      if(volPos === -1) volPos = cleanLine.search(volDashRegex);
+      var matchedStr = vm[0];
+      var leftPart = cleanLine.slice(0, volPos).trim();
+      var rightPart = cleanLine.slice(volPos + matchedStr.length).trim();
+
+      var segs = leftPart.split(/\s*[-–|\/]\s*/).map(function(p){ return p.trim(); }).filter(Boolean);
+      name = cleanShipNameStrict(segs[0] || "");
+      portRaw = segs.slice(1).join(" - ").trim();
+      note = rightPart.replace(/^[\s\-–,:;.]+/, "").trim();
+    }
+
+    if(!name || name.length < 2) return null;
+    // Chặn các dòng rác toàn số hoặc toàn từ khóa ngày tháng
+    if(/^\d+$/.test(name)) return null;
+
+    var pm = detectPortMatch(portRaw);
+    if(!pm.matched && !portRaw) pm = detectPortMatch(cleanLine);
+
+    var noteNorm = stripAccent(note);
+    var isEarly = /cap som|gap|khan|uu tien|som nhe|dau ngay|sang som|sang mai/.test(noteNorm);
+    var isLate = /toi mai|toi nay|buoi toi|chieu mu|cuoi ngay|cap toi/.test(noteNorm);
+
+    return {
+      id: "s_" + Date.now() + "_" + idx,
+      name: name,
+      vol: vol,
+      portId: pm.id,
+      portRaw: portRaw,
+      portUnmatched: !pm.matched,
+      date: curDate,
+      note: note,
+      etd: "",
+      urgent: isEarly,
+      timePref: isEarly ? "early" : (isLate ? "late" : ""),
+      done: false
+    };
+  }
+
+  function parseMessages(append, silentToast){
     var txt = (document.getElementById("msgInput").value || "").trim();
-    if(!txt){ showToast("Vui lòng dán tin nhắn đặt tàu trước"); return; }
+    if(!txt){
+      if(!silentToast) showToast("Vui lòng dán tin nhắn đặt tàu trước");
+      return false;
+    }
 
     var lines = txt.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean);
     var curDate = state.depDate || isoDate(new Date());
     var yearNow = new Date().getFullYear();
     var parsed = [];
 
-    var volUnitRegex = /(\d+(?:[.,]\d+)?)\s*(?:m3|m³|mt|tan|tấn|khoi|khối)\b/i;
-    var volDashRegex = /[-–]\s*(\d{2,3})\s*(?:\)|$)/;
     var dateOnlyRegex = /^(?:ng[àa]y|l[ịi]ch|k[ếe]\s*ho[ạa]ch|ds|danh\s*s[áa]ch)?\s*(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\s*[:\-–]*$/i;
 
     for(var i=0;i<lines.length;i++){
       var line = lines[i];
 
-      // 1. Dòng chỉ chứa ngày tháng/tiêu đề -> cập nhật ngày và bỏ qua (chặn sinh tàu ảo)
+      // 1. Dòng tiêu đề ngày (VD: "20/12") -> cập nhật ngày, tuyệt đối không tạo tàu ảo
       var dOnly = line.match(dateOnlyRegex);
       if(dOnly){
         var dd = parseInt(dOnly[1],10), mm = parseInt(dOnly[2],10);
@@ -647,72 +796,43 @@ textarea{min-height:96px;resize:vertical}
         }
       }
 
-      // 2. Bắt buộc có khối lượng hợp lệ mới tạo tàu (chặn đọc sai 3 thành 4)
-      var vm = line.match(volUnitRegex) || line.match(volDashRegex);
-      if(!vm) continue;
-
-      var vol = Math.round(parseFloat(vm[1].replace(",", ".")));
-      if(isNaN(vol) || vol < 5 || vol > 500) continue;
-
-      var cleanLine = line.replace(/^[#\-\*\•\+\d\.\)\s]+/, "").trim();
-      var name = "";
-      var portSearchText = "";
-      var note = "";
-
-      // Tách dạng: TÊN TÀU (Vị trí - 80mt) ghi chú ngoài ngoặc
-      var parenMatch = cleanLine.match(/^([^(]+?)\s*\(([^)]+)\)(.*)$/);
-      if(parenMatch){
-        name = cleanShipNameStrict(parenMatch[1]);
-        portSearchText = parenMatch[2];
-        note = (parenMatch[3] || "").replace(/^[\s\-–,:;.]+/, "").trim();
-      } else {
-        var noVol = cleanLine.replace(volUnitRegex, " ").replace(volDashRegex, " ");
-        var parts = noVol.split(/\s*[-–|]\s*/).map(function(p){ return p.trim(); }).filter(Boolean);
-        name = cleanShipNameStrict(parts[0] || "");
-        portSearchText = parts[1] || cleanLine;
-        note = parts.slice(2).join(" - ").trim();
+      var ship = extractShipFromLine(line, curDate, i);
+      if(ship){
+        parsed.push(ship);
+      } else if(parsed.length > 0 && !/^[\*\-•+]/.test(line)){
+        // Nếu là dòng ghi chú xuống hàng nối tiếp của tàu ngay phía trên -> gộp vào ghi chú tàu đó
+        var prev = parsed[parsed.length - 1];
+        prev.note = prev.note ? (prev.note + " " + line) : line;
+        var nNorm = stripAccent(prev.note);
+        if(/cap som|gap|khan|uu tien|som nhe|dau ngay|sang som|sang mai/.test(nNorm)){
+          prev.urgent = true;
+          prev.timePref = "early";
+        } else if(/toi mai|toi nay|buoi toi|cap toi/.test(nNorm) && !prev.urgent){
+          prev.timePref = "late";
+        }
       }
-
-      if(!name || name.length < 2) continue;
-
-      var pm = detectPortMatch(portSearchText);
-      if(!pm.matched) pm = detectPortMatch(cleanLine);
-
-      var noteNorm = stripAccent(note);
-      var isEarly = /cap som|gap|khan|uu tien|som nhe|dau ngay|sang som/.test(noteNorm);
-      var isLate = /toi mai|toi nay|buoi toi|chieu mu|cuoi ngay|cap toi/.test(noteNorm);
-
-      parsed.push({
-        id: "s_" + Date.now() + "_" + i,
-        name: name,
-        vol: vol,
-        portId: pm.id,
-        portUnmatched: !pm.matched,
-        date: curDate,
-        note: note,
-        etd: "",
-        urgent: isEarly,
-        timePref: isEarly ? "early" : (isLate ? "late" : ""),
-        done: false
-      });
     }
 
     if(!parsed.length){
-      showToast("Không nhận diện được tàu nào (cần có tên tàu và khối lượng mt/m³)");
-      return;
+      if(!silentToast) showToast("Không nhận diện được tàu nào (cần có tên tàu và khối lượng mt/m³)");
+      return false;
     }
 
     state.ships = append ? state.ships.concat(parsed) : parsed;
+    state.lastParsedInput = txt;
     state.selectedPlanIdx = 0;
     saveState();
     renderAll();
 
-    var unmatchedCount = parsed.filter(function(s){ return s.portUnmatched; }).length;
-    if(unmatchedCount > 0){
-      showToast("✓ Đã nạp " + parsed.length + " tàu (" + unmatchedCount + " vị trí cần kiểm tra lại)");
-    } else {
-      showToast("✓ Đã nạp chuẩn " + parsed.length + " tàu vào lịch cấp");
+    if(!silentToast){
+      var unmatchedCount = parsed.filter(function(s){ return s.portUnmatched; }).length;
+      if(unmatchedCount > 0){
+        showToast("✓ Đã nạp " + parsed.length + " tàu (" + unmatchedCount + " vị trí chưa có trong danh bạ)");
+      } else {
+        showToast("✓ Đã nạp chuẩn " + parsed.length + " tàu (" + parsed.reduce(function(a,b){ return a+b.vol; }, 0) + " m³)");
+      }
     }
+    return true;
   }
 
   /* ===== TÍNH CỰ LY NHÁNH SÔNG & MÔ PHỎNG PARETO + TRIỀU ===== */
@@ -747,7 +867,7 @@ textarea{min-height:96px;resize:vertical}
     for(var i=0;i<order.length;i++){
       var s = order[i];
       if(s.done) continue;
-      var port = getPort(s.portId);
+      var port = getPort(s.portId, s.portRaw);
       var dist = calcLegKm(curPort, port);
 
       var goingDownstream = port.km >= curPort.km;
@@ -806,7 +926,6 @@ textarea{min-height:96px;resize:vertical}
     if(!activeShips.length) return [];
     var respectNotes = state.config.aiRespectNotes !== false;
 
-    // 1. Tối ưu thực tế (tôn trọng ghi chú cấp sớm / tối muộn + cự ly hợp lý)
     var practical = activeShips.slice().sort(function(a,b){
       if(a.date !== b.date) return (a.date || "").localeCompare(b.date || "");
       if(respectNotes){
@@ -814,28 +933,26 @@ textarea{min-height:96px;resize:vertical}
         var pB = b.urgent || b.timePref === "early" ? 0 : (b.timePref === "late" ? 2 : 1);
         if(pA !== pB) return pA - pB;
       }
-      return getPort(a.portId).km - getPort(b.portId).km;
+      return getPort(a.portId, a.portRaw).km - getPort(b.portId, b.portRaw).km;
     });
 
-    // 2. Cấp xa trước — rút về gần
     var farFirst = activeShips.slice().sort(function(a,b){
       if(a.date !== b.date) return (a.date || "").localeCompare(b.date || "");
-      return getPort(b.portId).km - getPort(a.portId).km;
+      return getPort(b.portId, b.portRaw).km - getPort(a.portId, a.portRaw).km;
     });
 
-    // 3. Tuyến gần nối tiếp (tối ưu quãng đường & dầu)
     var remaining = activeShips.slice();
     var nearest = [];
     var curP = PORTS[0];
     while(remaining.length){
       var bestI = 0, bestD = 9999;
       for(var i=0;i<remaining.length;i++){
-        var d = calcLegKm(curP, getPort(remaining[i].portId));
+        var d = calcLegKm(curP, getPort(remaining[i].portId, remaining[i].portRaw));
         if(d < bestD){ bestD = d; bestI = i; }
       }
       var picked = remaining.splice(bestI, 1)[0];
       nearest.push(picked);
-      curP = getPort(picked.portId);
+      curP = getPort(picked.portId, picked.portRaw);
     }
 
     var rawPlans = [
@@ -855,7 +972,15 @@ textarea{min-height:96px;resize:vertical}
     return cachedPlans[idx];
   }
 
+  function syncPendingInputIfNeeded(){
+    var txt = (document.getElementById("msgInput").value || "").trim();
+    if(txt && txt !== state.lastParsedInput){
+      parseMessages(false, true);
+    }
+  }
+
   function runAiOptimization(){
+    syncPendingInputIfNeeded();
     var active = state.ships.filter(function(s){ return !s.done; });
     if(!active.length){ showToast("Chưa có tàu để AI tối ưu"); return; }
     var depParts = (state.depTime || "06:00").split(":");
@@ -878,14 +1003,14 @@ textarea{min-height:96px;resize:vertical}
     saveState();
     renderAI();
     renderQuote();
-    showToast("🤖 AI đã tối ưu: " + cachedPlans[bestIdx].title);
+    showToast("🤖 AI đã tối ưu (" + active.length + " tàu): " + cachedPlans[bestIdx].title);
   }
 
   function formatPlanZaloText(pl){
     if(!pl || !pl.sim) return "";
     var lines = ["⚓ LỊCH CẤP NƯỚC SÀ LAN (" + vnDateShort(state.depDate) + " • Rời bến " + state.depTime + ")"];
     pl.sim.legs.forEach(function(l, i){
-      var line = (i+1) + ". " + l.ship.name + " (" + l.ship.vol + "m³) - " + shortPortName(l.port) + " [Cập " + l.arriveStr + " • Xong " + l.doneStr + "]";
+      var line = (i+1) + ". " + l.ship.name + " (" + l.ship.vol + "m³) - " + shortPortName(l.port, l.ship) + " [Cập " + l.arriveStr + " • Xong " + l.doneStr + "]";
       if(l.ship.note) line += " | Ghi chú: " + l.ship.note;
       lines.push(line);
     });
@@ -894,6 +1019,7 @@ textarea{min-height:96px;resize:vertical}
   }
 
   function findOptimalDepartureTime(){
+    syncPendingInputIfNeeded();
     var activeShips = state.ships.filter(function(s){ return !s.done; });
     if(!activeShips.length){
       var ex = getDayExtrema(state.depDate, "dongnai");
@@ -998,7 +1124,7 @@ textarea{min-height:96px;resize:vertical}
     if(!activeShips.length){
       cachedPlans = [];
       anBox.classList.remove("show");
-      pBox.innerHTML = '<div style="color:var(--muted);font-size:13px">Chưa có tàu cần cấp. Dán tin nhắn ở mục 1 hoặc thêm tàu ở tab Lịch Cấp.</div>';
+      pBox.innerHTML = '<div style="color:var(--muted);font-size:13px">Chưa có tàu cần cấp. Dán tin nhắn ở mục 1 rồi bấm "⚡ Tạo chuyến mới" hoặc "🤖 AI Tối ưu".</div>';
       gtBox.innerHTML = '<div style="color:var(--muted);font-size:13px">Chưa có dữ liệu đối soát.</div>';
       return;
     }
@@ -1013,12 +1139,12 @@ textarea{min-height:96px;resize:vertical}
       var slopeDep = getTideSlope(state.depDate, depMin, "dongnai");
       var tideDirTxt = slopeDep <= 0 ? "Nước đang ròng (thuận rời Bến Đồng Nai đi xuôi)" : "Nước đang lớn (đi xuôi hơi ngược dòng, nên bấm Tìm giờ đẹp)";
       var notesList = activeShips.filter(function(s){ return s.note; });
-      var warnPorts = activeShips.filter(function(s){ return s.portUnmatched; });
+      var warnPorts = activeShips.filter(function(s){ return s.portUnmatched || s.portId === "unknown"; });
       var anHtml = '<strong>📊 Phân tích chi tiết AI:</strong><ul>';
       anHtml += '<li><strong>Con nước lúc rời bến (' + state.depTime + '):</strong> ' + tideDirTxt + '.</li>';
       anHtml += '<li><strong>Hiệu suất phương án đang chọn:</strong> ' + selPlan.sim.favorableLegs + '/' + selPlan.sim.legs.length + ' chặng thuận triều • ' + selPlan.sim.totalKm + ' km • ' + selPlan.sim.totalFuel + ' L dầu.</li>';
       if(rawPct > 100) anHtml += '<li style="color:#f87171"><strong>Cảnh báo quá tải hầm:</strong> Cần ' + totalVol + ' m³ vượt sức chứa ' + cap + ' m³ (+' + (totalVol - cap) + ' m³).</li>';
-      if(warnPorts.length) anHtml += '<li style="color:#fbbf24"><strong>Cần kiểm tra vị trí:</strong> ' + warnPorts.map(function(s){ return esc(s.name); }).join(", ") + ' chưa khớp tên cảng trong danh bạ.</li>';
+      if(warnPorts.length) anHtml += '<li style="color:#fbbf24"><strong>Cần chọn lại vị trí:</strong> ' + warnPorts.map(function(s){ return esc(s.name) + (s.portRaw ? ' (' + esc(s.portRaw) + ')' : ''); }).join(", ") + '.</li>';
       if(notesList.length) anHtml += '<li><strong>Ghi chú ưu tiên phát hiện:</strong> ' + notesList.map(function(s){ return esc(s.name) + ' (' + esc(s.note) + ')'; }).join('; ') + '.</li>';
       anHtml += '</ul>';
       anBox.innerHTML = anHtml;
@@ -1032,7 +1158,7 @@ textarea{min-height:96px;resize:vertical}
       var sim = pl.sim;
       var isSel = pIdx === state.selectedPlanIdx;
       var routeStr = sim.legs.map(function(l, idx){
-        return "#" + (idx+1) + " " + esc(l.ship.name) + " (" + l.ship.vol + "m³, " + esc(shortPortName(l.port)) + ")";
+        return "#" + (idx+1) + " " + esc(l.ship.name) + " (" + l.ship.vol + "m³, " + esc(shortPortName(l.port, l.ship)) + ")";
       }).join(" → ");
       var hrs = Math.floor(sim.totalMin / 60), mins = sim.totalMin % 60;
 
@@ -1059,7 +1185,7 @@ textarea{min-height:96px;resize:vertical}
     selPlan.sim.legs.forEach(function(l, idx){
       gtHtml += '<div class="gt-item">';
       gtHtml += '<div class="gt-top"><span>#' + (idx+1) + ' ' + esc(l.ship.name) + (l.ship.urgent ? ' 🚨' : '') + '</span><span style="color:var(--accent)">' + l.ship.vol + ' m³</span></div>';
-      gtHtml += '<div class="gt-sub"><span>' + esc(shortPortName(l.port)) + ' (' + l.dist + ' km • ' + (l.favorable ? 'Thuận triều' : 'Ngược triều') + ')</span><span>Cập ' + l.arriveStr + ' • Xong ' + l.doneStr + '</span></div>';
+      gtHtml += '<div class="gt-sub"><span>' + esc(shortPortName(l.port, l.ship)) + ' (' + l.dist + ' km • ' + (l.favorable ? 'Thuận triều' : 'Ngược triều') + ')</span><span>Cập ' + l.arriveStr + ' • Xong ' + l.doneStr + '</span></div>';
       if(l.ship.note) gtHtml += '<div class="gt-note">📝 ' + esc(l.ship.note) + '</div>';
       gtHtml += '</div>';
     });
@@ -1074,14 +1200,15 @@ textarea{min-height:96px;resize:vertical}
     }
     var html = "";
     state.ships.forEach(function(s, idx){
-      var port = getPort(s.portId);
+      var port = getPort(s.portId, s.portRaw);
+      var isWarn = s.portUnmatched || s.portId === "unknown";
       html += '<div class="ship-card ' + (s.done ? 'done' : '') + '">';
-      html += '<div class="card-head" style="margin-bottom:8px"><strong>Tàu #' + (idx+1) + (s.done ? ' ✅ Đã cấp' : '') + (s.portUnmatched ? ' <span class="badge badge-amber">⚠️ Kiểm tra vị trí</span>' : '') + '</strong>';
+      html += '<div class="card-head" style="margin-bottom:8px"><strong>Tàu #' + (idx+1) + (s.done ? ' ✅ Đã cấp' : '') + (isWarn ? ' <span class="badge badge-amber">⚠️ Chọn vị trí</span>' : '') + '</strong>';
       html += '<button type="button" class="btn btn-danger btn-sm" data-action="del-ship" data-idx="' + idx + '">✕ Xóa</button></div>';
       html += '<div class="field"><label>1. Tên tàu</label><input type="text" data-field="name" data-idx="' + idx + '" value="' + esc(s.name) + '"></div>';
       html += '<div class="field"><label>2. Sản lượng (m³)</label><input type="number" data-field="vol" data-idx="' + idx + '" value="' + s.vol + '"></div>';
       html += '<div class="field"><label>3. Vị trí Phao / Cảng</label>';
-      html += '<button type="button" class="port-btn ' + (s.portUnmatched ? 'warn' : '') + '" data-action="open-port-modal" data-idx="' + idx + '">';
+      html += '<button type="button" class="port-btn ' + (isWarn ? 'warn' : '') + '" data-action="open-port-modal" data-idx="' + idx + '">';
       html += '<div><div style="font-weight:700">' + esc(port.name) + '</div><div style="font-size:11px;color:var(--muted)">Nhánh ' + esc(port.branch) + ' • ' + port.km + ' km từ Bến ĐN</div></div>';
       html += '<span class="badge">Đổi ▾</span></button></div>';
       html += '<div class="field"><label>4. Ngày cấp</label><input type="date" data-field="date" data-idx="' + idx + '" value="' + esc(s.date || state.depDate) + '" style="width:100%;background:#0a1222;border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text)"></div>';
@@ -1290,12 +1417,12 @@ textarea{min-height:96px;resize:vertical}
     var act = actEl.getAttribute("data-action");
     var idx = parseInt(actEl.getAttribute("data-idx"), 10);
 
-    if(act === "parse-new") parseMessages(false);
-    else if(act === "parse-append") parseMessages(true);
+    if(act === "parse-new") parseMessages(false, false);
+    else if(act === "parse-append") parseMessages(true, false);
     else if(act === "paste-msg"){
       if(navigator.clipboard && navigator.clipboard.readText){
         navigator.clipboard.readText().then(function(t){
-          if(t){ document.getElementById("msgInput").value = t; showToast("✓ Đã dán từ bộ nhớ tạm"); }
+          if(t){ document.getElementById("msgInput").value = t; showToast("✓ Đã dán — bấm Tạo chuyến mới hoặc AI Tối ưu"); }
           else showToast("Bộ nhớ tạm đang trống");
         }).catch(function(){ showToast("Hãy chạm giữ vào ô nhập để dán thủ công"); });
       } else {
@@ -1304,7 +1431,16 @@ textarea{min-height:96px;resize:vertical}
     }
     else if(act === "clear-msg"){
       document.getElementById("msgInput").value = "";
+      state.lastParsedInput = "";
+      saveState();
       showToast("Đã xóa nội dung ô nhập");
+    }
+    else if(act === "clear-ships"){
+      state.ships = [];
+      state.lastParsedInput = "";
+      state.selectedPlanIdx = 0;
+      saveState(); renderAll();
+      showToast("🗑️ Đã xóa sạch danh sách tàu");
     }
     else if(act === "set-now"){
       var now = new Date();
@@ -1317,6 +1453,7 @@ textarea{min-height:96px;resize:vertical}
     else if(act === "find-best-time") findOptimalDepartureTime();
     else if(act === "ai-optimize") runAiOptimization();
     else if(act === "ai-analyze"){
+      syncPendingInputIfNeeded();
       if(!cachedPlans.length){ showToast("Chưa có tàu để phân tích"); return; }
       state.showAnalysis = !state.showAnalysis;
       renderAI();
@@ -1352,7 +1489,7 @@ textarea{min-height:96px;resize:vertical}
       if(cachedPlans[idx]) copyText(formatPlanZaloText(cachedPlans[idx]), "✓ Đã copy phương án gửi Zalo");
     }
     else if(act === "add-ship"){
-      state.ships.push({ id:"s_"+Date.now(), name:"Tàu "+(state.ships.length+1), vol:80, portId:"phao_dt", portUnmatched:false, date:state.depDate, note:"", etd:"", urgent:false, timePref:"", done:false });
+      state.ships.push({ id:"s_"+Date.now(), name:"Tàu "+(state.ships.length+1), vol:80, portId:"unknown", portRaw:"", portUnmatched:true, date:state.depDate, note:"", etd:"", urgent:false, timePref:"", done:false });
       saveState(); renderAll();
     }
     else if(act === "del-ship" && !isNaN(idx)){
@@ -1369,6 +1506,7 @@ textarea{min-height:96px;resize:vertical}
     else if(act === "pick-port"){
       if(state.editingPortShipIdx >= 0 && state.ships[state.editingPortShipIdx]){
         state.ships[state.editingPortShipIdx].portId = actEl.getAttribute("data-port");
+        state.ships[state.editingPortShipIdx].portRaw = "";
         state.ships[state.editingPortShipIdx].portUnmatched = false;
         saveState(); renderAll();
       }
@@ -1394,7 +1532,7 @@ textarea{min-height:96px;resize:vertical}
     }
     else if(act === "reset-app"){
       try { localStorage.removeItem(STORAGE_KEY); } catch(err){}
-      state.ships = []; state.selectedPlanIdx = 0; state.config = Object.assign({}, DEFAULT_CONFIG);
+      state.ships = []; state.lastParsedInput = ""; state.selectedPlanIdx = 0; state.config = Object.assign({}, DEFAULT_CONFIG);
       renderAll(); showToast("♻️ Đã khôi phục mặc định");
     }
     else if(act === "copy-zalo"){
