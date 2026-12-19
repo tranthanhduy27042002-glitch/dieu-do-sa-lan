@@ -1,5 +1,5 @@
 {
-  "version": "3.9.3",
-  "build": 393,
-  "notes": "Chuyển các khoản phí bên Báo Giá sang dấu tick 1 chạm đọc trực tiếp từ Cài Đặt; tối ưu hóa hiển thị Tab Cài Đặt dạng nhóm thu gọn sạch sẽ trên điện thoại."
+  "version": "3.9.4",
+  "build": 394,
+  "notes": "Chuyển nút Cấu hình ra bên phải; nâng cấp phần Chi tiết thành lịch trình đầy đủ theo từng mốc giờ (rời bến, dừng chờ, chạy, cột dây 25p, bơm, tháo dây 25p, đi tiếp & về bến); lọc nhiễu mốc triều; tăng cường AI chống ngược nước."
 }
