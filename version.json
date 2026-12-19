@@ -1,5 +1,5 @@
 {
-  "version": "4.5.0",
-  "build": 450,
-  "notes": "Cộng +10% km thực tế cho toàn bộ 49 điểm (không tuyến thượng lưu ĐN, không đi rạch tắt); giữ nguyên chuẩn dầu xuôi 10L/12km (0.83 L/km) không đổi; bổ sung Phao Hải Long (P.HL) và nhận diện đầy đủ tên phao viết tắt (p.sr, p.pl, p.hl, p.dt, p.pm, p.bvp, p.bp, p.lt...)."
+  "version": "4.6.0",
+  "build": 460,
+  "notes": "Tối ưu giao diện Báo Giá gọn gàng dễ thao tác hơn (chỉnh giá nhanh −5k/+5k, 2 nút Copy nổi bật); tự động đồng bộ chi phí CAT 5 trạm cố định theo tuyến (Đồng Nai 100k, Trạm 6 200k, Trạm SG 200k, Trạm 1 Soài Rạp/Bờ Băng 200k, Trạm 5 qua Cầu Phước Khánh 200k — mỗi chuyến 330m³ chỉ gặp mỗi trạm 1 lần) và loại bỏ hoàn toàn tick Công an."
 }
