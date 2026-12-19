@@ -1,5 +1,5 @@
 {
-  "version": "4.8.0",
-  "build": 480,
-  "notes": "Tối ưu toàn diện Tab Triều: thanh chuyển đổi ngày thực (◀ / lịch chọn ngày / ▶ + nút nhanh Hôm qua • Hôm nay • Ngày mai • Ngày đi), 5 trạm hiển thị gọn không cắt chữ, biểu đồ 24h mượt có đầy đủ mốc giờ 0h–24h, chấm giờ đỉnh/đáy ngay trên đường cong và chạm kéo soi mực nước theo từng giờ."
+  "version": "4.9.0",
+  "build": 490,
+  "notes": "Đồng bộ chi tiết 13 vị trí khu vực Thiềng Liềng theo bản đồ VIMAWA (TL-11 → TL-01, Phao BTL6/8, Phao SOWATCO Thiềng Liềng); nhận diện đầy đủ Thiềng Liềng / T.Liềng / TL / p.tl1..p.tl11; khi chỉ ghi Thiềng Liềng / T.Liềng / TL mặc định điểm đến là Khu neo Thiềng Liềng 5 (TL-05)."
 }

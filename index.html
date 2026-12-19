@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AI Điều Độ & Báo Giá Sà Lan v4.8.0</title>
+<title>AI Điều Độ & Báo Giá Sà Lan v4.9.0</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
@@ -557,7 +557,7 @@ textarea{min-height:92px;resize:vertical}
 <body>
 
 <header class="app-header">
-  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v4.8.0</span></div>
+  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v4.9.0</span></div>
   <div class="header-pills">
     <div id="liveClock" class="clock-pill">--/-- • --:--</div>
     <div id="tideSyncBadge" class="status-pill">• v7.1.2</div>
@@ -634,7 +634,7 @@ textarea{min-height:92px;resize:vertical}
     <div class="card">
       <div class="card-head">
         <span class="card-title">3. AI Điều độ tối ưu (Hydro-Pareto)</span>
-        <span class="badge badge-purple">AI v4.8.0</span>
+        <span class="badge badge-purple">AI v4.9.0</span>
       </div>
       <div class="btn-row-3">
         <button type="button" class="btn btn-purple btn-xs" data-action="ai-optimize">🤖 Chạy AI</button>
@@ -763,8 +763,8 @@ textarea{min-height:92px;resize:vertical}
 
     <div class="card">
       <div class="card-head">
-        <span id="portDirTitle" class="card-title">Danh bạ 8 nhánh sông — 50 điểm</span>
-        <span id="portDirBadge" class="badge">50 ĐIỂM</span>
+        <span id="portDirTitle" class="card-title">Danh bạ 8 nhánh sông — 62 điểm</span>
+        <span id="portDirBadge" class="badge">62 ĐIỂM</span>
       </div>
       <div id="dirFilterBar" class="dir-filters"></div>
       <div id="portDirectory"></div>
@@ -864,10 +864,10 @@ textarea{min-height:92px;resize:vertical}
       <button type="button" class="acc-head" data-action="toggle-acc" data-acc="ota">
         <div class="acc-title-wrap">
           <span class="acc-title">☁️ GitHub Thủy Triều & OTA</span>
-          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v4.8.0</span>
+          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v4.9.0</span>
         </div>
         <div class="acc-right">
-          <span class="badge badge-green">v4.8.0</span>
+          <span class="badge badge-green">v4.9.0</span>
           <span class="acc-arrow">▾</span>
         </div>
       </button>
@@ -908,7 +908,7 @@ textarea{min-height:92px;resize:vertical}
       <button type="button" class="btn btn-danger btn-sm" data-action="close-modal">✕ Đóng</button>
     </div>
     <div style="padding:10px 14px 0">
-      <input type="text" id="portSearch" placeholder="Tìm nhanh: p.sr, p.pl, p.hl, b20nr, k15, phước an, cmit...">
+      <input type="text" id="portSearch" placeholder="Tìm nhanh: p.tl9, t.liềng, btl6/8, p.sr, p.pl, k16...">
       <div id="modalFilterBar" class="dir-filters" style="margin-top:7px;margin-bottom:0"></div>
     </div>
     <div id="portModalList" class="modal-body"></div>
@@ -918,8 +918,8 @@ textarea{min-height:92px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "4.8.0";
-  var APP_BUILD = 480;
+  var APP_VERSION = "4.9.0";
+  var APP_BUILD = 490;
   var STORAGE_KEY = "barge_ai_v380_state";
   var TIDE_CACHE_KEY = "barge_ai_v380_tide_cache";
 
@@ -938,7 +938,7 @@ textarea{min-height:92px;resize:vertical}
   var KM_MUI_DEN_DO = 10.5;
   var KM_BINH_KHANH = 18.2;
 
-  /* Danh bạ 50 điểm (Cảng, Phao, Khu neo) đã cộng +10% km thực tế theo luồng chính (không đi rạch tắt, không tuyến thượng lưu ĐN) */
+  /* Danh bạ 62 điểm (Cảng, Phao, Khu neo) đã cộng +10% km thực tế theo luồng chính (không đi rạch tắt, không tuyến thượng lưu ĐN) */
   var PORTS = [
     /* === 1. NHÁNH ĐỒNG NAI (6 điểm — hạ lưu từ Bến ĐN) === */
     { id:"ben_dn", kind:"dock", name:"Bến nước Đồng Nai (Bảo Minh Thịnh)", branch:"Đồng Nai", group:"DN", km:0.0, hasPortFee:false, station:"dongnai", kw:["ben dong nai","bao minh thinh","ben dn"] },
@@ -991,8 +991,20 @@ textarea{min-height:92px;resize:vertical}
     { id:"long_tau_mid", kind:"anchor", name:"Khu neo Lòng Tàu", branch:"Lòng Tàu", group:"LT", km:32.5, hasPortFee:false, station:"thienglieng", kw:["long tau","neo long tau"] },
     { id:"phuoc_an", kind:"port", name:"Cảng Quốc tế Phước An (Nhơn Trạch)", branch:"Lòng Tàu", group:"LT", km:36.9, hasPortFee:true, station:"thienglieng", kw:["phuoc an","cang phuoc an","pap"] },
 
-    /* === 6. KHU VỰC THIỀNG LIỀNG & GÒ GIA (2 điểm) === */
-    { id:"thieng_lieng", kind:"anchor", name:"Khu neo Thiềng Liềng (P.TL / TL1–TL10)", branch:"Thiềng Liềng", group:"LT", km:41.8, hasPortFee:false, station:"thienglieng", kw:["thieng lieng","phao tl","neo tl","tl1","tl2","tl3","tl4","tl5","tl6","tl7","tl8","tl9","tl10"] },
+    /* === 6. KHU VỰC THIỀNG LIỀNG (13 điểm đồng bộ VIMAWA: TL-11 → TL-01 + BTL6/8 + SOWATCO • Mặc định TL = TL-05) & GÒ GIA === */
+    { id:"tl_11", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 11 (TL-11 • gần Đăng tiêu 21)", branch:"Thiềng Liềng", group:"LT", km:37.7, hasPortFee:false, station:"thienglieng", kw:["phao tl11","neo tl11","tl11"] },
+    { id:"tl_10", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 10 (TL-10)", branch:"Thiềng Liềng", group:"LT", km:38.1, hasPortFee:false, station:"thienglieng", kw:["phao tl10","neo tl10","tl10"] },
+    { id:"tl_9", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 9 (TL-09)", branch:"Thiềng Liềng", group:"LT", km:38.5, hasPortFee:false, station:"thienglieng", kw:["phao tl9","neo tl9","tl9"] },
+    { id:"tl_8", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 8 (TL-08)", branch:"Thiềng Liềng", group:"LT", km:39.0, hasPortFee:false, station:"thienglieng", kw:["phao tl8","neo tl8","tl8"] },
+    { id:"tl_7", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 7 (TL-07 • trên Phao 14)", branch:"Thiềng Liềng", group:"LT", km:39.5, hasPortFee:false, station:"thienglieng", kw:["phao tl7","neo tl7","tl7"] },
+    { id:"phao_btl68", kind:"buoy", name:"Phao BTL6/8 (Thiềng Liềng — bờ Tây)", branch:"Thiềng Liềng", group:"LT", km:41.3, hasPortFee:false, station:"thienglieng", kw:["phao btl6/8","btl6/8","btl 6/8","phao btl","btl6","btl8"] },
+    { id:"tl_6", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 6 (TL-06 • dưới Miếu Bà)", branch:"Thiềng Liềng", group:"LT", km:41.4, hasPortFee:false, station:"thienglieng", kw:["phao tl6","neo tl6","tl6"] },
+    { id:"phao_sowatco_tl", kind:"buoy", name:"Phao SOWATCO Thiềng Liềng (bờ Tây — đối diện TL-05)", branch:"Thiềng Liềng", group:"LT", km:41.7, hasPortFee:false, station:"thienglieng", kw:["sowatco thieng lieng","phao sowatco thieng lieng","sowatco tl","phao sowatco tl"] },
+    { id:"thieng_lieng", kind:"anchor", name:"Khu neo Thiềng Liềng 5 (TL-05 • mặc định Thiềng Liềng / T.Liềng / TL)", branch:"Thiềng Liềng", group:"LT", km:41.8, hasPortFee:false, station:"thienglieng", kw:["phao tl5","neo tl5","tl5","khu neo thieng lieng","phao thieng lieng","thieng lieng","phao tl","neo tl","tl"] },
+    { id:"tl_4", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 4 (TL-04)", branch:"Thiềng Liềng", group:"LT", km:42.7, hasPortFee:false, station:"thienglieng", kw:["phao tl4","neo tl4","tl4"] },
+    { id:"tl_3", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 3 (TL-03 • trên Đăng tiêu 15)", branch:"Thiềng Liềng", group:"LT", km:43.1, hasPortFee:false, station:"thienglieng", kw:["phao tl3","neo tl3","tl3"] },
+    { id:"tl_2", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 2 (TL-02)", branch:"Thiềng Liềng", group:"LT", km:43.6, hasPortFee:false, station:"thienglieng", kw:["phao tl2","neo tl2","tl2"] },
+    { id:"tl_1", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 1 (TL-01 • gần Cù Lao Ban)", branch:"Thiềng Liềng", group:"LT", km:44.0, hasPortFee:false, station:"thienglieng", kw:["phao tl1","neo tl1","tl1"] },
     { id:"go_gia", kind:"anchor", name:"Khu neo Gò Gia (P.GG / GG1–GG8)", branch:"Gò Gia", group:"LT", km:46.8, hasPortFee:false, station:"thienglieng", kw:["go gia","neo go gia","phao gg","neo gg","gg1","gg2","gg3","gg4","gg5","gg6","gg7","gg8"] },
 
     /* === 7. NHÁNH THỊ VẢI – CÁI MÉP (4 điểm) === */
@@ -1430,15 +1442,21 @@ textarea{min-height:92px;resize:vertical}
     return normText.indexOf(kw) !== -1;
   }
 
-  function detectPortMatch(text){
-    var norm = stripAccent(text)
+  function normalizePortText(text){
+    return stripAccent(text)
       .replace(/\bp[\.\-]\s*/g, "phao ")
-      .replace(/\bp\s+(?=(?:sr|pl|hl|dt|pm|ha|ht|nb|bp|bvp|lt|pk|cl|dn|sg|bn|tt|tv|cm|tl|gg|cg|b\d))/g, "phao ")
-      .replace(/\bp(sr|pl|hl|dt|pm|ha|ht|nb|bp|bvp|lt|pk|cl|dn|sg|bn|tt|tv|cm|tl|gg|cg)(\d*)\b/g, "phao $1$2")
+      .replace(/\bp\s+(?=(?:sr|pl|hl|dt|pm|ha|ht|nb|bp|bvp|lt|pk|cl|dn|sg|bn|tt|tv|cm|tl|t\.?\s*lieng|thieng|btl|gg|cg|b\d))/g, "phao ")
+      .replace(/\bp(sr|pl|hl|dt|pm|ha|ht|nb|bp|bvp|lt|pk|cl|dn|sg|bn|tt|tv|cm|tl|btl|gg|cg)(\d*)\b/g, "phao $1$2")
+      .replace(/\bt[\.\-\s]+lieng\b/g, "thieng lieng")
+      .replace(/\b(?:thieng\s+lieng|tl)[\s\-]*0?([1-9]|1[01])(?![a-z0-9])/g, "tl$1")
       .replace(/\bc[\.\-]\s*/g, "cang ")
-      .replace(/\b(sr|pl|hl|dt|pm|nb|bp|bvp|lt|pk|cl|tl|gg|cg)[\-](\d+)\b/g, "$1$2")
+      .replace(/\b(sr|pl|hl|dt|pm|nb|bp|bvp|lt|pk|cl|gg|cg)[\-](\d+)\b/g, "$1$2")
       .replace(/\s+/g, " ")
       .trim();
+  }
+
+  function detectPortMatch(text){
+    var norm = normalizePortText(text);
     if(!norm) return { id: "unknown", matched: false };
 
     var bestId = "unknown", bestLen = 0;
@@ -1540,16 +1558,24 @@ textarea{min-height:92px;resize:vertical}
       if(volPos === -1) volPos = cleanLine.search(volDashRegex);
       var leftPart = cleanLine.slice(0, volPos).trim();
       var rightPart = cleanLine.slice(volPos + vm[0].length).trim();
-      var segs = leftPart.split(/\s*[-–|\/]\s*/).map(function(p){ return p.trim(); }).filter(Boolean);
+      var segs = leftPart.split(/\s*[-–|]\s*|\s+\/\s+/).map(function(p){ return p.trim(); }).filter(Boolean);
       name = cleanShipNameStrict(segs[0] || "");
       portRaw = segs.slice(1).join(" - ").trim();
       note = rightPart.replace(/^[\s\-–,:;.]+/, "").trim();
     }
 
-    if(!name || name.length < 2 || /^\d+$/.test(name)) return null;
-
     var pm = detectPortMatch(portRaw);
-    if(!pm.matched && !portRaw) pm = detectPortMatch(cleanLine);
+    if(!pm.matched && !portRaw){
+      var leftForMatch = targetParen ? name : cleanLine.slice(0, cleanLine.search(volUnitRegex) !== -1 ? cleanLine.search(volUnitRegex) : cleanLine.length);
+      pm = detectPortMatch(leftForMatch);
+      if(!pm.matched) pm = detectPortMatch(cleanLine);
+      if(pm.matched){
+        var strippedNm = name.replace(/\s+(?:(?:khu\s+neo|neo|phao|p[\.\-]?)\s*)?(?:sowatco\s+(?:thi[ềe]ng\s+li[ềe]ng|t[\.\-\s]+li[ềe]ng|tl)|btl\s*6\/8|thi[ềe]ng\s+li[ềe]ng(?:[\s\-]*0?(?:[1-9]|1[01]))?|t[\.\-\s]+li[ềe]ng(?:[\s\-]*0?(?:[1-9]|1[01]))?|tl(?:[\s\-]*0?(?:[1-9]|1[01]))?)\s*$/i, "").trim();
+        if(strippedNm.length >= 2) name = cleanShipNameStrict(strippedNm);
+      }
+    }
+
+    if(!name || name.length < 2 || /^\d+$/.test(name)) return null;
 
     var cues = parseTimeCues(note);
 
@@ -5256,7 +5282,11 @@ textarea{min-height:92px;resize:vertical}
     var html = "";
     PORTS.forEach(function(p){
       if(mf !== "all" && p.kind !== mf) return;
-      if(norm && stripAccent(p.name + " " + p.branch + " " + p.kw.join(" ")).indexOf(norm) === -1) return;
+      var normQ = normalizePortText(q || "");
+      if(norm){
+        var hay = stripAccent(p.name + " " + p.branch + " " + p.kw.join(" "));
+        if(hay.indexOf(norm) === -1 && (!normQ || hay.indexOf(normQ) === -1)) return;
+      }
       var ico = p.kind === "port" ? "🏢 " : (p.kind === "buoy" ? "⚓ " : (p.kind === "anchor" ? "🛳️ " : "📍 "));
       html += '<button type="button" class="port-opt" data-action="pick-port" data-port="' + p.id + '">';
       html += '<div><div style="font-weight:700">' + ico + esc(p.name) + '</div><div style="font-size:11px;color:var(--muted)">Nhánh ' + esc(p.branch) + (p.hasPortFee ? ' • Phí cảng' : '') + '</div></div>';
