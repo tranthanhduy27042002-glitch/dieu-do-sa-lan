@@ -1,5 +1,5 @@
 {
-  "version": "3.9.1",
-  "build": 391,
-  "notes": "Tối ưu hiển thị chuẩn màn hình điện thoại: khóa tràn ngang trên toàn bộ 5 tab, căn gọn thanh tiêu đề, nút bấm 1 dòng cân đối và chống cắt chữ."
+  "version": "3.9.2",
+  "build": 392,
+  "notes": "Thu gọn thẻ Lịch Cấp dạng danh sách dễ nhìn; nâng cấp Báo Giá theo vùng gần/xa, phí cảng, công an, biên phòng, đăng ký giấy tờ; chuẩn hóa tiêu hao chạy 0.83 L/km (10L/12km xuôi 10km/h)."
 }

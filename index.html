@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AI Điều Độ & Báo Giá Sà Lan v3.9.1</title>
+<title>AI Điều Độ & Báo Giá Sà Lan v3.9.2</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
@@ -214,6 +214,67 @@ textarea{min-height:92px;resize:vertical}
 .kv-row > span{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
 .kv-row > strong{text-align:right;flex-shrink:0;max-width:56%;overflow-wrap:anywhere}
 .kv-row:last-child{border-bottom:none}
+
+.ship-compact{
+  background:#0d1629;border:1px solid var(--border);border-radius:12px;
+  padding:9px 10px;margin-bottom:8px;width:100%;min-width:0;
+}
+.ship-compact.done{opacity:.72;border-color:rgba(16,185,129,.5)}
+.ship-compact.expanded{border-color:var(--accent)}
+.sc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sc-name{font-weight:800;font-size:13.5px;color:#f8fafc;min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px;font-size:11.5px;color:var(--muted)}
+.sc-pill{background:#0a1222;border:1px solid var(--border);border-radius:6px;padding:2px 6px;font-size:11px;color:#cbd5e1;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.sc-pill.warn{border-color:rgba(245,158,11,.5);color:#fcd34d}
+.sc-pill.bad{border-color:rgba(239,68,68,.5);color:#fca5a5}
+.sc-pill.good{border-color:rgba(16,185,129,.45);color:#6ee7b7}
+.sc-note{font-size:11.5px;color:#93c5fd;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:7px}
+.sc-btn{
+  background:#16223b;border:1px solid var(--border);border-radius:8px;
+  padding:6px 4px;font-size:11.5px;font-weight:700;color:var(--text);
+  cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sc-btn.active-red{background:rgba(239,68,68,.18);border-color:rgba(239,68,68,.5);color:#fca5a5}
+.sc-btn.active-green{background:rgba(16,185,129,.18);border-color:rgba(16,185,129,.5);color:#6ee7b7}
+.sc-btn.active-blue{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.5);color:#7dd3fc}
+.sc-editor{margin-top:9px;padding-top:9px;border-top:1px dashed var(--border)}
+.sc-editor .field{margin-bottom:7px}
+.sc-editor input,.sc-editor select{padding:7px 9px;font-size:13px}
+.q-ship-card{
+  background:#0d1629;border:1px solid var(--border);border-radius:12px;
+  padding:10px;margin-bottom:9px;width:100%;min-width:0;
+}
+.q-ship-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.q-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:6px}
+.q-grid-2 > *{min-width:0}
+.q-mini-label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-mini-in{width:100%;background:#0a1222;border:1px solid var(--border);border-radius:8px;padding:7px 8px;font-size:13px;color:var(--text)}
+.q-fee-toggle{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  background:#0a1222;border:1px solid var(--border);border-radius:8px;
+  padding:6px 8px;margin-top:6px;font-size:12px;
+}
+.q-stat-bar{
+  display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;padding-top:7px;
+  border-top:1px dashed rgba(36,52,84,.8);font-size:11.5px;
+}
+.q-warn-box{
+  background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);
+  border-radius:8px;padding:6px 8px;margin-top:6px;font-size:11.5px;color:#fca5a5;
+}
+.q-summary-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
+.q-kpi{background:#0a1222;border:1px solid var(--border);border-radius:10px;padding:8px 9px;min-width:0}
+.q-kpi-lbl{font-size:11px;color:var(--muted)}
+.q-kpi-num{font-size:16px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-section-sub{font-size:11.5px;font-weight:800;color:#93c5fd;text-transform:uppercase;letter-spacing:.3px;margin:10px 0 6px}
+.fuel-calc-hint{
+  background:#0a1222;border:1px solid rgba(56,189,248,.35);border-radius:9px;
+  padding:8px 10px;font-size:12px;color:#bae6fd;margin-bottom:10px;line-height:1.5;
+}
+.zone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:8px}
+.zone-grid > *{min-width:0}
+
 @media (max-width:390px){
   .app-header{padding:8px 8px;gap:4px}
   .brand{font-size:13px}
@@ -228,7 +289,7 @@ textarea{min-height:92px;resize:vertical}
 <body>
 
 <header class="app-header">
-  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v3.9.1</span></div>
+  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v3.9.2</span></div>
   <div class="header-pills">
     <div id="liveClock" class="clock-pill">--/-- • --:--</div>
     <div id="tideSyncBadge" class="status-pill">• v7.1.2</div>
@@ -305,7 +366,7 @@ textarea{min-height:92px;resize:vertical}
     <div class="card">
       <div class="card-head">
         <span class="card-title">3. AI Điều độ tối ưu (Hydro-Pareto)</span>
-        <span class="badge badge-purple">AI v3.9.1</span>
+        <span class="badge badge-purple">AI v3.9.2</span>
       </div>
       <div class="btn-row-3">
         <button type="button" class="btn btn-purple btn-xs" data-action="ai-optimize">🤖 Chạy AI</button>
@@ -344,11 +405,11 @@ textarea{min-height:92px;resize:vertical}
   <!-- TAB 2: LỊCH CẤP -->
   <section id="tab-schedule" class="tab-panel">
     <div class="card">
-      <div class="card-head">
-        <span class="card-title">Danh sách tàu trong chuyến</span>
+      <div class="card-head" style="flex-wrap:nowrap">
+        <span class="card-title">Danh sách tàu</span>
         <div class="head-tools">
-          <button type="button" class="btn btn-danger btn-sm" data-action="clear-ships">🗑️ Xóa hết</button>
-          <button type="button" class="btn btn-green btn-sm" data-action="add-ship">➕ Thêm tàu</button>
+          <button type="button" class="btn btn-danger btn-sm" data-action="clear-ships">🗑️ Xóa</button>
+          <button type="button" class="btn btn-green btn-sm" data-action="add-ship">➕ Thêm</button>
         </div>
       </div>
       <div id="shipEditorList"></div>
@@ -359,10 +420,36 @@ textarea{min-height:92px;resize:vertical}
   <section id="tab-quote" class="tab-panel">
     <div class="card">
       <div class="card-head">
-        <span class="card-title">Bảng tính chi phí & Báo giá chuyến</span>
-        <button type="button" class="btn btn-green btn-sm" data-action="copy-quote">📋 Copy Báo Giá</button>
+        <span class="card-title">Tổng kết chi phí & Báo giá</span>
+        <div class="head-tools">
+          <button type="button" class="btn btn-green btn-sm" data-action="copy-quote-client">📋 Gửi khách</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="copy-quote-internal">📊 Nội bộ</button>
+        </div>
       </div>
       <div id="quoteSummary"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Chi phí chung toàn chuyến</span>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="apply-default-trip-fees">⚡ Điền mẫu</button>
+      </div>
+      <div class="q-grid-2" style="margin-top:0">
+        <div><label class="q-mini-label">👮 Tiền Công an (đ)</label><input type="number" class="q-mini-in" id="tripFeePolice" step="50000" placeholder="0"></div>
+        <div><label class="q-mini-label">🛂 Tiền Biên phòng (đ)</label><input type="number" class="q-mini-in" id="tripFeeBorder" step="50000" placeholder="0"></div>
+      </div>
+      <div class="q-grid-2">
+        <div><label class="q-mini-label">📄 Đăng ký giấy tờ (đ)</label><input type="number" class="q-mini-in" id="tripFeePaper" step="50000" placeholder="0"></div>
+        <div><label class="q-mini-label">🧾 Chi phí khác (đ)</label><input type="number" class="q-mini-in" id="tripFeeOther" step="50000" placeholder="0"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Định giá & Phí cảng từng tàu</span>
+        <button type="button" class="btn btn-purple btn-sm" data-action="auto-price-ships">✨ Tự tính giá</button>
+      </div>
+      <div id="quoteShipList"></div>
     </div>
   </section>
 
@@ -408,7 +495,7 @@ textarea{min-height:92px;resize:vertical}
     <div class="card">
       <div class="card-head">
         <span class="card-title">Cập nhật OTA & Đồng bộ GitHub</span>
-        <span class="badge badge-green">v3.9.1</span>
+        <span class="badge badge-green">v3.9.2</span>
       </div>
       <div class="field">
         <label>Link file tide_data.json (GitHub Raw)</label>
@@ -427,7 +514,7 @@ textarea{min-height:92px;resize:vertical}
 
     <div class="card">
       <div class="card-head">
-        <span class="card-title">Định mức sà lan & Đơn giá</span>
+        <span class="card-title">Định mức sà lan & Dầu DO</span>
         <span class="badge">by ThanhDuy2k2</span>
       </div>
       <div class="btn-row" style="margin-top:0">
@@ -439,16 +526,34 @@ textarea{min-height:92px;resize:vertical}
         <div class="field"><label>Định mức bơm (m³/L)</label><input type="number" id="cfgPumpFuel"></div>
       </div>
       <div class="btn-row" style="margin-top:0">
-        <div class="field"><label>Tiêu hao chạy (L/km thuận)</label><input type="number" id="cfgRunFuel" step="0.1"></div>
+        <div class="field"><label>Tiêu hao chạy (L/km xuôi)</label><input type="number" id="cfgRunFuel" step="0.01"></div>
         <div class="field"><label>Giá dầu DO (đ/L)</label><input type="number" id="cfgFuelPrice" step="100"></div>
       </div>
-      <div class="field">
-        <label>Đơn giá nước bán dự kiến (đ/m³)</label>
-        <input type="number" id="cfgWaterPrice" step="1000">
+      <div id="fuelCalcHint" class="fuel-calc-hint"></div>
+      <div class="btn-row" style="margin-top:0">
+        <div class="field"><label>Giá nước gốc tại bến (đ/m³)</label><input type="number" id="cfgWaterCost" step="1000"></div>
+        <div class="field"><label>Lãi mục tiêu gợi ý (%)</label><input type="number" id="cfgTargetMargin" step="5"></div>
       </div>
+
+      <div class="q-section-sub">Bảng đơn giá bán theo vùng (đ/m³)</div>
+      <div class="zone-grid">
+        <div><label class="q-mini-label">🟢 Gần (≤ 12 km)</label><input type="number" class="q-mini-in" id="cfgPriceNear" step="1000"></div>
+        <div><label class="q-mini-label">🔵 Trung bình (12–20 km)</label><input type="number" class="q-mini-in" id="cfgPriceMid" step="1000"></div>
+        <div><label class="q-mini-label">🟠 Xa (20–35 km)</label><input type="number" class="q-mini-in" id="cfgPriceFar" step="1000"></div>
+        <div><label class="q-mini-label">🔴 Rất xa (> 35 km)</label><input type="number" class="q-mini-in" id="cfgPriceVeryFar" step="1000"></div>
+      </div>
+
+      <div class="q-section-sub">Định mức phí mặc định (đ)</div>
+      <div class="zone-grid">
+        <div><label class="q-mini-label">🏢 Phí cảng / tàu</label><input type="number" class="q-mini-in" id="cfgDefPortFee" step="50000"></div>
+        <div><label class="q-mini-label">👮 Tiền Công an</label><input type="number" class="q-mini-in" id="cfgDefPoliceFee" step="50000"></div>
+        <div><label class="q-mini-label">🛂 Tiền Biên phòng</label><input type="number" class="q-mini-in" id="cfgDefBorderFee" step="50000"></div>
+        <div><label class="q-mini-label">📄 Đăng ký giấy tờ</label><input type="number" class="q-mini-in" id="cfgDefPaperFee" step="50000"></div>
+      </div>
+
       <div class="btn-row">
         <button type="button" class="btn btn-green" data-action="save-settings">💾 Lưu định mức</button>
-        <button type="button" class="btn btn-danger" data-action="reset-app">♻️ Khôi phục mặc định</button>
+        <button type="button" class="btn btn-danger" data-action="reset-app">♻️ Khôi phục</button>
       </div>
     </div>
   </section>
@@ -478,8 +583,8 @@ textarea{min-height:92px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "3.9.1";
-  var APP_BUILD = 391;
+  var APP_VERSION = "3.9.2";
+  var APP_BUILD = 392;
   var STORAGE_KEY = "barge_ai_v380_state";
   var TIDE_CACHE_KEY = "barge_ai_v380_tide_cache";
 
@@ -496,41 +601,43 @@ textarea{min-height:92px;resize:vertical}
 
   /* group: DN (Đồng Nai), SG (Sài Gòn - ngược lên từ Mũi Đèn Đỏ 9.5), NB (Nhà Bè), SR (Soài Rạp), LT (Lòng Tàu -> Vũng Tàu) */
   var PORTS = [
-    { id:"ben_dn", name:"Bến nước Đồng Nai (Bảo Minh Thịnh)", branch:"Đồng Nai", group:"DN", km:0.0, station:"dongnai", kw:["ben dong nai","bao minh thinh"] },
-    { id:"cat_lai", name:"Cảng Cát Lái / Tân Cảng", branch:"Đồng Nai", group:"DN", km:4.5, station:"dongnai", kw:["cat lai","tan cang"] },
-    { id:"spitc", name:"Cảng SP-ITC", branch:"Đồng Nai", group:"DN", km:6.8, station:"dongnai", kw:["spitc","sp-itc","itc"] },
-    { id:"phu_huu", name:"Cảng Phú Hữu", branch:"Đồng Nai", group:"DN", km:7.4, station:"dongnai", kw:["phu huu","xi mang phu huu","xm phu huu"] },
-    { id:"mui_den_do", name:"Mũi Đèn Đỏ", branch:"Sài Gòn", group:"NB", km:9.5, station:"saigon", kw:["mui den do"] },
-    { id:"cau_phu_my", name:"Cầu Phú Mỹ / Bến Nghé", branch:"Sài Gòn", group:"SG", km:11.2, station:"saigon", kw:["cau phu my","ben nghe","vict"] },
-    { id:"tan_thuan_2", name:"Cảng Tân Thuận 2", branch:"Sài Gòn", group:"SG", km:13.0, station:"saigon", kw:["tan thuan","tt2"] },
-    { id:"k12", name:"Cảng K12 (Bến Nghé - Sài Gòn)", branch:"Sài Gòn", group:"SG", km:14.2, station:"saigon", kw:["k12","k 12"] },
-    { id:"k13", name:"Cảng K13", branch:"Sài Gòn", group:"SG", km:14.6, station:"saigon", kw:["k13","k 13"] },
-    { id:"k15", name:"Cảng K15", branch:"Sài Gòn", group:"SG", km:15.1, station:"saigon", kw:["k15","k 15"] },
-    { id:"k17", name:"Cảng K17", branch:"Sài Gòn", group:"SG", km:15.6, station:"saigon", kw:["k17","k 17"] },
-    { id:"phao_dt", name:"Phao Đường Thủy 3 (SOWATCO-ĐT1..3)", branch:"Nhà Bè", group:"NB", km:12.6, station:"saigon", kw:["duong thuy","dt3","dt 3","dt1","dt2","sowatco"] },
-    { id:"phao_pl", name:"Phao Phước Long (PL03-05, NB01-02)", branch:"Nhà Bè", group:"NB", km:13.8, station:"saigon", kw:["phuoc long","pl03","pl04","pl05","nb01","nb02"] },
-    { id:"bvp3", name:"Phao BVP3 / BP5 Hải An", branch:"Nhà Bè", group:"NB", km:14.8, station:"saigon", kw:["bvp3","bp5","hai an"] },
-    { id:"bp8", name:"Phao BP8 Hưng Thái", branch:"Nhà Bè", group:"NB", km:15.4, station:"saigon", kw:["bp8","hung thai"] },
-    { id:"binh_khanh", name:"Ngã ba Bình Khánh", branch:"Nhà Bè", group:"NB", km:16.5, station:"hiepphuoc", kw:["binh khanh"] },
-    { id:"neo_nb12", name:"Neo NB-12 (NB11..13, BP12-14)", branch:"Nhà Bè", group:"NB", km:17.8, station:"hiepphuoc", kw:["nb12","nb-12","nb 12","nb11","nb13"] },
-    { id:"vinh_hung", name:"Cảng Vĩnh Hưng (đối diện B20NR)", branch:"Nhà Bè", group:"NB", km:18.8, station:"hiepphuoc", kw:["vinh hung","cang vinh hung","b20nr","b20 nr","phao b20","b20"] },
-    { id:"hiep_phuoc", name:"Cảng Sài Gòn Hiệp Phước / SPCT", branch:"Soài Rạp", group:"SR", km:21.5, station:"hiepphuoc", kw:["hiep phuoc","spct"] },
-    { id:"long_an", name:"Cảng Quốc tế Long An", branch:"Soài Rạp", group:"SR", km:34.0, station:"hiepphuoc", kw:["long an","laip"] },
-    { id:"phuoc_khanh", name:"Ngã ba Phước Khánh", branch:"Lòng Tàu", group:"LT", km:21.0, station:"hiepphuoc", kw:["phuoc khanh"] },
-    { id:"phao_phu_my", name:"Phao Phú Mỹ (Bờ Băng — dưới Phước Khánh)", branch:"Lòng Tàu", group:"LT", km:23.0, station:"hiepphuoc", kw:["phao phu my","p.phu my","p phu my","bo bang","phu my 1","pm1"] },
-    { id:"long_tau_mid", name:"Khu neo Lòng Tàu", branch:"Lòng Tàu", group:"LT", km:29.5, station:"thienglieng", kw:["long tau"] },
-    { id:"thieng_lieng", name:"Khu neo Thiềng Liềng", branch:"Thiềng Liềng", group:"LT", km:38.0, station:"thienglieng", kw:["thieng lieng"] },
-    { id:"go_gia", name:"Khu neo Gò Gia", branch:"Gò Gia", group:"LT", km:42.5, station:"thienglieng", kw:["go gia"] },
-    { id:"thi_vai", name:"Cảng Thị Vải / Phú Mỹ BR-VT", branch:"Thị Vải", group:"LT", km:46.0, station:"cangio", kw:["thi vai","cai mep","baria","brvt"] },
-    { id:"can_gio", name:"Khu neo Cần Giờ", branch:"Cần Giờ", group:"LT", km:49.0, station:"cangio", kw:["can gio"] },
-    { id:"vung_tau", name:"Khu neo Vũng Tàu", branch:"Vũng Tàu", group:"LT", km:62.0, station:"cangio", kw:["vung tau"] }
+    { id:"ben_dn", name:"Bến nước Đồng Nai (Bảo Minh Thịnh)", branch:"Đồng Nai", group:"DN", km:0.0, hasPortFee:false, station:"dongnai", kw:["ben dong nai","bao minh thinh"] },
+    { id:"cat_lai", name:"Cảng Cát Lái / Tân Cảng", branch:"Đồng Nai", group:"DN", km:4.5, hasPortFee:true, station:"dongnai", kw:["cat lai","tan cang"] },
+    { id:"spitc", name:"Cảng SP-ITC", branch:"Đồng Nai", group:"DN", km:6.8, hasPortFee:true, station:"dongnai", kw:["spitc","sp-itc","itc"] },
+    { id:"phu_huu", name:"Cảng Phú Hữu", branch:"Đồng Nai", group:"DN", km:7.4, hasPortFee:true, station:"dongnai", kw:["phu huu","xi mang phu huu","xm phu huu"] },
+    { id:"mui_den_do", name:"Mũi Đèn Đỏ", branch:"Sài Gòn", group:"NB", km:9.5, hasPortFee:false, station:"saigon", kw:["mui den do"] },
+    { id:"cau_phu_my", name:"Cầu Phú Mỹ / Bến Nghé", branch:"Sài Gòn", group:"SG", km:11.2, hasPortFee:true, station:"saigon", kw:["cau phu my","ben nghe","vict"] },
+    { id:"tan_thuan_2", name:"Cảng Tân Thuận 2", branch:"Sài Gòn", group:"SG", km:13.0, hasPortFee:true, station:"saigon", kw:["tan thuan","tt2"] },
+    { id:"k12", name:"Cảng K12 (Bến Nghé - Sài Gòn)", branch:"Sài Gòn", group:"SG", km:14.2, hasPortFee:true, station:"saigon", kw:["k12","k 12"] },
+    { id:"k13", name:"Cảng K13", branch:"Sài Gòn", group:"SG", km:14.6, hasPortFee:true, station:"saigon", kw:["k13","k 13"] },
+    { id:"k15", name:"Cảng K15", branch:"Sài Gòn", group:"SG", km:15.1, hasPortFee:true, station:"saigon", kw:["k15","k 15"] },
+    { id:"k17", name:"Cảng K17", branch:"Sài Gòn", group:"SG", km:15.6, hasPortFee:true, station:"saigon", kw:["k17","k 17"] },
+    { id:"phao_dt", name:"Phao Đường Thủy 3 (SOWATCO-ĐT1..3)", branch:"Nhà Bè", group:"NB", km:12.6, hasPortFee:false, station:"saigon", kw:["duong thuy","dt3","dt 3","dt1","dt2","sowatco"] },
+    { id:"phao_pl", name:"Phao Phước Long (PL03-05, NB01-02)", branch:"Nhà Bè", group:"NB", km:13.8, hasPortFee:false, station:"saigon", kw:["phuoc long","pl03","pl04","pl05","nb01","nb02"] },
+    { id:"bvp3", name:"Phao BVP3 / BP5 Hải An", branch:"Nhà Bè", group:"NB", km:14.8, hasPortFee:false, station:"saigon", kw:["bvp3","bp5","hai an"] },
+    { id:"bp8", name:"Phao BP8 Hưng Thái", branch:"Nhà Bè", group:"NB", km:15.4, hasPortFee:false, station:"saigon", kw:["bp8","hung thai"] },
+    { id:"binh_khanh", name:"Ngã ba Bình Khánh", branch:"Nhà Bè", group:"NB", km:16.5, hasPortFee:false, station:"hiepphuoc", kw:["binh khanh"] },
+    { id:"neo_nb12", name:"Neo NB-12 (NB11..13, BP12-14)", branch:"Nhà Bè", group:"NB", km:17.8, hasPortFee:false, station:"hiepphuoc", kw:["nb12","nb-12","nb 12","nb11","nb13"] },
+    { id:"vinh_hung", name:"Cảng Vĩnh Hưng (đối diện B20NR)", branch:"Nhà Bè", group:"NB", km:18.8, hasPortFee:true, station:"hiepphuoc", kw:["vinh hung","cang vinh hung","b20nr","b20 nr","phao b20","b20"] },
+    { id:"hiep_phuoc", name:"Cảng Sài Gòn Hiệp Phước / SPCT", branch:"Soài Rạp", group:"SR", km:21.5, hasPortFee:true, station:"hiepphuoc", kw:["hiep phuoc","spct"] },
+    { id:"long_an", name:"Cảng Quốc tế Long An", branch:"Soài Rạp", group:"SR", km:34.0, hasPortFee:true, station:"hiepphuoc", kw:["long an","laip"] },
+    { id:"phuoc_khanh", name:"Ngã ba Phước Khánh", branch:"Lòng Tàu", group:"LT", km:21.0, hasPortFee:false, station:"hiepphuoc", kw:["phuoc khanh"] },
+    { id:"phao_phu_my", name:"Phao Phú Mỹ (Bờ Băng — dưới Phước Khánh)", branch:"Lòng Tàu", group:"LT", km:23.0, hasPortFee:false, station:"hiepphuoc", kw:["phao phu my","p.phu my","p phu my","bo bang","phu my 1","pm1"] },
+    { id:"long_tau_mid", name:"Khu neo Lòng Tàu", branch:"Lòng Tàu", group:"LT", km:29.5, hasPortFee:false, station:"thienglieng", kw:["long tau"] },
+    { id:"thieng_lieng", name:"Khu neo Thiềng Liềng", branch:"Thiềng Liềng", group:"LT", km:38.0, hasPortFee:false, station:"thienglieng", kw:["thieng lieng"] },
+    { id:"go_gia", name:"Khu neo Gò Gia", branch:"Gò Gia", group:"LT", km:42.5, hasPortFee:false, station:"thienglieng", kw:["go gia"] },
+    { id:"thi_vai", name:"Cảng Thị Vải / Phú Mỹ BR-VT", branch:"Thị Vải", group:"LT", km:46.0, hasPortFee:true, station:"cangio", kw:["thi vai","cai mep","baria","brvt"] },
+    { id:"can_gio", name:"Khu neo Cần Giờ", branch:"Cần Giờ", group:"LT", km:49.0, hasPortFee:false, station:"cangio", kw:["can gio"] },
+    { id:"vung_tau", name:"Khu neo Vũng Tàu", branch:"Vũng Tàu", group:"LT", km:62.0, hasPortFee:false, station:"cangio", kw:["vung tau"] }
   ];
 
-  var UNKNOWN_PORT = { id:"unknown", name:"⚠️ Chưa rõ cảng (bấm đổi)", branch:"Chưa rõ", group:"NB", km:15.0, station:"saigon", kw:[] };
+  var UNKNOWN_PORT = { id:"unknown", name:"⚠️ Chưa rõ cảng (bấm đổi)", branch:"Chưa rõ", group:"NB", km:15.0, hasPortFee:false, station:"saigon", kw:[] };
 
   var DEFAULT_CONFIG = {
-    cap: 330, speed: 10, pumpRate: 60, pumpFuel: 20, runFuel: 1.0,
-    fuelPrice: 20500, waterPrice: 65000,
+    cap: 330, speed: 10, pumpRate: 60, pumpFuel: 20, runFuel: 0.83,
+    fuelPrice: 20500, waterPrice: 65000, waterCost: 0, targetMargin: 30,
+    priceNear: 60000, priceMid: 65000, priceFar: 75000, priceVeryFar: 90000,
+    defPortFee: 500000, defPoliceFee: 200000, defBorderFee: 300000, defPaperFee: 200000,
     tideUrl: DEFAULT_TIDE_URL, otaUrl: DEFAULT_OTA_URL,
     aiGoal: "balanced", aiRespectNotes: true, aiAutoTide: true, aiSmartWait: true
   };
@@ -546,6 +653,8 @@ textarea{min-height:92px;resize:vertical}
     showAnalysis: false,
     showAiConfig: false,
     lastParsedInput: "",
+    expandedShipId: "",
+    tripFees: { police: 0, border: 0, paper: 0, other: 0 },
     ships: [],
     config: Object.assign({}, DEFAULT_CONFIG),
     editingPortShipIdx: -1
@@ -637,7 +746,7 @@ textarea{min-height:92px;resize:vertical}
   function getPort(id, rawLabel){
     for(var i=0;i<PORTS.length;i++) if(PORTS[i].id === id) return PORTS[i];
     if(rawLabel){
-      return { id:"unknown", name:"⚠️ " + rawLabel + " (chưa có trong danh bạ)", branch:"Chưa rõ", group:"NB", km:15.0, station:"saigon", kw:[] };
+      return { id:"unknown", name:"⚠️ " + rawLabel + " (chưa có trong danh bạ)", branch:"Chưa rõ", group:"NB", km:15.0, hasPortFee:false, station:"saigon", kw:[] };
     }
     return UNKNOWN_PORT;
   }
@@ -700,7 +809,12 @@ textarea{min-height:92px;resize:vertical}
           state.depTime = obj.depTime || "06:00";
           state.selectedPlanIdx = typeof obj.selectedPlanIdx === "number" ? obj.selectedPlanIdx : 0;
           state.lastParsedInput = obj.lastParsedInput || "";
+          state.tripFees = Object.assign({ police: 0, border: 0, paper: 0, other: 0 }, obj.tripFees || {});
           state.config = Object.assign({}, DEFAULT_CONFIG, obj.config || {});
+          // Chuẩn hóa tiêu hao chạy mặc định từ 1.0 -> 0.83 L/km (10L / 12km thuận nước 10km/h)
+          if(oldBuild < 392 && Number(state.config.runFuel) === 1){
+            state.config.runFuel = 0.83;
+          }
         }
       }
     } catch(e){}
@@ -1098,8 +1212,10 @@ textarea{min-height:92px;resize:vertical}
           // 18 cm/h ≈ 1.0 km/h dòng đẩy/cản (giới hạn thực tế sà lan 330m³)
           var deltaV = Math.max(-2.7, Math.min(2.2, signedRate / 18));
           effSpeed = Math.max(4.5, stillSpeed + deltaV);
-          if(signedRate < -20) extraLoad = 1.08; // Đạp ga thêm khi ngược dòng mạnh
-          else if(signedRate > 20) extraLoad = 0.94; // Giảm ga nhẹ khi nước đẩy mạnh
+          // runFuel được đo chuẩn khi chạy xuôi nước (10km/h -> 10L/12km ≈ 0.83L/km)
+          if(signedRate < -20) extraLoad = 1.10; // Đạp ga nặng hơn khi ngược dòng mạnh
+          else if(signedRate < 10) extraLoad = 1.02; // Nước đứng / ngược nhẹ
+          else extraLoad = 1.00; // Thuận nước chuẩn định mức
         }
 
         if(signedRate >= 10) favDist += stepKm;
@@ -1875,69 +1991,364 @@ textarea{min-height:92px;resize:vertical}
     gtBox.innerHTML = gtHtml;
   }
 
+  function getZoneInfo(km){
+    var c = state.config;
+    if(km <= 12) return { key:"near", label:"Gần", badge:"badge-green", icon:"🟢", price: Number(c.priceNear) || 60000 };
+    if(km <= 20) return { key:"mid", label:"Trung bình", badge:"", icon:"🔵", price: Number(c.priceMid) || 65000 };
+    if(km <= 35) return { key:"far", label:"Xa", badge:"badge-amber", icon:"🟠", price: Number(c.priceFar) || 75000 };
+    return { key:"vfar", label:"Rất xa", badge:"badge-red", icon:"🔴", price: Number(c.priceVeryFar) || 90000 };
+  }
+
+  function ensureShipQuote(s){
+    var port = getPort(s.portId, s.portRaw);
+    var zone = getZoneInfo(port.km);
+    if(!s.quote || typeof s.quote !== "object"){
+      s.quote = {
+        unitPrice: zone.price,
+        priceManual: false,
+        hasPortFee: !!port.hasPortFee,
+        portFee: port.hasPortFee ? (Number(state.config.defPortFee) || 500000) : 0,
+        borderFee: 0,
+        paperFee: 0,
+        otherFee: 0,
+        passFeesToClient: false
+      };
+    } else if(!s.quote.priceManual){
+      s.quote.unitPrice = zone.price;
+    }
+    return s.quote;
+  }
+
+  function syncShipQuoteOnPortChange(s){
+    var port = getPort(s.portId, s.portRaw);
+    var zone = getZoneInfo(port.km);
+    var q = ensureShipQuote(s);
+    if(!q.priceManual) q.unitPrice = zone.price;
+    q.hasPortFee = !!port.hasPortFee;
+    q.portFee = q.hasPortFee ? (Number(state.config.defPortFee) || 500000) : 0;
+  }
+
+  function timePrefShortLabel(tp, etd){
+    var base = tp==="early" ? "Sáng <11:30" : tp==="noon" ? "Trưa 11–14h" : tp==="afternoon" ? "Chiều" : tp==="evening" ? "Tối 17–22:30" : "Linh hoạt";
+    return etd ? (base + " • ETD " + etd) : base;
+  }
+
   function renderSchedule(){
     var box = document.getElementById("shipEditorList");
     if(!state.ships.length){
-      box.innerHTML = '<div style="color:var(--muted);font-size:13px">Chưa có tàu nào. Bấm "➕ Thêm tàu" hoặc dán tin nhắn ở tab AI.</div>';
+      box.innerHTML = '<div style="color:var(--muted);font-size:13px">Chưa có tàu nào. Bấm "➕ Thêm" hoặc dán tin nhắn ở tab AI.</div>';
       return;
     }
     var html = "";
     state.ships.forEach(function(s, idx){
       var port = getPort(s.portId, s.portRaw);
+      var zone = getZoneInfo(port.km);
+      var q = ensureShipQuote(s);
       var isWarn = s.portUnmatched || s.portId === "unknown";
+      var isExp = state.expandedShipId === s.id;
       var tp = s.timePref || "";
-      html += '<div class="ship-card ' + (s.done ? 'done' : '') + '">';
-      html += '<div class="card-head" style="margin-bottom:8px"><strong>Tàu #' + (idx+1) + (s.done ? ' ✅ Đã cấp' : '') + (isWarn ? ' <span class="badge badge-amber">⚠️ Chọn vị trí</span>' : '') + '</strong>';
-      html += '<button type="button" class="btn btn-danger btn-sm" data-action="del-ship" data-idx="' + idx + '">✕ Xóa</button></div>';
-      html += '<div class="field"><label>1. Tên tàu</label><input type="text" data-field="name" data-idx="' + idx + '" value="' + esc(s.name) + '"></div>';
-      html += '<div class="btn-row" style="margin-top:0">';
-      html += '<div class="field"><label>2. Sản lượng (m³)</label><input type="number" data-field="vol" data-idx="' + idx + '" value="' + s.vol + '"></div>';
-      html += '<div class="field"><label>3. Ngày cấp</label><input type="date" data-field="date" data-idx="' + idx + '" value="' + esc(s.date || state.depDate) + '"></div>';
+
+      html += '<div class="ship-compact ' + (s.done ? 'done ' : '') + (isExp ? 'expanded' : '') + '">';
+      html += '<div class="sc-top">';
+      html += '<div class="sc-name">#' + (idx+1) + ' ' + esc(s.name) + (s.urgent ? ' 🚨' : '') + (s.done ? ' ✅' : '') + '</div>';
+      html += '<span class="badge" style="flex-shrink:0">' + s.vol + ' m³</span>';
       html += '</div>';
-      html += '<div class="field"><label>4. Vị trí Phao / Cảng</label>';
-      html += '<button type="button" class="port-btn ' + (isWarn ? 'warn' : '') + '" data-action="open-port-modal" data-idx="' + idx + '">';
-      html += '<div><div style="font-weight:700">' + esc(port.name) + '</div><div style="font-size:11px;color:var(--muted)">Nhánh ' + esc(port.branch) + ' • ' + port.km + ' km từ Bến ĐN</div></div>';
-      html += '<span class="badge">Đổi ▾</span></button></div>';
-      html += '<div class="btn-row" style="margin-top:0">';
-      html += '<div class="field"><label>5. Khung giờ hẹn</label><select data-field="timePref" data-idx="' + idx + '">';
-      html += '<option value=""' + (tp===""?' selected':'') + '>Linh hoạt</option>';
-      html += '<option value="early"' + (tp==="early"?' selected':'') + '>Sáng sớm (trước 11:30)</option>';
-      html += '<option value="noon"' + (tp==="noon"?' selected':'') + '>Trưa (11:00–14:00)</option>';
-      html += '<option value="afternoon"' + (tp==="afternoon"?' selected':'') + '>Chiều (13:30–17:30)</option>';
-      html += '<option value="evening"' + (tp==="evening"?' selected':'') + '>Tối (17:00–22:30)</option>';
-      html += '</select></div>';
-      html += '<div class="field"><label>6. Hạn chót ETD (nếu có)</label><input type="time" data-field="etd" data-idx="' + idx + '" value="' + esc(s.etd || "") + '"></div>';
+
+      html += '<div class="sc-meta">';
+      html += '<span class="sc-pill ' + (isWarn ? 'warn' : '') + '">📍 ' + esc(shortPortName(port, s)) + ' • ' + port.km + 'km</span>';
+      html += '<span class="sc-pill">' + zone.icon + ' ' + zone.label + '</span>';
+      html += '<span class="sc-pill">' + (q.hasPortFee ? '🏢 Phí cảng' : '⚓ Phao') + '</span>';
+      html += '<span class="sc-pill">🕒 ' + esc(timePrefShortLabel(tp, s.etd)) + ' • ' + vnDateShort(s.date || state.depDate) + '</span>';
       html += '</div>';
-      html += '<div class="field"><label>7. Ghi chú (receipt, yêu cầu...)</label><input type="text" data-field="note" data-idx="' + idx + '" value="' + esc(s.note || "") + '" placeholder="Không bắt buộc"></div>';
-      html += '<div class="field" style="margin-bottom:0"><div class="btn-row" style="margin-top:0">';
-      html += '<button type="button" class="btn ' + (s.urgent ? 'btn-danger' : 'btn-ghost') + '" data-action="toggle-urgent" data-idx="' + idx + '">' + (s.urgent ? '🚨 Ưu tiên gấp' : '⚪ Linh hoạt') + '</button>';
-      html += '<button type="button" class="btn ' + (s.done ? 'btn-green' : 'btn-ghost') + '" data-action="toggle-done" data-idx="' + idx + '">' + (s.done ? '✅ Đã cấp xong' : '⬜ Đánh dấu xong') + '</button>';
-      html += '</div></div></div>';
+
+      if(s.note && !isExp){
+        html += '<div class="sc-note">📝 ' + esc(s.note) + '</div>';
+      }
+
+      html += '<div class="sc-actions">';
+      html += '<button type="button" class="sc-btn ' + (isExp ? 'active-blue' : '') + '" data-action="toggle-expand-ship" data-idx="' + idx + '">' + (isExp ? '▲ Đóng' : '✏️ Sửa') + '</button>';
+      html += '<button type="button" class="sc-btn" data-action="open-port-modal" data-idx="' + idx + '">📍 Cảng</button>';
+      html += '<button type="button" class="sc-btn ' + (s.urgent ? 'active-red' : '') + '" data-action="toggle-urgent" data-idx="' + idx + '">' + (s.urgent ? '🚨 Gấp' : '⚪ Thường') + '</button>';
+      html += '<button type="button" class="sc-btn ' + (s.done ? 'active-green' : '') + '" data-action="toggle-done" data-idx="' + idx + '">' + (s.done ? '✅ Xong' : '⬜ Xong') + '</button>';
+      html += '</div>';
+
+      if(isExp){
+        html += '<div class="sc-editor">';
+        html += '<div class="field"><label>Tên tàu</label><input type="text" data-field="name" data-idx="' + idx + '" value="' + esc(s.name) + '"></div>';
+        html += '<div class="btn-row" style="margin-top:0">';
+        html += '<div class="field"><label>Sản lượng (m³)</label><input type="number" data-field="vol" data-idx="' + idx + '" value="' + s.vol + '"></div>';
+        html += '<div class="field"><label>Ngày cấp</label><input type="date" data-field="date" data-idx="' + idx + '" value="' + esc(s.date || state.depDate) + '"></div>';
+        html += '</div>';
+        html += '<div class="btn-row" style="margin-top:0">';
+        html += '<div class="field"><label>Khung giờ hẹn</label><select data-field="timePref" data-idx="' + idx + '">';
+        html += '<option value=""' + (tp===""?' selected':'') + '>Linh hoạt</option>';
+        html += '<option value="early"' + (tp==="early"?' selected':'') + '>Sáng (&lt;11:30)</option>';
+        html += '<option value="noon"' + (tp==="noon"?' selected':'') + '>Trưa (11–14h)</option>';
+        html += '<option value="afternoon"' + (tp==="afternoon"?' selected':'') + '>Chiều (13:30–17:30)</option>';
+        html += '<option value="evening"' + (tp==="evening"?' selected':'') + '>Tối (17–22:30)</option>';
+        html += '</select></div>';
+        html += '<div class="field"><label>Hạn ETD</label><input type="time" data-field="etd" data-idx="' + idx + '" value="' + esc(s.etd || "") + '"></div>';
+        html += '</div>';
+        html += '<div class="field"><label>Ghi chú</label><input type="text" data-field="note" data-idx="' + idx + '" value="' + esc(s.note || "") + '" placeholder="Receipt, giờ yêu cầu..."></div>';
+        html += '<div class="btn-row" style="margin-top:4px">';
+        html += '<button type="button" class="btn btn-ghost btn-xs" data-action="toggle-expand-ship" data-idx="' + idx + '">▲ Thu gọn</button>';
+        html += '<button type="button" class="btn btn-danger btn-xs" data-action="del-ship" data-idx="' + idx + '">✕ Xóa tàu này</button>';
+        html += '</div></div>';
+      }
+      html += '</div>';
     });
     box.innerHTML = html;
   }
 
-  function renderQuote(){
-    var box = document.getElementById("quoteSummary");
+  function computeDetailedQuote(){
     var pl = getSelectedPlan();
-    if(!pl || !pl.sim || !pl.sim.legs.length){
-      box.innerHTML = '<div style="color:var(--muted);font-size:13px">Chưa có tàu để lập báo giá.</div>';
-      return;
-    }
+    if(!pl || !pl.sim || !pl.sim.legs.length) return null;
+
     var sim = pl.sim;
     var cfg = state.config;
-    var fuelCost = sim.totalFuel * cfg.fuelPrice;
-    var revenue = sim.totalVol * cfg.waterPrice;
-    var profit = revenue - fuelCost;
-    box.innerHTML =
-      '<div class="kv-row"><span>Phương án đang áp dụng</span><strong style="color:var(--accent)">' + esc(pl.title) + '</strong></div>' +
-      '<div class="kv-row"><span>Tổng sản lượng cấp</span><strong>' + sim.totalVol + ' m³ (' + sim.legs.length + ' tàu)</strong></div>' +
-      '<div class="kv-row"><span>Tổng quãng đường (cả về bến)</span><strong>' + sim.totalKm + ' km (' + sim.favPct + '% thuận triều)</strong></div>' +
-      '<div class="kv-row"><span>Tổng thời gian chuyến</span><strong>' + fmtDur(sim.totalMin) + ' (chạy ' + fmtDur(sim.totalRunMin) + ' • bơm ' + fmtDur(sim.totalPumpMin) + ')</strong></div>' +
-      '<div class="kv-row"><span>Dầu chạy + Dầu bơm</span><strong>' + sim.fuelRun + ' L + ' + sim.fuelPump + ' L = ' + sim.totalFuel + ' L</strong></div>' +
-      '<div class="kv-row"><span>Chi phí dầu DO (' + fmtMoney(cfg.fuelPrice) + '/L)</span><strong style="color:var(--amber)">' + fmtMoney(fuelCost) + '</strong></div>' +
-      '<div class="kv-row"><span>Doanh thu dự kiến (' + fmtMoney(cfg.waterPrice) + '/m³)</span><strong style="color:var(--accent)">' + fmtMoney(revenue) + '</strong></div>' +
-      '<div class="kv-row"><span>Lợi nhuận gộp dự kiến</span><strong style="color:var(--green);font-size:15px">' + fmtMoney(profit) + '</strong></div>';
+    var tf = state.tripFees || { police:0, border:0, paper:0, other:0 };
+    var tripPolice = Number(tf.police) || 0;
+    var tripBorder = Number(tf.border) || 0;
+    var tripPaper = Number(tf.paper) || 0;
+    var tripOther = Number(tf.other) || 0;
+    var tripSharedTotal = tripPolice + tripBorder + tripPaper + tripOther;
+
+    var waterCostRate = Number(cfg.waterCost) || 0;
+    var fuelPrice = Number(cfg.fuelPrice) || 20500;
+    var pumpFuelDiv = Math.max(1, Number(cfg.pumpFuel) || 20);
+    var targetMargin = Math.max(5, Math.min(80, Number(cfg.targetMargin) || 30));
+
+    var sumKmWeight = 0;
+    sim.legs.forEach(function(l){ sumKmWeight += Math.max(1, l.port.km); });
+
+    var items = [];
+    var totWaterRev = 0, totPassFeeRev = 0;
+    var totPortFees = 0, totShipBorder = 0, totShipPaper = 0, totShipOther = 0;
+    var totWaterCost = 0;
+
+    sim.legs.forEach(function(l){
+      var s = l.ship;
+      var q = ensureShipQuote(s);
+      var zone = getZoneInfo(l.port.km);
+      var vol = Math.max(0, Number(s.vol) || 0);
+      var unitPrice = Number(q.unitPrice) || zone.price;
+      var waterRev = vol * unitPrice;
+
+      var portFee = q.hasPortFee ? (Number(q.portFee) || 0) : 0;
+      var shipBorder = Number(q.borderFee) || 0;
+      var shipPaper = Number(q.paperFee) || 0;
+      var shipOther = Number(q.otherFee) || 0;
+      var directFees = portFee + shipBorder + shipPaper + shipOther;
+      var passFeeRev = q.passFeesToClient ? directFees : 0;
+
+      // Phân bổ dầu chạy (chặng đến + tỷ lệ chặng về theo độ xa) & dầu bơm
+      var backShareRatio = Math.max(1, l.port.km) / Math.max(1, sumKmWeight);
+      var legFuelL = l.fuelRun + (sim.returnLeg ? sim.returnLeg.fuelRun * backShareRatio : 0) + (vol / pumpFuelDiv);
+      var legFuelCost = legFuelL * fuelPrice;
+      var shipWaterCost = vol * waterCostRate;
+      var sharedFeeShare = tripSharedTotal / Math.max(1, sim.legs.length);
+
+      var shipTotalCost = legFuelCost + shipWaterCost + directFees + sharedFeeShare;
+      var shipRevenue = waterRev + passFeeRev;
+      var shipProfit = shipRevenue - shipTotalCost;
+      var costPerM3 = vol > 0 ? Math.ceil(shipTotalCost / vol) : 0;
+      // Đơn giá đề xuất để đạt lợi nhuận mục tiêu (làm tròn lên bậc 1.000 đ)
+      var suggestBase = q.passFeesToClient ? (legFuelCost + shipWaterCost + sharedFeeShare) : shipTotalCost;
+      var suggestedPrice = vol > 0 ? Math.ceil((suggestBase / vol) / (1 - targetMargin / 100) / 1000) * 1000 : zone.price;
+      if(suggestedPrice < zone.price) suggestedPrice = zone.price;
+
+      totWaterRev += waterRev;
+      totPassFeeRev += passFeeRev;
+      totPortFees += portFee;
+      totShipBorder += shipBorder;
+      totShipPaper += shipPaper;
+      totShipOther += shipOther;
+      totWaterCost += shipWaterCost;
+
+      items.push({
+        ship: s,
+        port: l.port,
+        zone: zone,
+        quote: q,
+        vol: vol,
+        unitPrice: unitPrice,
+        waterRev: waterRev,
+        passFeeRev: passFeeRev,
+        portFee: portFee,
+        shipBorder: shipBorder,
+        shipPaper: shipPaper,
+        shipOther: shipOther,
+        directFees: directFees,
+        legFuelL: Math.round(legFuelL * 10) / 10,
+        legFuelCost: legFuelCost,
+        shipTotalCost: shipTotalCost,
+        shipRevenue: shipRevenue,
+        shipProfit: shipProfit,
+        costPerM3: costPerM3,
+        suggestedPrice: suggestedPrice
+      });
+    });
+
+    var totalFuelCost = sim.totalFuel * fuelPrice;
+    var totalBorderAll = tripBorder + totShipBorder;
+    var totalPaperAll = tripPaper + totShipPaper;
+    var totalOtherAll = tripOther + totShipOther;
+    var totalOpsFees = totPortFees + tripPolice + totalBorderAll + totalPaperAll + totalOtherAll;
+    var totalCost = totalFuelCost + totWaterCost + totalOpsFees;
+    var totalRevenue = totWaterRev + totPassFeeRev;
+    var netProfit = totalRevenue - totalCost;
+    var marginPct = totalRevenue > 0 ? Math.round((netProfit / totalRevenue) * 100) : 0;
+    var avgCostPerM3 = sim.totalVol > 0 ? Math.round(totalCost / sim.totalVol) : 0;
+
+    return {
+      plan: pl,
+      sim: sim,
+      items: items,
+      totWaterRev: totWaterRev,
+      totPassFeeRev: totPassFeeRev,
+      totalRevenue: totalRevenue,
+      totalFuelCost: totalFuelCost,
+      totWaterCost: totWaterCost,
+      totPortFees: totPortFees,
+      tripPolice: tripPolice,
+      totalBorderAll: totalBorderAll,
+      totalPaperAll: totalPaperAll,
+      totalOtherAll: totalOtherAll,
+      totalOpsFees: totalOpsFees,
+      totalCost: totalCost,
+      netProfit: netProfit,
+      marginPct: marginPct,
+      avgCostPerM3: avgCostPerM3
+    };
+  }
+
+  function renderQuote(){
+    var sumBox = document.getElementById("quoteSummary");
+    var listBox = document.getElementById("quoteShipList");
+    var tf = state.tripFees || { police:0, border:0, paper:0, other:0 };
+    var pIn = document.getElementById("tripFeePolice");
+    var bIn = document.getElementById("tripFeeBorder");
+    var paIn = document.getElementById("tripFeePaper");
+    var oIn = document.getElementById("tripFeeOther");
+    if(pIn && document.activeElement !== pIn) pIn.value = tf.police || "";
+    if(bIn && document.activeElement !== bIn) bIn.value = tf.border || "";
+    if(paIn && document.activeElement !== paIn) paIn.value = tf.paper || "";
+    if(oIn && document.activeElement !== oIn) oIn.value = tf.other || "";
+
+    var data = computeDetailedQuote();
+    if(!data){
+      sumBox.innerHTML = '<div style="color:var(--muted);font-size:13px">Chưa có tàu để lập báo giá.</div>';
+      if(listBox) listBox.innerHTML = '<div style="color:var(--muted);font-size:13px">Hãy thêm tàu ở tab AI hoặc Lịch Cấp.</div>';
+      return;
+    }
+
+    var sim = data.sim;
+    var cfg = state.config;
+    var profitColor = data.netProfit >= 0 ? "var(--green)" : "var(--red)";
+
+    var sumHtml = '<div class="q-summary-kpi">';
+    sumHtml += '<div class="q-kpi"><div class="q-kpi-lbl">Tổng thu khách</div><div class="q-kpi-num" style="color:var(--accent)">' + fmtMoney(data.totalRevenue) + '</div></div>';
+    sumHtml += '<div class="q-kpi"><div class="q-kpi-lbl">Tổng chi phí chuyến</div><div class="q-kpi-num" style="color:var(--amber)">' + fmtMoney(data.totalCost) + '</div></div>';
+    sumHtml += '<div class="q-kpi"><div class="q-kpi-lbl">Lãi ròng (' + data.marginPct + '%)</div><div class="q-kpi-num" style="color:' + profitColor + '">' + fmtMoney(data.netProfit) + '</div></div>';
+    sumHtml += '<div class="q-kpi"><div class="q-kpi-lbl">Giá vốn hòa vốn / m³</div><div class="q-kpi-num" style="color:#e2e8f0">' + fmtMoney(data.avgCostPerM3) + '</div></div>';
+    sumHtml += '</div>';
+
+    sumHtml += '<div class="kv-row"><span>Phương án đang áp dụng</span><strong style="color:var(--accent)">' + esc(data.plan.title.replace(/^[^\s]+\s/, "")) + '</strong></div>';
+    sumHtml += '<div class="kv-row"><span>Sản lượng & Hành trình</span><strong>' + sim.totalVol + ' m³ (' + sim.legs.length + ' tàu) • ' + sim.totalKm + ' km</strong></div>';
+    sumHtml += '<div class="kv-row"><span>⛽ Dầu DO (' + sim.fuelRun + 'L chạy + ' + sim.fuelPump + 'L bơm = ' + sim.totalFuel + 'L)</span><strong style="color:var(--amber)">' + fmtMoney(data.totalFuelCost) + '</strong></div>';
+    if(data.totWaterCost > 0){
+      sumHtml += '<div class="kv-row"><span>💧 Tiền nước gốc (' + fmtMoney(cfg.waterCost) + '/m³)</span><strong>' + fmtMoney(data.totWaterCost) + '</strong></div>';
+    }
+    sumHtml += '<div class="kv-row"><span>🏢 Tổng phí cảng / cầu bến</span><strong>' + fmtMoney(data.totPortFees) + '</strong></div>';
+    sumHtml += '<div class="kv-row"><span>👮 Công an • 🛂 Biên phòng • 📄 Giấy tờ</span><strong>' + fmtMoney(data.tripPolice + data.totalBorderAll + data.totalPaperAll) + '</strong></div>';
+    if(data.totalOtherAll > 0){
+      sumHtml += '<div class="kv-row"><span>🧾 Chi phí khác</span><strong>' + fmtMoney(data.totalOtherAll) + '</strong></div>';
+    }
+    if(data.totPassFeeRev > 0){
+      sumHtml += '<div class="kv-row"><span>➕ Phụ phí thu thêm từ khách</span><strong style="color:var(--green)">' + fmtMoney(data.totPassFeeRev) + '</strong></div>';
+    }
+    sumBox.innerHTML = sumHtml;
+
+    if(!listBox) return;
+    var sHtml = "";
+    data.items.forEach(function(it){
+      var sIdx = state.ships.indexOf(it.ship);
+      var q = it.quote;
+      var isLowMargin = it.shipProfit < 0 || (it.shipRevenue > 0 && (it.shipProfit / it.shipRevenue) < 0.12);
+
+      sHtml += '<div class="q-ship-card">';
+      sHtml += '<div class="q-ship-head">';
+      sHtml += '<strong style="font-size:13.5px">' + esc(it.ship.name) + ' (' + it.vol + ' m³)</strong>';
+      sHtml += '<span class="badge ' + it.zone.badge + '">' + it.zone.icon + ' ' + it.zone.label + ' • ' + it.port.km + 'km</span>';
+      sHtml += '</div>';
+      sHtml += '<div style="font-size:11.5px;color:var(--muted);margin-bottom:6px">📍 ' + esc(shortPortName(it.port, it.ship)) + ' • Dầu phân bổ ~' + it.legFuelL + 'L (' + fmtMoney(it.legFuelCost) + ')</div>';
+
+      sHtml += '<div class="q-grid-2" style="margin-top:0">';
+      sHtml += '<div><label class="q-mini-label">Đơn giá bán (đ/m³)</label><input type="number" class="q-mini-in" data-qfield="unitPrice" data-idx="' + sIdx + '" step="1000" value="' + it.unitPrice + '"></div>';
+      sHtml += '<div><label class="q-mini-label">Phí cảng (đ) ' + (q.hasPortFee ? '🏢' : '⚓') + '</label><input type="number" class="q-mini-in" data-qfield="portFee" data-idx="' + sIdx + '" step="50000" value="' + (q.hasPortFee ? q.portFee : 0) + '"' + (q.hasPortFee ? '' : ' disabled style="opacity:.45"') + '></div>';
+      sHtml += '</div>';
+
+      sHtml += '<div class="q-fee-toggle">';
+      sHtml += '<label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" data-qcheck="hasPortFee" data-idx="' + sIdx + '"' + (q.hasPortFee ? ' checked' : '') + ' style="width:15px;height:15px"> Có phí cảng</label>';
+      sHtml += '<label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" data-qcheck="passFeesToClient" data-idx="' + sIdx + '"' + (q.passFeesToClient ? ' checked' : '') + ' style="width:15px;height:15px"> Khách chịu phí</label>';
+      sHtml += '</div>';
+
+      sHtml += '<div class="q-grid-2">';
+      sHtml += '<div><label class="q-mini-label">🛂 Biên phòng riêng (đ)</label><input type="number" class="q-mini-in" data-qfield="borderFee" data-idx="' + sIdx + '" step="50000" value="' + (q.borderFee || "") + '" placeholder="0"></div>';
+      sHtml += '<div><label class="q-mini-label">📄 Giấy tờ riêng (đ)</label><input type="number" class="q-mini-in" data-qfield="paperFee" data-idx="' + sIdx + '" step="50000" value="' + (q.paperFee || "") + '" placeholder="0"></div>';
+      sHtml += '</div>';
+
+      sHtml += '<div class="q-stat-bar">';
+      sHtml += '<span class="sc-pill">Thu: <strong style="color:var(--accent)">' + fmtMoney(it.shipRevenue) + '</strong></span>';
+      sHtml += '<span class="sc-pill">Vốn/m³: <strong>' + fmtMoney(it.costPerM3) + '</strong></span>';
+      sHtml += '<span class="sc-pill ' + (it.shipProfit >= 0 ? 'good' : 'bad') + '">Lãi: <strong>' + fmtMoney(it.shipProfit) + '</strong></span>';
+      if(it.suggestedPrice > it.unitPrice){
+        sHtml += '<button type="button" class="btn btn-purple btn-sm" style="padding:2px 7px;font-size:11px" data-action="apply-suggest-price" data-idx="' + sIdx + '" data-price="' + it.suggestedPrice + '">✨ Gợi ý ' + fmtMoney(it.suggestedPrice) + '/m³</button>';
+      }
+      sHtml += '</div>';
+
+      if(isLowMargin){
+        sHtml += '<div class="q-warn-box">⚠️ Tàu ' + esc(it.zone.label.toLowerCase()) + ' (' + it.port.km + 'km) lấy ' + it.vol + 'm³ + phí ' + fmtMoney(it.directFees) + ' → giá vốn đã tới <strong>' + fmtMoney(it.costPerM3) + '/m³</strong>. Nên báo tối thiểu <strong>' + fmtMoney(it.suggestedPrice) + '/m³</strong> hoặc tách phụ phí cho khách chịu.</div>';
+      }
+      sHtml += '</div>';
+    });
+    listBox.innerHTML = sHtml;
+  }
+
+  function formatClientQuoteText(data){
+    var lines = ["💧 BÁO GIÁ CẤP NƯỚC NGỌT SÀ LAN (" + vnDateShort(state.depDate) + ")"];
+    data.items.forEach(function(it, i){
+      var line = (i+1) + ". " + it.ship.name + " (" + shortPortName(it.port, it.ship) + "): " +
+        it.vol + " m³ × " + fmtMoney(it.unitPrice) + " = " + fmtMoney(it.waterRev);
+      if(it.passFeeRev > 0){
+        line += " + Phụ phí cảng/thủ tục " + fmtMoney(it.passFeeRev) + " = " + fmtMoney(it.shipRevenue);
+      } else {
+        line += " (trọn gói)";
+      }
+      lines.push(line);
+    });
+    lines.push("————————————");
+    lines.push("Tổng sản lượng: " + data.sim.totalVol + " m³");
+    lines.push("Tổng thanh toán: " + fmtMoney(data.totalRevenue));
+    return lines.join("\n");
+  }
+
+  function formatInternalQuoteText(data){
+    var sim = data.sim;
+    var lines = [
+      "📊 BẢNG TÍNH NỘI BỘ CHUYẾN SÀ LAN (" + vnDateShort(state.depDate) + " • Rời " + state.depTime + ")",
+      "Tổng: " + sim.totalVol + "m³ (" + sim.legs.length + " tàu) • " + sim.totalKm + "km (" + sim.favPct + "% thuận)",
+      "⛽ Dầu DO: " + sim.fuelRun + "L chạy + " + sim.fuelPump + "L bơm = " + sim.totalFuel + "L → " + fmtMoney(data.totalFuelCost)
+    ];
+    if(data.totWaterCost > 0) lines.push("💧 Nước gốc: " + fmtMoney(data.totWaterCost));
+    lines.push("🏢 Phí cảng: " + fmtMoney(data.totPortFees));
+    lines.push("👮 Công an: " + fmtMoney(data.tripPolice) + " | 🛂 Biên phòng: " + fmtMoney(data.totalBorderAll) + " | 📄 Giấy tờ: " + fmtMoney(data.totalPaperAll));
+    if(data.totalOtherAll > 0) lines.push("🧾 Chi phí khác: " + fmtMoney(data.totalOtherAll));
+    lines.push("————————————");
+    lines.push("Tổng thu: " + fmtMoney(data.totalRevenue));
+    lines.push("Tổng chi: " + fmtMoney(data.totalCost) + " (Giá vốn ~" + fmtMoney(data.avgCostPerM3) + "/m³)");
+    lines.push("Lãi ròng dự kiến: " + fmtMoney(data.netProfit) + " (" + data.marginPct + "%)");
+    return lines.join("\n");
   }
 
   function renderTide(){
@@ -2029,6 +2440,17 @@ textarea{min-height:92px;resize:vertical}
     document.getElementById("portDirectory").innerHTML = dirHtml;
   }
 
+  function updateFuelCalcHint(){
+    var el = document.getElementById("fuelCalcHint");
+    if(!el) return;
+    var spd = Number(document.getElementById("cfgSpeed").value) || state.config.speed || 10;
+    var rf = Number(document.getElementById("cfgRunFuel").value) || state.config.runFuel || 0.83;
+    var lPerHour = Math.round(rf * spd * 100) / 100;
+    var l12Km = Math.round(rf * 12 * 10) / 10;
+    var lAgainst = Math.round((lPerHour * 1.10 / Math.max(4.5, spd * 0.6)) * 100) / 100;
+    el.innerHTML = "⛽ <strong>Quy đổi thực tế:</strong> <strong>" + lPerHour.toFixed(2).replace(".",",") + " L/giờ</strong> máy chính • Đi 12 km nước xuôi (" + spd + " km/h) = <strong>" + l12Km.toFixed(1).replace(".",",") + " L</strong> • Ngược dòng mạnh ~<strong>" + lAgainst.toFixed(2).replace(".",",") + " L/km</strong>.";
+  }
+
   function renderSettings(){
     var c = state.config;
     document.getElementById("cfgTideUrl").value = c.tideUrl || DEFAULT_TIDE_URL;
@@ -2039,7 +2461,17 @@ textarea{min-height:92px;resize:vertical}
     document.getElementById("cfgPumpFuel").value = c.pumpFuel;
     document.getElementById("cfgRunFuel").value = c.runFuel;
     document.getElementById("cfgFuelPrice").value = c.fuelPrice;
-    document.getElementById("cfgWaterPrice").value = c.waterPrice;
+    document.getElementById("cfgWaterCost").value = c.waterCost || 0;
+    document.getElementById("cfgTargetMargin").value = c.targetMargin || 30;
+    document.getElementById("cfgPriceNear").value = c.priceNear || 60000;
+    document.getElementById("cfgPriceMid").value = c.priceMid || 65000;
+    document.getElementById("cfgPriceFar").value = c.priceFar || 75000;
+    document.getElementById("cfgPriceVeryFar").value = c.priceVeryFar || 90000;
+    document.getElementById("cfgDefPortFee").value = c.defPortFee || 500000;
+    document.getElementById("cfgDefPoliceFee").value = c.defPoliceFee || 200000;
+    document.getElementById("cfgDefBorderFee").value = c.defBorderFee || 300000;
+    document.getElementById("cfgDefPaperFee").value = c.defPaperFee || 200000;
+    updateFuelCalcHint();
   }
 
   function switchTab(t){
@@ -2199,8 +2631,48 @@ textarea{min-height:92px;resize:vertical}
       if(cachedPlans[idx]) copyText(formatPlanZaloText(cachedPlans[idx]), "✓ Đã copy kế hoạch gửi Zalo");
     }
     else if(act === "add-ship"){
-      state.ships.push({ id:"s_"+Date.now(), name:"Tàu "+(state.ships.length+1), vol:80, portId:"unknown", portRaw:"", portUnmatched:true, date:state.depDate, note:"", etd:"", urgent:false, timePref:"", done:false });
+      var newId = "s_" + Date.now();
+      state.ships.push({ id:newId, name:"Tàu "+(state.ships.length+1), vol:80, portId:"unknown", portRaw:"", portUnmatched:true, date:state.depDate, note:"", etd:"", urgent:false, timePref:"", done:false });
+      state.expandedShipId = newId;
       saveState(); renderAll();
+    }
+    else if(act === "toggle-expand-ship" && !isNaN(idx) && state.ships[idx]){
+      var sid = state.ships[idx].id;
+      state.expandedShipId = (state.expandedShipId === sid) ? "" : sid;
+      renderSchedule();
+    }
+    else if(act === "apply-default-trip-fees"){
+      state.tripFees = {
+        police: Number(state.config.defPoliceFee) || 200000,
+        border: Number(state.config.defBorderFee) || 300000,
+        paper: Number(state.config.defPaperFee) || 200000,
+        other: state.tripFees ? (Number(state.tripFees.other) || 0) : 0
+      };
+      saveState(); renderQuote();
+      showToast("✓ Đã điền định mức phí chung toàn chuyến");
+    }
+    else if(act === "auto-price-ships"){
+      state.ships.forEach(function(s){
+        var port = getPort(s.portId, s.portRaw);
+        var zone = getZoneInfo(port.km);
+        var q = ensureShipQuote(s);
+        q.unitPrice = zone.price;
+        q.priceManual = false;
+        q.hasPortFee = !!port.hasPortFee;
+        q.portFee = q.hasPortFee ? (Number(state.config.defPortFee) || 500000) : 0;
+      });
+      saveState(); renderQuote(); renderSchedule();
+      showToast("✨ Đã tự áp giá vùng & phí cảng theo vị trí từng tàu");
+    }
+    else if(act === "apply-suggest-price" && !isNaN(idx) && state.ships[idx]){
+      var sp = Number(actEl.getAttribute("data-price")) || 0;
+      if(sp > 0){
+        var qS = ensureShipQuote(state.ships[idx]);
+        qS.unitPrice = sp;
+        qS.priceManual = true;
+        saveState(); renderQuote();
+        showToast("✓ Đã áp đơn giá gợi ý " + fmtMoney(sp) + "/m³");
+      }
     }
     else if(act === "del-ship" && !isNaN(idx)){
       state.ships.splice(idx, 1); saveState(); renderAll();
@@ -2215,9 +2687,11 @@ textarea{min-height:92px;resize:vertical}
     else if(act === "close-modal") closePortModal();
     else if(act === "pick-port"){
       if(state.editingPortShipIdx >= 0 && state.ships[state.editingPortShipIdx]){
-        state.ships[state.editingPortShipIdx].portId = actEl.getAttribute("data-port");
-        state.ships[state.editingPortShipIdx].portRaw = "";
-        state.ships[state.editingPortShipIdx].portUnmatched = false;
+        var sh = state.ships[state.editingPortShipIdx];
+        sh.portId = actEl.getAttribute("data-port");
+        sh.portRaw = "";
+        sh.portUnmatched = false;
+        syncShipQuoteOnPortChange(sh);
         saveState(); renderAll();
       }
       closePortModal();
@@ -2238,14 +2712,24 @@ textarea{min-height:92px;resize:vertical}
       state.config.speed = Number(document.getElementById("cfgSpeed").value) || 10;
       state.config.pumpRate = Number(document.getElementById("cfgPumpRate").value) || 60;
       state.config.pumpFuel = Number(document.getElementById("cfgPumpFuel").value) || 20;
-      state.config.runFuel = Number(document.getElementById("cfgRunFuel").value) || 1.0;
+      state.config.runFuel = Number(document.getElementById("cfgRunFuel").value) || 0.83;
       state.config.fuelPrice = Number(document.getElementById("cfgFuelPrice").value) || 20500;
-      state.config.waterPrice = Number(document.getElementById("cfgWaterPrice").value) || 65000;
-      saveState(); renderAll(); showToast("✓ Đã lưu cài đặt");
+      state.config.waterCost = Number(document.getElementById("cfgWaterCost").value) || 0;
+      state.config.targetMargin = Number(document.getElementById("cfgTargetMargin").value) || 30;
+      state.config.priceNear = Number(document.getElementById("cfgPriceNear").value) || 60000;
+      state.config.priceMid = Number(document.getElementById("cfgPriceMid").value) || 65000;
+      state.config.priceFar = Number(document.getElementById("cfgPriceFar").value) || 75000;
+      state.config.priceVeryFar = Number(document.getElementById("cfgPriceVeryFar").value) || 90000;
+      state.config.waterPrice = state.config.priceMid;
+      state.config.defPortFee = Number(document.getElementById("cfgDefPortFee").value) || 500000;
+      state.config.defPoliceFee = Number(document.getElementById("cfgDefPoliceFee").value) || 200000;
+      state.config.defBorderFee = Number(document.getElementById("cfgDefBorderFee").value) || 300000;
+      state.config.defPaperFee = Number(document.getElementById("cfgDefPaperFee").value) || 200000;
+      saveState(); renderAll(); showToast("✓ Đã lưu định mức & bảng giá");
     }
     else if(act === "reset-app"){
       try { localStorage.removeItem(STORAGE_KEY); } catch(err){}
-      state.ships = []; state.lastParsedInput = ""; state.selectedPlanIdx = 0; state.config = Object.assign({}, DEFAULT_CONFIG);
+      state.ships = []; state.lastParsedInput = ""; state.expandedShipId = ""; state.tripFees = { police:0, border:0, paper:0, other:0 }; state.selectedPlanIdx = 0; state.config = Object.assign({}, DEFAULT_CONFIG);
       renderAll(); showToast("♻️ Đã khôi phục mặc định");
     }
     else if(act === "copy-zalo"){
@@ -2253,27 +2737,46 @@ textarea{min-height:92px;resize:vertical}
       if(!plZ){ showToast("Chưa có tàu để sao chép"); return; }
       copyText(formatPlanZaloText(plZ), "✓ Đã copy lệnh gửi Zalo");
     }
-    else if(act === "copy-quote"){
-      var plQ = getSelectedPlan();
-      if(!plQ){ showToast("Chưa có tàu để lập báo giá"); return; }
-      var cfg = state.config, sim = plQ.sim;
-      var fuelCost = sim.totalFuel * cfg.fuelPrice;
-      var revenue = sim.totalVol * cfg.waterPrice;
-      var qLines = [
-        "💰 BÁO GIÁ CHUYẾN SÀ LAN (" + vnDateShort(state.depDate) + ")",
-        formatPlanZaloText(plQ),
-        "Chi phí dầu DO: " + fmtMoney(fuelCost),
-        "Doanh thu dự kiến: " + fmtMoney(revenue),
-        "Lợi nhuận gộp: " + fmtMoney(revenue - fuelCost)
-      ];
-      copyText(qLines.join("\n"), "✓ Đã copy bảng Báo Giá");
+    else if(act === "copy-quote-client"){
+      var qDataC = computeDetailedQuote();
+      if(!qDataC){ showToast("Chưa có tàu để lập báo giá"); return; }
+      copyText(formatClientQuoteText(qDataC), "✓ Đã copy Báo Giá gửi khách");
+    }
+    else if(act === "copy-quote-internal"){
+      var qDataI = computeDetailedQuote();
+      if(!qDataI){ showToast("Chưa có tàu để lập bảng nội bộ"); return; }
+      copyText(formatInternalQuoteText(qDataI), "✓ Đã copy Bảng Tính Nội Bộ");
     }
   });
 
   document.addEventListener("input", function(e){
-    if(e.target.id === "portSearch"){ renderPortModalList(e.target.value); return; }
-    var f = e.target.getAttribute("data-field");
+    var id = e.target.id;
+    if(id === "portSearch"){ renderPortModalList(e.target.value); return; }
+    if(id === "cfgSpeed" || id === "cfgRunFuel"){ updateFuelCalcHint(); return; }
+    if(id === "tripFeePolice" || id === "tripFeeBorder" || id === "tripFeePaper" || id === "tripFeeOther"){
+      state.tripFees = state.tripFees || { police:0, border:0, paper:0, other:0 };
+      if(id === "tripFeePolice") state.tripFees.police = Number(e.target.value) || 0;
+      else if(id === "tripFeeBorder") state.tripFees.border = Number(e.target.value) || 0;
+      else if(id === "tripFeePaper") state.tripFees.paper = Number(e.target.value) || 0;
+      else if(id === "tripFeeOther") state.tripFees.other = Number(e.target.value) || 0;
+      saveState(); renderQuote(); return;
+    }
+    var qf = e.target.getAttribute("data-qfield");
     var idx = parseInt(e.target.getAttribute("data-idx"), 10);
+    if(qf && !isNaN(idx) && state.ships[idx]){
+      var q = ensureShipQuote(state.ships[idx]);
+      q[qf] = Number(e.target.value) || 0;
+      if(qf === "unitPrice") q.priceManual = true;
+      saveState();
+      // Chỉ cập nhật tổng & cảnh báo, không render lại input đang gõ để tránh mất focus
+      var curId = e.target;
+      var selStart = curId.selectionStart;
+      renderQuote();
+      var refocused = document.querySelector('[data-qfield="' + qf + '"][data-idx="' + idx + '"]');
+      if(refocused){ refocused.focus(); try{ refocused.setSelectionRange(selStart, selStart); }catch(err){} }
+      return;
+    }
+    var f = e.target.getAttribute("data-field");
     if(f && !isNaN(idx) && state.ships[idx]){
       state.ships[idx][f] = f === "vol" ? (Number(e.target.value)||0) : e.target.value;
       saveState(); renderAI(); renderQuote();
@@ -2283,11 +2786,20 @@ textarea{min-height:92px;resize:vertical}
   document.addEventListener("change", function(e){
     if(e.target.id === "depDate"){ state.depDate = e.target.value; saveState(); renderAI(); renderQuote(); renderTide(); return; }
     if(e.target.id === "depTime"){ state.depTime = e.target.value; saveState(); renderAI(); renderQuote(); renderTide(); return; }
-    var f = e.target.getAttribute("data-field");
+    var qc = e.target.getAttribute("data-qcheck");
     var idx = parseInt(e.target.getAttribute("data-idx"), 10);
+    if(qc && !isNaN(idx) && state.ships[idx]){
+      var q = ensureShipQuote(state.ships[idx]);
+      q[qc] = !!e.target.checked;
+      if(qc === "hasPortFee"){
+        q.portFee = q.hasPortFee ? (q.portFee || Number(state.config.defPortFee) || 500000) : 0;
+      }
+      saveState(); renderQuote(); renderSchedule(); return;
+    }
+    var f = e.target.getAttribute("data-field");
     if(f && !isNaN(idx) && state.ships[idx]){
       state.ships[idx][f] = f === "vol" ? (Number(e.target.value)||0) : e.target.value;
-      saveState(); renderAI(); renderQuote();
+      saveState(); renderAI(); renderQuote(); renderSchedule();
     }
   });
 
