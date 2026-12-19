@@ -1,5 +1,5 @@
 {
-  "version": "4.0.0",
-  "build": 400,
-  "notes": "AI Suy Diễn 2 Con Nước (A→B→C): ưu tiên đi xuôi nước, tự chia điểm trung chuyển B (Mũi Đèn Đỏ / Phao Đường Thủy, Ngã ba Bình Khánh) đậu chờ đổi nước, chỉ chạy ngược nước khi tàu lịch gấp/sắp rời."
+  "version": "4.2.0",
+  "build": 420,
+  "notes": "Thay khung Mốc triều trong Lịch trình chi tiết bằng Biểu đồ thủy triều 24h thu phóng gọn gàng (pinch 2 ngón / kéo ngang / + / − / 🎯), hiển thị giờ đi–về và đánh dấu trực tiếp các đoạn chạy xuôi, chạy ngược, dừng chờ con nước và cập bơm tàu."
 }
