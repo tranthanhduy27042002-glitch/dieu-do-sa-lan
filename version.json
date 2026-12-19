@@ -1,5 +1,5 @@
 {
-  "version": "3.8.2",
-  "build": 382,
-  "notes": "Tự dọn tàu ảo lưu tạm từ v3.8.0, cải thiện đọc tên tàu/ghi chú, không gán nhầm Phao Đường Thủy 3, bấm AI Tối ưu tự đọc ô tin nhắn mới."
+  "version": "3.9.0",
+  "build": 390,
+  "notes": "AI Hydro-Pareto tối đa: tách dòng chảy 2 đoạn qua ngã ba, tính vận tốc/dầu theo cm/h triều GitHub v7.1.2, kiểm tra kịp tàu #2 #3, tự so sánh Đậu chờ triều vs Bơm xa trước đón nước lớn quay về."
 }
