@@ -1,5 +1,5 @@
 {
-  "version": "3.9.2",
-  "build": 392,
-  "notes": "Thu gọn thẻ Lịch Cấp dạng danh sách dễ nhìn; nâng cấp Báo Giá theo vùng gần/xa, phí cảng, công an, biên phòng, đăng ký giấy tờ; chuẩn hóa tiêu hao chạy 0.83 L/km (10L/12km xuôi 10km/h)."
+  "version": "3.9.3",
+  "build": 393,
+  "notes": "Chuyển các khoản phí bên Báo Giá sang dấu tick 1 chạm đọc trực tiếp từ Cài Đặt; tối ưu hóa hiển thị Tab Cài Đặt dạng nhóm thu gọn sạch sẽ trên điện thoại."
 }
