@@ -1,5 +1,5 @@
 {
-  "version": "4.4.0",
-  "build": 440,
-  "notes": "Ưu tiên rời bến đúng đầu con nước ròng & quay về lúc nước lớn mạnh để tiết kiệm tối đa nhiên liệu (~2.7 ga, 11.5 km/h, 0.65 L/km khi xuôi mạnh); đồng bộ danh bạ 48 điểm (Cảng, Phao, Khu neo) trên 8 nhánh sông kèm bộ lọc & nhận diện từ khóa chống nhầm."
+  "version": "4.5.0",
+  "build": 450,
+  "notes": "Cộng +10% km thực tế cho toàn bộ 49 điểm (không tuyến thượng lưu ĐN, không đi rạch tắt); giữ nguyên chuẩn dầu xuôi 10L/12km (0.83 L/km) không đổi; bổ sung Phao Hải Long (P.HL) và nhận diện đầy đủ tên phao viết tắt (p.sr, p.pl, p.hl, p.dt, p.pm, p.bvp, p.bp, p.lt...)."
 }
