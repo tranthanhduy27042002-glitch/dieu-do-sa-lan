@@ -1,5 +1,5 @@
 {
-  "version": "4.7.0",
-  "build": 470,
-  "notes": "Khi tắt tick quay về Bến ĐN và hầm còn nước (>0 m³), mặc định sà lan chạy về Cảng Rau Quả (K16 — 16,9 km) đậu chờ và luôn chờ đi 100% xuôi nước (0 km ngược nước); bổ sung Cảng Rau Quả (K16) thành điểm riêng (50 điểm) và tự đồng bộ CAT Trạm SG."
+  "version": "4.8.0",
+  "build": 480,
+  "notes": "Tối ưu toàn diện Tab Triều: thanh chuyển đổi ngày thực (◀ / lịch chọn ngày / ▶ + nút nhanh Hôm qua • Hôm nay • Ngày mai • Ngày đi), 5 trạm hiển thị gọn không cắt chữ, biểu đồ 24h mượt có đầy đủ mốc giờ 0h–24h, chấm giờ đỉnh/đáy ngay trên đường cong và chạm kéo soi mực nước theo từng giờ."
 }

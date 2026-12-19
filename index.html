@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AI Điều Độ & Báo Giá Sà Lan v4.7.0</title>
+<title>AI Điều Độ & Báo Giá Sà Lan v4.8.0</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
@@ -168,20 +168,79 @@ textarea{min-height:92px;resize:vertical}
 .gt-tag.bad{border-color:rgba(239,68,68,.55);color:#fca5a5}
 .gt-wait{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);border-radius:7px;padding:5px 8px;font-size:11.5px;color:#fde68a;margin-top:6px}
 .gt-note{font-size:11.5px;color:#93c5fd;margin-top:5px}
-.station-tabs{
-  display:flex;gap:6px;overflow-x:auto;max-width:100%;
-  padding-bottom:4px;margin-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+.tide-date-bar{
+  display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:6px;
+  align-items:center;margin-bottom:7px;width:100%;
 }
-.station-tabs::-webkit-scrollbar{display:none}
-.st-btn{flex:0 0 auto;background:#0a1222;border:1px solid var(--border);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
+.td-nav-btn{
+  background:#16223b;border:1px solid var(--border);border-radius:10px;
+  height:36px;color:#e2e8f0;font-size:14px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.td-nav-btn:active{background:#1e3a5f;border-color:var(--accent);color:#7dd3fc}
+.td-date-pill{
+  position:relative;height:36px;background:#0a1222;border:1px solid var(--border);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:0 10px;font-size:12.5px;font-weight:800;color:#e2e8f0;cursor:pointer;
+  overflow:hidden;white-space:nowrap;
+}
+.td-date-pill.today{border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.10);color:#7dd3fc}
+.td-date-pill input[type=date]{
+  position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:none;padding:0;
+}
+.td-quick-row{
+  display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:8px;
+}
+.td-qbtn{
+  background:#0a1222;border:1px solid var(--border);border-radius:999px;
+  padding:4px 9px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;
+  white-space:nowrap;
+}
+.td-qbtn.active{background:rgba(56,189,248,.18);border-color:var(--accent);color:#7dd3fc}
+.td-qbtn.dep{border-color:rgba(168,85,247,.45);color:#d8b4fe}
+.td-qbtn.dep.active{background:rgba(168,85,247,.22);border-color:var(--purple);color:#f3e8ff}
+.station-tabs{
+  display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px;width:100%;
+}
+.st-btn{
+  flex:1 1 auto;background:#0a1222;border:1px solid var(--border);border-radius:9px;
+  padding:6px 8px;font-size:11.5px;font-weight:700;color:var(--muted);
+  cursor:pointer;white-space:nowrap;text-align:center;
+}
 .st-btn.active{background:var(--accent);border-color:var(--accent);color:#061224}
-.tide-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px;width:100%}
-.kpi-box{background:#0a1222;border:1px solid var(--border);border-radius:11px;padding:9px 10px;min-width:0}
-.kpi-label{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi-val{font-size:21px;font-weight:800;margin-top:2px;color:var(--accent)}
-.svg-wrap{background:#08101f;border:1px solid var(--border);border-radius:12px;padding:8px;margin-bottom:10px;width:100%;overflow:hidden}
+.tide-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:9px;width:100%}
+.kpi-box{background:#0a1222;border:1px solid var(--border);border-radius:11px;padding:8px 10px;min-width:0}
+.kpi-label{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.kpi-val{font-size:21px;font-weight:800;margin-top:2px;color:var(--accent);line-height:1.15}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3}
+.kpi-sub.rise{color:#34d399}
+.kpi-sub.ebb{color:#fbbf24}
+.svg-wrap{
+  background:#070e1d;border:1px solid var(--border);border-radius:12px;
+  padding:6px 6px 5px;margin-bottom:9px;width:100%;overflow:hidden;
+}
+.tide-chart-vp{
+  width:100%;height:164px;position:relative;touch-action:pan-y;
+  user-select:none;-webkit-user-select:none;cursor:crosshair;
+}
+.tide-chart-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:4px 3px 0;font-size:10.5px;color:var(--muted);min-height:18px;
+}
+.tide-chart-foot strong{color:#f1f5f9}
 .extrema-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
-.ext-item{background:#0a1222;border:1px solid var(--border);border-radius:9px;padding:7px 9px;display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:4px;min-width:0}
+.ext-item{
+  background:#0a1222;border:1px solid var(--border);border-radius:9px;
+  padding:7px 9px;display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;gap:4px;min-width:0;cursor:pointer;transition:border-color .15s,background .15s;
+}
+.ext-item:active{opacity:.85}
+.ext-item.next-up{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.09)}
+.ext-item.is-low.next-up{border-color:rgba(245,158,11,.6);background:rgba(245,158,11,.09)}
+.tide-src-meta{
+  font-size:11px;color:var(--muted);margin-top:8px;display:flex;
+  align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+}
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;width:100%;max-width:100vw;z-index:50;
   background:rgba(11,17,32,.97);backdrop-filter:blur(10px);
@@ -498,7 +557,7 @@ textarea{min-height:92px;resize:vertical}
 <body>
 
 <header class="app-header">
-  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v4.7.0</span></div>
+  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v4.8.0</span></div>
   <div class="header-pills">
     <div id="liveClock" class="clock-pill">--/-- • --:--</div>
     <div id="tideSyncBadge" class="status-pill">• v7.1.2</div>
@@ -575,7 +634,7 @@ textarea{min-height:92px;resize:vertical}
     <div class="card">
       <div class="card-head">
         <span class="card-title">3. AI Điều độ tối ưu (Hydro-Pareto)</span>
-        <span class="badge badge-purple">AI v4.7.0</span>
+        <span class="badge badge-purple">AI v4.8.0</span>
       </div>
       <div class="btn-row-3">
         <button type="button" class="btn btn-purple btn-xs" data-action="ai-optimize">🤖 Chạy AI</button>
@@ -661,29 +720,45 @@ textarea{min-height:92px;resize:vertical}
   <!-- TAB 4: TRIỀU & TUYẾN -->
   <section id="tab-tide" class="tab-panel">
     <div class="card">
-      <div class="card-head">
-        <span class="card-title">Lịch thủy triều chuẩn v7.1.2</span>
+      <div class="card-head" style="flex-wrap:nowrap;margin-bottom:8px">
+        <span class="card-title">🌊 Lịch thủy triều v7.1.2</span>
         <div class="head-tools">
-          <button type="button" class="btn btn-ghost btn-sm" id="tideDateToggleBtn" data-action="toggle-tide-date">📅 Xem ngày rời bến</button>
           <button type="button" class="btn btn-primary btn-sm" data-action="sync-tide">🔄 Đồng bộ</button>
         </div>
       </div>
-      <div id="tideSourceInfo" style="font-size:12px;color:var(--muted);margin-bottom:10px"></div>
+
+      <div class="tide-date-bar">
+        <button type="button" class="td-nav-btn" data-action="tide-prev-day" aria-label="Ngày trước">◀</button>
+        <label class="td-date-pill today" id="tideDatePill">
+          <span id="tideDateLabel">Hôm nay • --/--</span>
+          <input type="date" id="tideDateInput" aria-label="Chọn ngày xem thủy triều">
+        </label>
+        <button type="button" class="td-nav-btn" data-action="tide-next-day" aria-label="Ngày sau">▶</button>
+      </div>
+
+      <div class="td-quick-row" id="tideQuickDays"></div>
       <div id="stationTabs" class="station-tabs"></div>
+
       <div class="tide-kpi">
         <div class="kpi-box">
-          <div class="kpi-label" id="tideNowLabel">Mực nước hiện tại</div>
+          <div class="kpi-label"><span id="tideNowLabel">Hiện tại</span><span id="tideNowClock" style="color:#7dd3fc;font-weight:700">--:--</span></div>
           <div id="tideNowVal" class="kpi-val">-- m</div>
-          <div id="tideNowState" style="font-size:11px;color:var(--muted);margin-top:2px">--</div>
+          <div id="tideNowState" class="kpi-sub">--</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">Mốc cực trị kế tiếp</div>
+          <div class="kpi-label" id="tideNextLabel">Mốc kế tiếp</div>
           <div id="tideNextVal" class="kpi-val" style="color:#34d399">--</div>
-          <div id="tideNextSub" style="font-size:11px;color:var(--muted);margin-top:2px">--</div>
+          <div id="tideNextSub" class="kpi-sub">--</div>
         </div>
       </div>
-      <div class="svg-wrap" id="tideChartBox"></div>
+
+      <div class="svg-wrap">
+        <div class="tide-chart-vp" id="tideChartBox"></div>
+        <div class="tide-chart-foot" id="tideChartFoot"></div>
+      </div>
+
       <div id="tideExtremaList" class="extrema-grid"></div>
+      <div id="tideSourceInfo" class="tide-src-meta"></div>
     </div>
 
     <div class="card">
@@ -789,10 +864,10 @@ textarea{min-height:92px;resize:vertical}
       <button type="button" class="acc-head" data-action="toggle-acc" data-acc="ota">
         <div class="acc-title-wrap">
           <span class="acc-title">☁️ GitHub Thủy Triều & OTA</span>
-          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v4.7.0</span>
+          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v4.8.0</span>
         </div>
         <div class="acc-right">
-          <span class="badge badge-green">v4.7.0</span>
+          <span class="badge badge-green">v4.8.0</span>
           <span class="acc-arrow">▾</span>
         </div>
       </button>
@@ -843,8 +918,8 @@ textarea{min-height:92px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "4.7.0";
-  var APP_BUILD = 470;
+  var APP_VERSION = "4.8.0";
+  var APP_BUILD = 480;
   var STORAGE_KEY = "barge_ai_v380_state";
   var TIDE_CACHE_KEY = "barge_ai_v380_tide_cache";
 
@@ -950,7 +1025,8 @@ textarea{min-height:92px;resize:vertical}
     schemaBuild: APP_BUILD,
     tab: "ai",
     station: "saigon",
-    tideViewDepDate: false,
+    tideViewDate: "",
+    tideInspectMin: null,
     depDate: "",
     depTime: "06:00",
     selectedPlanIdx: 0,
@@ -1001,6 +1077,18 @@ textarea{min-height:92px;resize:vertical}
     if(!iso) return "--/--";
     var p = iso.split("-");
     return p[2] + "/" + p[1];
+  }
+  function shiftIsoDate(iso, deltaDays){
+    var d = iso ? new Date(iso + "T00:00:00") : new Date();
+    if(isNaN(d.getTime())) d = new Date();
+    d.setDate(d.getDate() + (deltaDays || 0));
+    return isoDate(d);
+  }
+  function vnWeekdayShort(iso){
+    var d = new Date(iso + "T00:00:00");
+    if(isNaN(d.getTime())) return "";
+    var days = ["CN","T2","T3","T4","T5","T6","T7"];
+    return days[d.getDay()];
   }
   function fmtClock(absMin){
     var m = ((Math.round(absMin) % 1440) + 1440) % 1440;
@@ -4732,21 +4820,102 @@ textarea{min-height:92px;resize:vertical}
     return lines.join("\n");
   }
 
+  function bindMainTideChartGestures(){
+    var vp = document.getElementById("tideChartBox");
+    if(!vp || vp._bound) return;
+    vp._bound = true;
+
+    function clientXToMin(cx){
+      var rect = vp.getBoundingClientRect();
+      if(!rect.width) return 0;
+      var padLPct = 28 / 340, padRPct = 10 / 340;
+      var raw = (cx - rect.left) / rect.width;
+      var ratio = Math.max(0, Math.min(1, (raw - padLPct) / Math.max(0.1, 1 - padLPct - padRPct)));
+      return Math.round((ratio * 1440) / 5) * 5;
+    }
+
+    var dragging = false, startX = 0, startY = 0;
+    vp.addEventListener("touchstart", function(e){
+      if(e.touches.length !== 1) return;
+      dragging = true;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+
+    vp.addEventListener("touchmove", function(e){
+      if(!dragging || e.touches.length !== 1) return;
+      var dx = Math.abs(e.touches[0].clientX - startX);
+      var dy = Math.abs(e.touches[0].clientY - startY);
+      if(dx > dy && dx > 6){
+        e.preventDefault();
+        state.tideInspectMin = clientXToMin(e.touches[0].clientX);
+        renderTide();
+      }
+    }, { passive: false });
+
+    vp.addEventListener("touchend", function(e){
+      if(dragging && e.changedTouches.length === 1){
+        var dx = Math.abs(e.changedTouches[0].clientX - startX);
+        var dy = Math.abs(e.changedTouches[0].clientY - startY);
+        if(dx <= 8 && dy <= 8){
+          state.tideInspectMin = clientXToMin(e.changedTouches[0].clientX);
+          renderTide();
+        }
+      }
+      dragging = false;
+    }, { passive: true });
+
+    var mDown = false;
+    vp.addEventListener("mousedown", function(e){
+      mDown = true;
+      state.tideInspectMin = clientXToMin(e.clientX);
+      renderTide();
+    });
+    vp.addEventListener("mousemove", function(e){
+      if(!mDown) return;
+      state.tideInspectMin = clientXToMin(e.clientX);
+      renderTide();
+    });
+    vp.addEventListener("mouseup", function(){ mDown = false; });
+    vp.addEventListener("mouseleave", function(){ mDown = false; });
+  }
+
   function renderTide(){
     var now = new Date();
     var today = isoDate(now);
-    var viewDate = (state.tideViewDepDate && state.depDate) ? state.depDate : today;
-    var isToday = viewDate === today;
+    var yesterday = shiftIsoDate(today, -1);
+    var tomorrow = shiftIsoDate(today, 1);
+    var viewDate = state.tideViewDate || today;
+    var isToday = (viewDate === today);
     var nowMin = now.getHours()*60 + now.getMinutes();
     var stKeys = Object.keys(tideData.stations || DEFAULT_STATIONS);
 
-    var toggleBtn = document.getElementById("tideDateToggleBtn");
-    if(toggleBtn){
-      toggleBtn.textContent = state.tideViewDepDate
-        ? ("📅 " + vnDateShort(viewDate) + " ↺")
-        : ("📅 Ngày " + vnDateShort(state.depDate));
+    // 1. Thanh chuyển đổi ngày thực
+    var datePill = document.getElementById("tideDatePill");
+    var dateLbl = document.getElementById("tideDateLabel");
+    var dateIn = document.getElementById("tideDateInput");
+    if(dateIn && dateIn.value !== viewDate) dateIn.value = viewDate;
+    if(datePill) datePill.classList.toggle("today", isToday);
+    if(dateLbl){
+      var prefix = isToday ? "Hôm nay • " : (viewDate === tomorrow ? "Ngày mai • " : (viewDate === yesterday ? "Hôm qua • " : ""));
+      dateLbl.textContent = "📅 " + prefix + vnWeekdayShort(viewDate) + " " + vnDateShort(viewDate);
     }
 
+    var qRow = document.getElementById("tideQuickDays");
+    if(qRow){
+      var qHtml =
+        '<button type="button" class="td-qbtn ' + (viewDate===yesterday?'active':'') + '" data-action="tide-set-date" data-date="' + yesterday + '">Hôm qua</button>' +
+        '<button type="button" class="td-qbtn ' + (isToday?'active':'') + '" data-action="tide-set-today">● Hôm nay</button>' +
+        '<button type="button" class="td-qbtn ' + (viewDate===tomorrow?'active':'') + '" data-action="tide-set-date" data-date="' + tomorrow + '">Ngày mai</button>';
+      if(state.depDate && state.depDate !== today && state.depDate !== tomorrow && state.depDate !== yesterday){
+        qHtml += '<button type="button" class="td-qbtn dep ' + (viewDate===state.depDate?'active':'') + '" data-action="tide-set-date" data-date="' + state.depDate + '">🚢 Ngày đi ' + vnDateShort(state.depDate) + '</button>';
+      } else if(state.depDate && state.depDate !== today){
+        qHtml += '<button type="button" class="td-qbtn dep ' + (viewDate===state.depDate?'active':'') + '" data-action="tide-set-date" data-date="' + state.depDate + '">🚢 Ngày đi (' + vnDateShort(state.depDate) + ')</button>';
+      }
+      qRow.innerHTML = qHtml;
+    }
+
+    // 2. Chọn 5 trạm (tự bọc dòng, không bị cắt chữ)
     var tabsHtml = "";
     stKeys.forEach(function(k){
       var st = (tideData.stations && tideData.stations[k]) || DEFAULT_STATIONS[k];
@@ -4754,62 +4923,163 @@ textarea{min-height:92px;resize:vertical}
     });
     document.getElementById("stationTabs").innerHTML = tabsHtml;
 
-    var cnt = Object.keys(tideData.days || {}).length;
-    var hasDay = hasSyncedTideFor(viewDate);
-    document.getElementById("tideSourceInfo").textContent = hasDay
-      ? ("✓ Dữ liệu GitHub v7.1.2 ngày " + vnDateShort(viewDate) + " (" + cnt + " ngày) • Cập nhật: " + (tideData.updated_at || ""))
-      : ("⚠️ Chưa có dữ liệu GitHub cho ngày " + vnDateShort(viewDate) + " — đang dùng ước lượng offline");
+    // 3. Mốc tham chiếu: ưu tiên điểm đang chạm soi -> giờ thực (nếu Hôm nay) -> giờ đi (nếu trùng depDate) -> 06:00
+    var inspecting = (state.tideInspectMin !== null && state.tideInspectMin !== undefined);
+    var defaultRefMin = isToday ? nowMin : (viewDate === state.depDate ? (parseHHMM(state.depTime) || 360) : 360);
+    var refMin = inspecting ? state.tideInspectMin : defaultRefMin;
+    var refStr = pad(Math.floor(refMin/60)) + ":" + pad(refMin%60);
 
-    var refMin = isToday ? nowMin : (parseHHMM(state.depTime) || 360);
     var curH = getTideLevel(viewDate, refMin, state.station);
     var curRate = getTideRateCmH(viewDate, refMin, state.station);
-    document.getElementById("tideNowLabel").textContent = isToday ? "Mực nước hiện tại" : ("Mực nước lúc rời " + state.depTime + " (" + vnDateShort(viewDate) + ")");
+    var stateCls = curRate >= 6 ? "rise" : (curRate <= -6 ? "ebb" : "");
+    var stateTxt = curRate >= 6 ? ("▲ Đang lớn +" + curRate + " cm/h") : (curRate <= -6 ? ("▼ Đang ròng " + curRate + " cm/h") : ("⏸ Nước đứng (" + curRate + " cm/h)"));
+
+    document.getElementById("tideNowLabel").textContent = inspecting
+      ? "Đang soi biểu đồ"
+      : (isToday ? "Mực nước hiện tại" : (viewDate === state.depDate ? "Lúc rời bến" : ("Ngày " + vnDateShort(viewDate))));
+    var nowClkEl = document.getElementById("tideNowClock");
+    if(nowClkEl) nowClkEl.textContent = refStr;
     document.getElementById("tideNowVal").textContent = curH.toFixed(2).replace(".",",") + " m";
-    document.getElementById("tideNowState").textContent = (curRate >= 0 ? "▲ Nước đang lên +" : "▼ Nước đang ròng ") + curRate + " cm/h";
+    var nowStEl = document.getElementById("tideNowState");
+    nowStEl.textContent = stateTxt;
+    nowStEl.className = "kpi-sub " + stateCls;
 
     var ex = getDayExtrema(viewDate, state.station);
-    var nextEx = null;
-    for(var i=0;i<ex.length;i++) if(ex[i].m >= refMin){ nextEx = ex[i]; break; }
+    var nextEx = null, nextExIdx = -1;
+    for(var i=0;i<ex.length;i++){
+      if(ex[i].m >= refMin){ nextEx = ex[i]; nextExIdx = i; break; }
+    }
+    var nextLblEl = document.getElementById("tideNextLabel");
+    if(nextLblEl) nextLblEl.textContent = inspecting ? ("Sau " + refStr) : "Mốc cực trị kế tiếp";
+    var nextValEl = document.getElementById("tideNextVal");
+    var nextSubEl = document.getElementById("tideNextSub");
     if(nextEx){
       var diff = nextEx.m - refMin;
-      document.getElementById("tideNextVal").textContent = nextEx.h.toFixed(2).replace(".",",") + " m";
-      document.getElementById("tideNextSub").textContent = (nextEx.type==="high"?"Đỉnh NL ":"Đáy NR ") + pad(Math.floor(nextEx.m/60)) + ":" + pad(nextEx.m%60) + " (còn " + fmtDur(diff) + ")";
+      nextValEl.textContent = nextEx.h.toFixed(2).replace(".",",") + " m";
+      nextValEl.style.color = nextEx.type === "high" ? "#38bdf8" : "#fbbf24";
+      nextSubEl.textContent = (nextEx.type==="high"?"▲ NL ":"▼ NR ") + pad(Math.floor(nextEx.m/60)) + ":" + pad(nextEx.m%60) + (diff > 0 ? (" • còn " + fmtDur(diff)) : " • đúng đỉnh/đáy");
+      nextSubEl.className = "kpi-sub";
     } else {
-      document.getElementById("tideNextVal").textContent = "--";
-      document.getElementById("tideNextSub").textContent = "Đã qua mốc cuối ngày";
+      nextValEl.textContent = "--";
+      nextValEl.style.color = "#94a3b8";
+      nextSubEl.textContent = "Đã qua mốc cuối ngày";
+      nextSubEl.className = "kpi-sub";
     }
 
+    // 4. Biểu đồ 24h mượt (mỗi 15 phút) CÓ ĐẦY ĐỦ MỐC GIỜ 0h..24h, lưới, cực trị trên đường cong & chạm soi
     var pts = [], minH = 99, maxH = -99;
-    for(var h=0;h<=24;h++){
-      var v = getTideLevel(viewDate, h*60, state.station);
+    for(var m = 0; m <= 1440; m += 15){
+      var v = getTideLevelRaw(viewDate, m, state.station);
       if(v < minH) minH = v;
       if(v > maxH) maxH = v;
-      pts.push({ h:h, v:v });
+      pts.push({ m: m, v: v });
     }
-    var padMin = Math.floor((minH - 0.3)*10)/10, padMax = Math.ceil((maxH + 0.3)*10)/10;
-    var W = 320, H = 130;
-    var poly = pts.map(function(p){
-      var x = (p.h / 24) * W;
-      var y = H - ((p.v - padMin) / Math.max(0.5, padMax - padMin)) * (H - 20) - 10;
-      return x.toFixed(1) + "," + y.toFixed(1);
-    }).join(" ");
-    var markerX = ((refMin / 1440) * W).toFixed(1);
-    document.getElementById("tideChartBox").innerHTML =
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:130px;display:block">' +
-      '<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="' + poly + '"/>' +
-      '<line x1="' + markerX + '" y1="0" x2="' + markerX + '" y2="' + H + '" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>' +
-      '<text x="4" y="14" fill="#94a3b8" font-size="10">' + padMax.toFixed(1) + 'm</text>' +
-      '<text x="4" y="' + (H-4) + '" fill="#94a3b8" font-size="10">' + padMin.toFixed(1) + 'm</text>' +
-      '<text x="' + (W-26) + '" y="' + (H-4) + '" fill="#94a3b8" font-size="10">24h</text>' +
-      '</svg>';
+    var padMin = Math.floor((minH - 0.35) * 10) / 10;
+    var padMax = Math.ceil((maxH + 0.45) * 10) / 10;
+    var spanH = Math.max(0.6, padMax - padMin);
 
-    var exHtml = "";
+    var W = 340, H = 164;
+    var padL = 28, padR = 10, plotTop = 18, plotBot = 140;
+    var plotW = W - padL - padR;
+    var plotH = plotBot - plotTop;
+    function xOf(mm){ return padL + (mm / 1440) * plotW; }
+    function yOf(hh){ return plotBot - ((hh - padMin) / spanH) * plotH; }
+
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="width:100%;height:164px;display:block">';
+    svg += '<defs><linearGradient id="tideAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#38bdf8" stop-opacity="0.30"/>' +
+      '<stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>' +
+      '</linearGradient></defs>';
+
+    // Lưới ngang mực nước (3 mức)
+    var midH = (padMin + padMax) / 2;
+    [padMax, midH, padMin].forEach(function(lv, li){
+      var yy = yOf(lv).toFixed(1);
+      svg += '<line x1="' + padL + '" y1="' + yy + '" x2="' + (W - padR) + '" y2="' + yy + '" stroke="rgba(148,163,184,0.16)" stroke-width="0.8"/>';
+      svg += '<text x="' + (padL - 3) + '" y="' + (li === 0 ? (plotTop + 4) : (li === 2 ? plotBot : (Number(yy) + 3))) + '" text-anchor="end" fill="#64748b" font-size="8.2" font-weight="600">' + lv.toFixed(1) + 'm</text>';
+    });
+
+    // Lưới dọc & nhãn GIỜ 0h, 3h, 6h, 9h, 12h, 15h, 18h, 21h, 24h
+    for(var hr = 0; hr <= 24; hr += 3){
+      var tx = xOf(hr * 60);
+      svg += '<line x1="' + tx.toFixed(1) + '" y1="' + plotTop + '" x2="' + tx.toFixed(1) + '" y2="' + plotBot + '" stroke="rgba(148,163,184,0.16)" stroke-width="0.8" stroke-dasharray="2 2"/>';
+      var anc = hr === 0 ? "start" : (hr === 24 ? "end" : "middle");
+      svg += '<text x="' + tx.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + anc + '" fill="#94a3b8" font-size="8.8" font-weight="700">' + hr + 'h</text>';
+    }
+
+    // Vùng đổ bóng & đường cong triều
+    var polyPts = pts.map(function(p){ return xOf(p.m).toFixed(1) + "," + yOf(p.v).toFixed(1); }).join(" ");
+    var areaPts = xOf(0).toFixed(1) + "," + plotBot + " " + polyPts + " " + xOf(1440).toFixed(1) + "," + plotBot;
+    svg += '<polygon fill="url(#tideAreaGrad)" points="' + areaPts + '"/>';
+    svg += '<polyline fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="' + polyPts + '"/>';
+
+    // Đánh dấu đỉnh Nước Lớn (▲) & đáy Nước Ròng (▼) ngay trên biểu đồ
     ex.forEach(function(item){
+      var exX = xOf(item.m);
+      var exY = yOf(item.h);
+      var isHi = item.type === "high";
+      var col = isHi ? "#38bdf8" : "#fbbf24";
       var tStr = pad(Math.floor(item.m/60)) + ":" + pad(item.m%60);
-      exHtml += '<div class="ext-item"><span>' + (item.type==="high"?"▲ NL ":"▼ NR ") + '<strong>' + tStr + '</strong></span><strong style="color:' + (item.type==="high"?"#38bdf8":"#fbbf24") + '">' + item.h.toFixed(2).replace(".",",") + 'm</strong></div>';
+      var ly = isHi ? Math.max(plotTop + 7, exY - 6) : Math.min(plotBot - 3, exY + 11);
+      var ancE = exX < padL + 26 ? "start" : (exX > W - padR - 26 ? "end" : "middle");
+      svg += '<circle cx="' + exX.toFixed(1) + '" cy="' + exY.toFixed(1) + '" r="3" fill="' + col + '" stroke="#070e1d" stroke-width="1"/>';
+      svg += '<text x="' + exX.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + ancE + '" fill="' + col + '" font-size="8" font-weight="800">' + tStr + '</text>';
+    });
+
+    // Vạch đỏ thời gian thực khi đang xem Hôm nay
+    if(isToday){
+      var liveX = xOf(nowMin);
+      var liveY = yOf(getTideLevelRaw(viewDate, nowMin, state.station));
+      var liveTxt = pad(Math.floor(nowMin/60)) + ":" + pad(nowMin%60);
+      var liveAnc = liveX < padL + 22 ? "start" : (liveX > W - padR - 22 ? "end" : "middle");
+      svg += '<line x1="' + liveX.toFixed(1) + '" y1="' + plotTop + '" x2="' + liveX.toFixed(1) + '" y2="' + plotBot + '" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 2.5"/>';
+      svg += '<circle cx="' + liveX.toFixed(1) + '" cy="' + liveY.toFixed(1) + '" r="3.6" fill="#ef4444" stroke="#f8fafc" stroke-width="1.2"/>';
+      svg += '<text x="' + liveX.toFixed(1) + '" y="' + (plotTop - 4) + '" text-anchor="' + liveAnc + '" fill="#f87171" font-size="8.5" font-weight="800">' + liveTxt + '</text>';
+    }
+
+    // Vạch trắng khi người dùng chạm soi giờ cụ thể
+    if(inspecting){
+      var insX = xOf(refMin);
+      var insY = yOf(getTideLevelRaw(viewDate, refMin, state.station));
+      var insAnc = insX < padL + 24 ? "start" : (insX > W - padR - 24 ? "end" : "middle");
+      svg += '<line x1="' + insX.toFixed(1) + '" y1="' + plotTop + '" x2="' + insX.toFixed(1) + '" y2="' + plotBot + '" stroke="#f8fafc" stroke-width="1.2" stroke-dasharray="2 2"/>';
+      svg += '<circle cx="' + insX.toFixed(1) + '" cy="' + insY.toFixed(1) + '" r="4" fill="#f8fafc" stroke="#0284c7" stroke-width="1.6"/>';
+      svg += '<text x="' + insX.toFixed(1) + '" y="' + (plotTop - 4) + '" text-anchor="' + insAnc + '" fill="#f8fafc" font-size="8.5" font-weight="800">' + refStr + '</text>';
+    }
+
+    svg += '</svg>';
+    document.getElementById("tideChartBox").innerHTML = svg;
+    bindMainTideChartGestures();
+
+    var footEl = document.getElementById("tideChartFoot");
+    if(footEl){
+      if(inspecting){
+        footEl.innerHTML = '<span>🎯 <strong>' + refStr + '</strong> • ' + curH.toFixed(2).replace(".",",") + 'm • ' + stateTxt + '</span>' +
+          '<button type="button" class="tl-zbtn" data-action="tide-clear-inspect">' + (isToday ? '↺ Giờ thực' : '✕ Bỏ soi') + '</button>';
+      } else {
+        footEl.innerHTML = '<span>👆 Chạm/kéo lên biểu đồ để soi mực nước theo từng giờ</span>' +
+          '<span style="color:#7dd3fc;font-weight:700">' + (isToday ? '● Trực tiếp' : vnDateShort(viewDate)) + '</span>';
+      }
+    }
+
+    // 5. Lưới 4 mốc cực trị (chạm để soi ngay trên biểu đồ, đánh dấu mốc kế tiếp)
+    var exHtml = "";
+    ex.forEach(function(item, eIdx){
+      var tStr = pad(Math.floor(item.m/60)) + ":" + pad(item.m%60);
+      var cls = "ext-item" + (item.type === "low" ? " is-low" : "") + (eIdx === nextExIdx ? " next-up" : "");
+      exHtml += '<div class="' + cls + '" data-action="tide-inspect-min" data-min="' + item.m + '"><span>' + (item.type==="high"?"▲ NL ":"▼ NR ") + '<strong>' + tStr + '</strong></span><strong style="color:' + (item.type==="high"?"#38bdf8":"#fbbf24") + '">' + item.h.toFixed(2).replace(".",",") + 'm</strong></div>';
     });
     document.getElementById("tideExtremaList").innerHTML = exHtml;
 
+    // 6. Dòng trạng thái dữ liệu gọn ở cuối thẻ
+    var cnt = Object.keys(tideData.days || {}).length;
+    var hasDay = hasSyncedTideFor(viewDate);
+    var updShort = (tideData.updated_at || "").replace(/^\d{4}-\d{2}-\d{2}\s+/, "").replace(/\s*\+07:00$/, "");
+    document.getElementById("tideSourceInfo").innerHTML = hasDay
+      ? ('<span>✓ GitHub v7.1.2 (' + cnt + ' ngày)</span><span>Cập nhật ' + esc(updShort || tideData.updated_at || "") + '</span>')
+      : ('<span style="color:#fbbf24">⚠️ Ngày ' + vnDateShort(viewDate) + ' chưa có trên GitHub (ước lượng offline)</span>');
+
+    // 7. Danh bạ 50 điểm
     var cntP = 0, cntB = 0, cntA = 0;
     PORTS.forEach(function(p){ if(p.kind==="port") cntP++; else if(p.kind==="buoy") cntB++; else if(p.kind==="anchor") cntA++; });
     document.getElementById("portDirTitle").textContent = "Danh bạ 8 nhánh sông — " + PORTS.length + " điểm";
@@ -4913,6 +5183,7 @@ textarea{min-height:92px;resize:vertical}
     state.tab = t;
     document.querySelectorAll(".nav-btn").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-tab")===t); });
     document.querySelectorAll(".tab-panel").forEach(function(p){ p.classList.toggle("active", p.id==="tab-"+t); });
+    if(t === "tide") renderTide();
   }
 
   function renderAll(){
@@ -5188,8 +5459,39 @@ textarea{min-height:92px;resize:vertical}
       state.modalFilter = actEl.getAttribute("data-val") || "all";
       renderPortModalList(document.getElementById("portSearch").value);
     }
-    else if(act === "toggle-tide-date"){
-      state.tideViewDepDate = !state.tideViewDepDate; renderTide();
+    else if(act === "tide-prev-day"){
+      var curD = state.tideViewDate || isoDate(new Date());
+      state.tideViewDate = shiftIsoDate(curD, -1);
+      state.tideInspectMin = null;
+      renderTide();
+    }
+    else if(act === "tide-next-day"){
+      var curD2 = state.tideViewDate || isoDate(new Date());
+      state.tideViewDate = shiftIsoDate(curD2, 1);
+      state.tideInspectMin = null;
+      renderTide();
+    }
+    else if(act === "tide-set-today"){
+      state.tideViewDate = "";
+      state.tideInspectMin = null;
+      renderTide();
+    }
+    else if(act === "tide-set-date"){
+      var dtVal = actEl.getAttribute("data-date") || "";
+      state.tideViewDate = (dtVal === isoDate(new Date())) ? "" : dtVal;
+      state.tideInspectMin = null;
+      renderTide();
+    }
+    else if(act === "tide-inspect-min"){
+      var mins = parseInt(actEl.getAttribute("data-min"), 10);
+      if(!isNaN(mins)){
+        state.tideInspectMin = mins;
+        renderTide();
+      }
+    }
+    else if(act === "tide-clear-inspect"){
+      state.tideInspectMin = null;
+      renderTide();
     }
     else if(act === "sync-tide") syncTideFromGitHub(false);
     else if(act === "check-ota") checkOTA(false);
@@ -5331,6 +5633,13 @@ textarea{min-height:92px;resize:vertical}
   });
 
   document.addEventListener("change", function(e){
+    if(e.target.id === "tideDateInput"){
+      var picked = e.target.value;
+      state.tideViewDate = (!picked || picked === isoDate(new Date())) ? "" : picked;
+      state.tideInspectMin = null;
+      renderTide();
+      return;
+    }
     if(e.target.id === "depDate"){ state.depDate = e.target.value; saveState(); renderAI(); renderQuote(); renderTide(); return; }
     if(e.target.id === "depTime"){ state.depTime = e.target.value; saveState(); renderAI(); renderQuote(); renderTide(); return; }
     var tc = e.target.getAttribute("data-tcheck");
@@ -5359,7 +5668,18 @@ textarea{min-height:92px;resize:vertical}
   loadState();
   loadTideCache();
   renderAll();
-  setInterval(renderHeaderClock, 15000);
+  var lastClockMinKey = "";
+  setInterval(function(){
+    renderHeaderClock();
+    var nowT = new Date();
+    var minKey = isoDate(nowT) + "_" + nowT.getHours() + ":" + nowT.getMinutes();
+    if(minKey !== lastClockMinKey){
+      lastClockMinKey = minKey;
+      if(state.tab === "tide" && !state.tideViewDate && state.tideInspectMin === null){
+        renderTide();
+      }
+    }
+  }, 15000);
   syncTideFromGitHub(true);
   checkOTA(true);
 
