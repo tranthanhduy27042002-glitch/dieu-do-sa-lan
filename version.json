@@ -1,5 +1,5 @@
 {
-  "version": "4.9.0",
-  "build": 490,
-  "notes": "Đồng bộ chi tiết 13 vị trí khu vực Thiềng Liềng theo bản đồ VIMAWA (TL-11 → TL-01, Phao BTL6/8, Phao SOWATCO Thiềng Liềng); nhận diện đầy đủ Thiềng Liềng / T.Liềng / TL / p.tl1..p.tl11; khi chỉ ghi Thiềng Liềng / T.Liềng / TL mặc định điểm đến là Khu neo Thiềng Liềng 5 (TL-05)."
+  "version": "5.0.0",
+  "build": 500,
+  "notes": "Khóa đề xuất giờ đẹp & gợi ý dời giờ luôn bám sát thời gian thực tế (không bao giờ đề xuất giờ quá khứ như 03:30 khi đã 08:30); nâng cấp lõi tính dầu đi Gò Gia / Thiềng Liềng: nội suy đúng trạm triều dọc từng đoạn sông 1,5km (ĐN → SG → HP → Thiềng Liềng → Cần Giờ), ngược nhẹ (−2..−13 cm/h) luôn tính là ngược nước với hệ số riêng và cộng hệ số cửa sông (+8% xuôi / +12% ngược) tránh hụt dầu."
 }
