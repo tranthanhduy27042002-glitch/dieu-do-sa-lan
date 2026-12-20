@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AI Điều Độ & Báo Giá Sà Lan v5.5.1</title>
+<title>AI Điều Độ & Báo Giá Sà Lan v5.6.0</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
@@ -696,6 +696,87 @@ textarea{min-height:92px;resize:vertical}
   white-space:nowrap;
 }
 
+
+.pareto-route-list{
+  background:#070e1d;border:1px solid rgba(36,52,84,.78);border-radius:9px;
+  padding:5px 8px;margin-top:4px;
+}
+.pr-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:4.5px 0;border-bottom:1px dashed rgba(36,52,84,.55);font-size:12.5px;
+}
+.pr-row:last-child{border-bottom:none;padding-bottom:1px}
+.pr-row:first-child{padding-top:1px}
+.pr-left{
+  display:flex;align-items:baseline;gap:6px;min-width:0;flex:1 1 auto;
+}
+.pr-num{
+  color:var(--accent);font-weight:800;font-size:12px;flex-shrink:0;min-width:20px;
+}
+.pr-info{
+  min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:#f1f5f9;
+}
+.pr-port{color:var(--muted);font-weight:500}
+.pr-time{
+  flex-shrink:0;font-size:11.5px;font-weight:700;color:#7dd3fc;white-space:nowrap;
+}
+.sch-card{
+  background:#0d1629;border:1px solid var(--border);border-left:3px solid var(--accent);
+  border-radius:11px;padding:9px 11px;margin-bottom:9px;width:100%;min-width:0;
+}
+.sch-card.done{
+  opacity:.68;border-left-color:var(--green);border-color:rgba(16,185,129,.42);
+}
+.sch-card.urgent{
+  border-left-color:var(--red);
+}
+.sch-card.expanded{border-color:var(--accent)}
+.sch-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid rgba(36,52,84,.65);
+}
+.sch-ord{
+  font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.3px;
+  display:flex;align-items:center;gap:6px;
+}
+.sch-urg-tag{
+  font-size:10.5px;font-weight:800;color:#fca5a5;
+  background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.45);
+  border-radius:5px;padding:1px 6px;
+}
+.sch-done-tag{
+  font-size:10.5px;font-weight:700;color:#6ee7b7;
+  background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.4);
+  border-radius:5px;padding:1px 6px;
+}
+.sch-done-btn{
+  background:#16223b;border:1px solid var(--border);border-radius:7px;
+  padding:4px 10px;font-size:11.5px;font-weight:700;color:#e2e8f0;
+  cursor:pointer;white-space:nowrap;
+}
+.sch-done-btn.is-done{
+  background:rgba(16,185,129,.18);border-color:rgba(16,185,129,.55);color:#6ee7b7;
+}
+.sch-rows{cursor:pointer}
+.sch-row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:3px 0;font-size:13px;
+}
+.sch-lbl{
+  color:var(--muted);font-size:12px;font-weight:600;flex-shrink:0;
+}
+.sch-val{
+  color:#f1f5f9;font-weight:700;text-align:right;
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.sch-val.ship-title{color:#fff;font-weight:800;font-size:13.5px}
+.sch-val.vol-val{color:var(--accent)}
+.sch-val.warn{color:#fcd34d}
+.sch-sub-hint{
+  font-size:11.5px;color:var(--muted);margin-bottom:8px;
+}
+
 @media (max-width:390px){
   .app-header{padding:8px 8px;gap:4px}
   .brand{font-size:13px}
@@ -710,7 +791,7 @@ textarea{min-height:92px;resize:vertical}
 <body>
 
 <header class="app-header">
-  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.5.1</span></div>
+  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.6.0</span></div>
   <div class="header-pills">
     <div id="liveClock" class="clock-pill">--/-- • --:--</div>
     <div id="tideSyncBadge" class="status-pill">• v7.1.2</div>
@@ -786,7 +867,7 @@ textarea{min-height:92px;resize:vertical}
     <div class="card" id="aiDispatchCard">
       <div class="card-head">
         <span class="card-title">3. AI Điều độ tối ưu</span>
-        <span class="badge badge-purple">AI v5.5.1</span>
+        <span class="badge badge-purple">AI v5.6.0</span>
       </div>
       <div class="ai-subtabs" role="tablist">
         <button type="button" class="ai-subtab-btn active" data-action="ai-subtab" data-sub="analysis">🧠 Phân tích</button>
@@ -832,10 +913,10 @@ textarea{min-height:92px;resize:vertical}
   <section id="tab-schedule" class="tab-panel">
     <div class="card">
       <div class="card-head" style="flex-wrap:nowrap">
-        <span class="card-title">Danh sách tàu</span>
+        <span class="card-title">Lịch cấp tàu</span>
         <div class="head-tools">
-          <button type="button" class="btn btn-danger btn-sm" data-action="clear-ships">🗑️ Xóa</button>
-          <button type="button" class="btn btn-green btn-sm" data-action="add-ship">➕ Thêm</button>
+          <button type="button" class="btn btn-danger btn-sm" data-action="clear-ships">Xóa</button>
+          <button type="button" class="btn btn-green btn-sm" data-action="add-ship">Thêm</button>
         </div>
       </div>
       <div id="shipEditorList"></div>
@@ -1042,10 +1123,10 @@ textarea{min-height:92px;resize:vertical}
       <button type="button" class="acc-head" data-action="toggle-acc" data-acc="ota">
         <div class="acc-title-wrap">
           <span class="acc-title">☁️ GitHub Thủy Triều & OTA</span>
-          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.5.1</span>
+          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.6.0</span>
         </div>
         <div class="acc-right">
-          <span class="badge badge-green">v5.5.1</span>
+          <span class="badge badge-green">v5.6.0</span>
           <span class="acc-arrow">▾</span>
         </div>
       </button>
@@ -1096,8 +1177,8 @@ textarea{min-height:92px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "5.5.1";
-  var APP_BUILD = 551;
+  var APP_VERSION = "5.6.0";
+  var APP_BUILD = 560;
   var STORAGE_KEY = "barge_ai_v380_state";
   var TIDE_CACHE_KEY = "barge_ai_v380_tide_cache";
 
@@ -1119,82 +1200,82 @@ textarea{min-height:92px;resize:vertical}
   /* Danh bạ 62 điểm (Cảng, Phao, Khu neo) đã cộng +10% km thực tế theo luồng chính (không đi rạch tắt, không tuyến thượng lưu ĐN) */
   var PORTS = [
     /* === 1. NHÁNH ĐỒNG NAI (6 điểm — hạ lưu từ Bến ĐN) === */
-    { id:"ben_dn", kind:"dock", name:"Bến nước Đồng Nai (Bảo Minh Thịnh)", branch:"Đồng Nai", group:"DN", km:0.0, hasPortFee:false, station:"dongnai", kw:["ben dong nai","bao minh thinh","ben dn"] },
-    { id:"cat_lai", kind:"port", name:"Cảng Cát Lái / Tân Cảng Cát Lái", branch:"Đồng Nai", group:"DN", km:5.0, hasPortFee:true, station:"dongnai", kw:["cat lai","tan cang cat lai","tccl","tan cang"] },
-    { id:"saigon_petro", kind:"port", name:"Cảng Sài Gòn Petro / Kho Xăng dầu Cát Lái", branch:"Đồng Nai", group:"DN", km:6.4, hasPortFee:true, station:"dongnai", kw:["sai gon petro","saigon petro","petec cat lai","kho cat lai","xang dau cat lai","sg petro"] },
-    { id:"phao_dn", kind:"buoy", name:"Phao Sông Đồng Nai / Phao Cát Lái (P.CL / P.ĐN)", branch:"Đồng Nai", group:"DN", km:6.8, hasPortFee:false, station:"dongnai", kw:["phao cat lai","phao dong nai","phao cl","phao dn","cl1","cl2","cl3","cl4"] },
-    { id:"spitc", kind:"port", name:"Cảng SP-ITC (Phú Hữu)", branch:"Đồng Nai", group:"DN", km:7.5, hasPortFee:true, station:"dongnai", kw:["spitc","sp-itc","sp itc","itc"] },
-    { id:"phu_huu", kind:"port", name:"Cảng Phú Hữu / Tân Cảng Phú Hữu / XM Hà Tiên", branch:"Đồng Nai", group:"DN", km:8.1, hasPortFee:true, station:"dongnai", kw:["phu huu","tan cang phu huu","tcph","xi mang phu huu","xm phu huu","ha tien","xm ha tien"] },
+    { id:"ben_dn", short:"Bến Đồng Nai", kind:"dock", name:"Bến nước Đồng Nai (Bảo Minh Thịnh)", branch:"Đồng Nai", group:"DN", km:0.0, hasPortFee:false, station:"dongnai", kw:["ben dong nai","bao minh thinh","ben dn"] },
+    { id:"cat_lai", short:"Cảng Cát Lái", kind:"port", name:"Cảng Cát Lái / Tân Cảng Cát Lái", branch:"Đồng Nai", group:"DN", km:5.0, hasPortFee:true, station:"dongnai", kw:["cat lai","tan cang cat lai","tccl","tan cang"] },
+    { id:"saigon_petro", short:"Cảng SG Petro", kind:"port", name:"Cảng Sài Gòn Petro / Kho Xăng dầu Cát Lái", branch:"Đồng Nai", group:"DN", km:6.4, hasPortFee:true, station:"dongnai", kw:["sai gon petro","saigon petro","petec cat lai","kho cat lai","xang dau cat lai","sg petro"] },
+    { id:"phao_dn", short:"Phao Đồng Nai", kind:"buoy", name:"Phao Sông Đồng Nai / Phao Cát Lái (P.CL / P.ĐN)", branch:"Đồng Nai", group:"DN", km:6.8, hasPortFee:false, station:"dongnai", kw:["phao cat lai","phao dong nai","phao cl","phao dn","cl1","cl2","cl3","cl4"] },
+    { id:"spitc", short:"Cảng SP-ITC", kind:"port", name:"Cảng SP-ITC (Phú Hữu)", branch:"Đồng Nai", group:"DN", km:7.5, hasPortFee:true, station:"dongnai", kw:["spitc","sp-itc","sp itc","itc"] },
+    { id:"phu_huu", short:"Cảng Phú Hữu", kind:"port", name:"Cảng Phú Hữu / Tân Cảng Phú Hữu / XM Hà Tiên", branch:"Đồng Nai", group:"DN", km:8.1, hasPortFee:true, station:"dongnai", kw:["phu huu","tan cang phu huu","tcph","xi mang phu huu","xm phu huu","ha tien","xm ha tien"] },
 
     /* === 2. NHÁNH SÀI GÒN (12 điểm — từ Mũi Đèn Đỏ ngược lên) === */
-    { id:"mui_den_do", kind:"anchor", name:"Mũi Đèn Đỏ (điểm chờ giao triều)", branch:"Sài Gòn", group:"NB", km:10.5, hasPortFee:false, station:"saigon", kw:["mui den do","mdd"] },
-    { id:"cau_phu_my", kind:"port", name:"Cảng Cầu Phú Mỹ / VICT (Tân Thuận Đông)", branch:"Sài Gòn", group:"SG", km:12.3, hasPortFee:true, station:"saigon", kw:["cau phu my","cang vict","vict","tan thuan dong"] },
-    { id:"ben_nghe", kind:"port", name:"Cảng Bến Nghé (Cầu K1–K4 / BN1–BN4)", branch:"Sài Gòn", group:"SG", km:13.2, hasPortFee:true, station:"saigon", kw:["ben nghe","cang ben nghe","bn1","bn2","bn3","bn4"] },
-    { id:"bong_sen", kind:"port", name:"Cảng Bông Sen (Lotus)", branch:"Sài Gòn", group:"SG", km:13.6, hasPortFee:true, station:"saigon", kw:["bong sen","lotus"] },
-    { id:"tan_thuan_1", kind:"port", name:"Cảng Tân Thuận 1 (TT1)", branch:"Sài Gòn", group:"SG", km:14.0, hasPortFee:true, station:"saigon", kw:["tan thuan 1","tt1","tt 1"] },
-    { id:"tan_thuan_2", kind:"port", name:"Cảng Tân Thuận 2 (TT2)", branch:"Sài Gòn", group:"SG", km:14.3, hasPortFee:true, station:"saigon", kw:["tan thuan 2","tan thuan","tt2","tt 2"] },
-    { id:"phao_sg", kind:"buoy", name:"Phao Sông Sài Gòn (P.SG / P.BN / P.TT)", branch:"Sài Gòn", group:"SG", km:15.0, hasPortFee:false, station:"saigon", kw:["phao ben nghe","phao tan thuan","phao sai gon","phao bong sen","phao sg","phao bn","phao tt","bn5","bn6"] },
-    { id:"k12", kind:"port", name:"Cảng K12 (Bến Nghé – Sài Gòn)", branch:"Sài Gòn", group:"SG", km:15.6, hasPortFee:true, station:"saigon", kw:["k12","k 12","k12a","k12b","k12c"] },
-    { id:"k13", kind:"port", name:"Cảng K13", branch:"Sài Gòn", group:"SG", km:16.1, hasPortFee:true, station:"saigon", kw:["k13","k 13"] },
-    { id:"k15", kind:"port", name:"Cảng K15", branch:"Sài Gòn", group:"SG", km:16.6, hasPortFee:true, station:"saigon", kw:["k15","k 15"] },
-    { id:"k16", kind:"port", name:"Cảng Rau Quả (K16 / Vegetexco)", branch:"Sài Gòn", group:"SG", km:16.9, hasPortFee:true, station:"saigon", kw:["rau qua","cang rau qua","k16","k 16","vegetexco"] },
-    { id:"k17", kind:"port", name:"Cảng K17", branch:"Sài Gòn", group:"SG", km:17.2, hasPortFee:true, station:"saigon", kw:["k17","k 17","k18"] },
-    { id:"khanh_hoi", kind:"port", name:"Cảng Khánh Hội – Nhà Rồng (K4–K10)", branch:"Sài Gòn", group:"SG", km:18.0, hasPortFee:true, station:"saigon", kw:["khanh hoi","nha rong","cang sai gon","k4","k5","k6","k7","k8","k9","k10","k11"] },
+    { id:"mui_den_do", short:"Mũi Đèn Đỏ", kind:"anchor", name:"Mũi Đèn Đỏ (điểm chờ giao triều)", branch:"Sài Gòn", group:"NB", km:10.5, hasPortFee:false, station:"saigon", kw:["mui den do","mdd"] },
+    { id:"cau_phu_my", short:"Cảng Cầu Phú Mỹ", kind:"port", name:"Cảng Cầu Phú Mỹ / VICT (Tân Thuận Đông)", branch:"Sài Gòn", group:"SG", km:12.3, hasPortFee:true, station:"saigon", kw:["cau phu my","cang vict","vict","tan thuan dong"] },
+    { id:"ben_nghe", short:"Cảng Bến Nghé", kind:"port", name:"Cảng Bến Nghé (Cầu K1–K4 / BN1–BN4)", branch:"Sài Gòn", group:"SG", km:13.2, hasPortFee:true, station:"saigon", kw:["ben nghe","cang ben nghe","bn1","bn2","bn3","bn4"] },
+    { id:"bong_sen", short:"Cảng Bông Sen", kind:"port", name:"Cảng Bông Sen (Lotus)", branch:"Sài Gòn", group:"SG", km:13.6, hasPortFee:true, station:"saigon", kw:["bong sen","lotus"] },
+    { id:"tan_thuan_1", short:"Cảng Tân Thuận 1", kind:"port", name:"Cảng Tân Thuận 1 (TT1)", branch:"Sài Gòn", group:"SG", km:14.0, hasPortFee:true, station:"saigon", kw:["tan thuan 1","tt1","tt 1"] },
+    { id:"tan_thuan_2", short:"Cảng Tân Thuận 2", kind:"port", name:"Cảng Tân Thuận 2 (TT2)", branch:"Sài Gòn", group:"SG", km:14.3, hasPortFee:true, station:"saigon", kw:["tan thuan 2","tan thuan","tt2","tt 2"] },
+    { id:"phao_sg", short:"Phao Sài Gòn", kind:"buoy", name:"Phao Sông Sài Gòn (P.SG / P.BN / P.TT)", branch:"Sài Gòn", group:"SG", km:15.0, hasPortFee:false, station:"saigon", kw:["phao ben nghe","phao tan thuan","phao sai gon","phao bong sen","phao sg","phao bn","phao tt","bn5","bn6"] },
+    { id:"k12", short:"Cảng K12", kind:"port", name:"Cảng K12 (Bến Nghé – Sài Gòn)", branch:"Sài Gòn", group:"SG", km:15.6, hasPortFee:true, station:"saigon", kw:["k12","k 12","k12a","k12b","k12c"] },
+    { id:"k13", short:"Cảng K13", kind:"port", name:"Cảng K13", branch:"Sài Gòn", group:"SG", km:16.1, hasPortFee:true, station:"saigon", kw:["k13","k 13"] },
+    { id:"k15", short:"Cảng K15", kind:"port", name:"Cảng K15", branch:"Sài Gòn", group:"SG", km:16.6, hasPortFee:true, station:"saigon", kw:["k15","k 15"] },
+    { id:"k16", short:"Cảng Rau Quả (K16)", kind:"port", name:"Cảng Rau Quả (K16 / Vegetexco)", branch:"Sài Gòn", group:"SG", km:16.9, hasPortFee:true, station:"saigon", kw:["rau qua","cang rau qua","k16","k 16","vegetexco"] },
+    { id:"k17", short:"Cảng K17", kind:"port", name:"Cảng K17", branch:"Sài Gòn", group:"SG", km:17.2, hasPortFee:true, station:"saigon", kw:["k17","k 17","k18"] },
+    { id:"khanh_hoi", short:"Cảng Khánh Hội", kind:"port", name:"Cảng Khánh Hội – Nhà Rồng (K4–K10)", branch:"Sài Gòn", group:"SG", km:18.0, hasPortFee:true, station:"saigon", kw:["khanh hoi","nha rong","cang sai gon","k4","k5","k6","k7","k8","k9","k10","k11"] },
 
     /* === 3. NHÁNH NHÀ BÈ (11 điểm) === */
-    { id:"phao_dt", kind:"buoy", name:"Phao Đường Thủy (P.ĐT / ĐT1–ĐT3 / SOWATCO)", branch:"Nhà Bè", group:"NB", km:13.9, hasPortFee:false, station:"saigon", kw:["phao duong thuy","duong thuy","phao dt","dt1","dt2","dt3","dt 1","dt 2","dt 3","sowatco"] },
-    { id:"tong_kho_nb", kind:"port", name:"Tổng kho Xăng dầu Nhà Bè (Petrolimex 1A–3B)", branch:"Nhà Bè", group:"NB", km:14.5, hasPortFee:true, station:"saigon", kw:["tong kho nha be","kho nha be","petrolimex","kho b","kho c","pvoil nha be","1a","1b","2a","2b","3a","3b","nha be 1a","nha be 2a"] },
-    { id:"phao_pl", kind:"buoy", name:"Phao Phước Long (P.PL / PL01–PL05, NB01–03)", branch:"Nhà Bè", group:"NB", km:15.2, hasPortFee:false, station:"saigon", kw:["phao phuoc long","phuoc long","phao pl","pl01","pl02","pl03","pl04","pl05","pl1","pl2","pl3","pl4","pl5","nb01","nb02","nb03","nb1","nb2","nb3"] },
-    { id:"kho_gas_nb", kind:"port", name:"Cảng Petec / KVK / Total / Vina Gas Nhà Bè", branch:"Nhà Bè", group:"NB", km:15.6, hasPortFee:true, station:"saigon", kw:["petec nha be","vina gas","total","kho k","kvk","gas nha be","saigon gas","petechim"] },
-    { id:"phao_hl", kind:"buoy", name:"Phao Hải Long (P.HL / HL1–HL5)", branch:"Nhà Bè", group:"NB", km:16.0, hasPortFee:false, station:"saigon", kw:["phao hai long","hai long","phao hl","hl01","hl02","hl03","hl04","hl05","hl1","hl2","hl3","hl4","hl5"] },
-    { id:"bvp3", kind:"buoy", name:"Phao BVP / Hải An (P.BVP / P.HA / BVP1–5, BP5)", branch:"Nhà Bè", group:"NB", km:16.3, hasPortFee:false, station:"saigon", kw:["phao hai an","hai an","phao bvp","phao ha","bvp1","bvp2","bvp3","bvp4","bvp5","bp1","bp2","bp3","bp4","bp5"] },
-    { id:"bp8", kind:"buoy", name:"Phao Hưng Thái / Nhà Bè (P.HT / P.BP / P.NB / BP6–11)", branch:"Nhà Bè", group:"NB", km:16.9, hasPortFee:false, station:"saigon", kw:["phao hung thai","hung thai","phao nha be","phao ht","phao bp","phao nb","bp6","bp7","bp8","bp9","bp10","bp11","nb04","nb05","nb06","nb07","nb08","nb09","nb10","nb4","nb5","nb6","nb7","nb8","nb9"] },
-    { id:"binh_khanh", kind:"anchor", name:"Ngã ba Bình Khánh (điểm chờ giao triều)", branch:"Nhà Bè", group:"NB", km:18.2, hasPortFee:false, station:"hiepphuoc", kw:["binh khanh","nga ba binh khanh"] },
-    { id:"neo_nb12", kind:"anchor", name:"Khu neo NB-12 (P.NB12 / NB11–13, BP12–14)", branch:"Nhà Bè", group:"NB", km:19.6, hasPortFee:false, station:"hiepphuoc", kw:["phao nb12","phao nb 12","nb12","nb-12","nb 12","nb11","nb13","bp12","bp13","bp14","neo nha be"] },
-    { id:"phao_b20", kind:"buoy", name:"Phao B18–B22 / B20NR (P.B20 — khu vực Vĩnh Hưng)", branch:"Nhà Bè", group:"NB", km:20.5, hasPortFee:false, station:"hiepphuoc", kw:["phao b20nr","phao b20","b20nr","b20 nr","b18","b19","b20","b21","b22","bp15","bp16"] },
-    { id:"vinh_hung", kind:"port", name:"Cảng Vĩnh Hưng (cầu cảng — đối diện B20NR)", branch:"Nhà Bè", group:"NB", km:20.7, hasPortFee:true, station:"hiepphuoc", kw:["vinh hung","cang vinh hung"] },
+    { id:"phao_dt", short:"Phao Đường Thủy", kind:"buoy", name:"Phao Đường Thủy (P.ĐT / ĐT1–ĐT3 / SOWATCO)", branch:"Nhà Bè", group:"NB", km:13.9, hasPortFee:false, station:"saigon", kw:["phao duong thuy","duong thuy","phao dt","dt1","dt2","dt3","dt 1","dt 2","dt 3","sowatco"] },
+    { id:"tong_kho_nb", short:"Kho Xăng Nhà Bè", kind:"port", name:"Tổng kho Xăng dầu Nhà Bè (Petrolimex 1A–3B)", branch:"Nhà Bè", group:"NB", km:14.5, hasPortFee:true, station:"saigon", kw:["tong kho nha be","kho nha be","petrolimex","kho b","kho c","pvoil nha be","1a","1b","2a","2b","3a","3b","nha be 1a","nha be 2a"] },
+    { id:"phao_pl", short:"Phao Phước Long", kind:"buoy", name:"Phao Phước Long (P.PL / PL01–PL05, NB01–03)", branch:"Nhà Bè", group:"NB", km:15.2, hasPortFee:false, station:"saigon", kw:["phao phuoc long","phuoc long","phao pl","pl01","pl02","pl03","pl04","pl05","pl1","pl2","pl3","pl4","pl5","nb01","nb02","nb03","nb1","nb2","nb3"] },
+    { id:"kho_gas_nb", short:"Cảng Gas Nhà Bè", kind:"port", name:"Cảng Petec / KVK / Total / Vina Gas Nhà Bè", branch:"Nhà Bè", group:"NB", km:15.6, hasPortFee:true, station:"saigon", kw:["petec nha be","vina gas","total","kho k","kvk","gas nha be","saigon gas","petechim"] },
+    { id:"phao_hl", short:"Phao Hải Long", kind:"buoy", name:"Phao Hải Long (P.HL / HL1–HL5)", branch:"Nhà Bè", group:"NB", km:16.0, hasPortFee:false, station:"saigon", kw:["phao hai long","hai long","phao hl","hl01","hl02","hl03","hl04","hl05","hl1","hl2","hl3","hl4","hl5"] },
+    { id:"bvp3", short:"Phao BVP", kind:"buoy", name:"Phao BVP / Hải An (P.BVP / P.HA / BVP1–5, BP5)", branch:"Nhà Bè", group:"NB", km:16.3, hasPortFee:false, station:"saigon", kw:["phao hai an","hai an","phao bvp","phao ha","bvp1","bvp2","bvp3","bvp4","bvp5","bp1","bp2","bp3","bp4","bp5"] },
+    { id:"bp8", short:"Phao Hưng Thái", kind:"buoy", name:"Phao Hưng Thái / Nhà Bè (P.HT / P.BP / P.NB / BP6–11)", branch:"Nhà Bè", group:"NB", km:16.9, hasPortFee:false, station:"saigon", kw:["phao hung thai","hung thai","phao nha be","phao ht","phao bp","phao nb","bp6","bp7","bp8","bp9","bp10","bp11","nb04","nb05","nb06","nb07","nb08","nb09","nb10","nb4","nb5","nb6","nb7","nb8","nb9"] },
+    { id:"binh_khanh", short:"Ngã ba Bình Khánh", kind:"anchor", name:"Ngã ba Bình Khánh (điểm chờ giao triều)", branch:"Nhà Bè", group:"NB", km:18.2, hasPortFee:false, station:"hiepphuoc", kw:["binh khanh","nga ba binh khanh"] },
+    { id:"neo_nb12", short:"Khu neo NB-12", kind:"anchor", name:"Khu neo NB-12 (P.NB12 / NB11–13, BP12–14)", branch:"Nhà Bè", group:"NB", km:19.6, hasPortFee:false, station:"hiepphuoc", kw:["phao nb12","phao nb 12","nb12","nb-12","nb 12","nb11","nb13","bp12","bp13","bp14","neo nha be"] },
+    { id:"phao_b20", short:"Phao B20NR", kind:"buoy", name:"Phao B18–B22 / B20NR (P.B20 — khu vực Vĩnh Hưng)", branch:"Nhà Bè", group:"NB", km:20.5, hasPortFee:false, station:"hiepphuoc", kw:["phao b20nr","phao b20","b20nr","b20 nr","b18","b19","b20","b21","b22","bp15","bp16"] },
+    { id:"vinh_hung", short:"Cảng Vĩnh Hưng", kind:"port", name:"Cảng Vĩnh Hưng (cầu cảng — đối diện B20NR)", branch:"Nhà Bè", group:"NB", km:20.7, hasPortFee:true, station:"hiepphuoc", kw:["vinh hung","cang vinh hung"] },
 
     /* === 4. NHÁNH SOÀI RẠP (6 điểm) === */
-    { id:"phao_sr", kind:"buoy", name:"Phao Soài Rạp / Bờ Băng (P.SR / SR1–SR5)", branch:"Soài Rạp", group:"SR", km:21.5, hasPortFee:false, station:"hiepphuoc", kw:["phao soai rap","soai rap","bo bang","phao bo bang","phao sr","phao sr1","phao sr2","phao sr3","phao sr4","phao sr5","phao sr 1","phao sr 2","phao sr 3","phao sr 4","phao sr 5","sr1","sr2","sr3","sr4","sr5","sr 1","sr 2","sr 3","sr 4","sr 5","sr-3"] },
-    { id:"hiep_phuoc", kind:"port", name:"Cảng Sài Gòn Hiệp Phước (SGHP) / SPCT", branch:"Soài Rạp", group:"SR", km:23.7, hasPortFee:true, station:"hiepphuoc", kw:["hiep phuoc","sghp","spct","sai gon hiep phuoc"] },
-    { id:"tan_cang_hp", kind:"port", name:"Cảng Tân Cảng Hiệp Phước (TCHP)", branch:"Soài Rạp", group:"SR", km:24.4, hasPortFee:true, station:"hiepphuoc", kw:["tan cang hiep phuoc","tchp"] },
-    { id:"xi_mang_hp", kind:"port", name:"Cảng Xi măng Hiệp Phước (Insee / Fico / Chinfon)", branch:"Soài Rạp", group:"SR", km:25.1, hasPortFee:true, station:"hiepphuoc", kw:["insee","holcim","fico","chinfon","nghi son","xm hiep phuoc","xi mang hiep phuoc"] },
-    { id:"phao_sr_deep", kind:"buoy", name:"Phao / Khu neo Soài Rạp dưới (P.SR6–SR12)", branch:"Soài Rạp", group:"SR", km:28.1, hasPortFee:false, station:"hiepphuoc", kw:["phao sr6","phao sr7","phao sr8","phao sr9","phao sr10","phao sr11","phao sr12","phao sr 6","phao sr 7","phao sr 8","phao sr 9","phao sr 10","phao sr 11","phao sr 12","sr6","sr7","sr8","sr9","sr10","sr11","sr12","neo soai rap","khu neo soai rap"] },
-    { id:"long_an", kind:"port", name:"Cảng Quốc tế Long An (LAIP)", branch:"Soài Rạp", group:"SR", km:37.4, hasPortFee:true, station:"hiepphuoc", kw:["long an","laip","cang long an"] },
+    { id:"phao_sr", short:"Phao Soài Rạp", kind:"buoy", name:"Phao Soài Rạp / Bờ Băng (P.SR / SR1–SR5)", branch:"Soài Rạp", group:"SR", km:21.5, hasPortFee:false, station:"hiepphuoc", kw:["phao soai rap","soai rap","bo bang","phao bo bang","phao sr","phao sr1","phao sr2","phao sr3","phao sr4","phao sr5","phao sr 1","phao sr 2","phao sr 3","phao sr 4","phao sr 5","sr1","sr2","sr3","sr4","sr5","sr 1","sr 2","sr 3","sr 4","sr 5","sr-3"] },
+    { id:"hiep_phuoc", short:"Cảng SG Hiệp Phước", kind:"port", name:"Cảng Sài Gòn Hiệp Phước (SGHP) / SPCT", branch:"Soài Rạp", group:"SR", km:23.7, hasPortFee:true, station:"hiepphuoc", kw:["hiep phuoc","sghp","spct","sai gon hiep phuoc"] },
+    { id:"tan_cang_hp", short:"Tân Cảng Hiệp Phước", kind:"port", name:"Cảng Tân Cảng Hiệp Phước (TCHP)", branch:"Soài Rạp", group:"SR", km:24.4, hasPortFee:true, station:"hiepphuoc", kw:["tan cang hiep phuoc","tchp"] },
+    { id:"xi_mang_hp", short:"XM Hiệp Phước", kind:"port", name:"Cảng Xi măng Hiệp Phước (Insee / Fico / Chinfon)", branch:"Soài Rạp", group:"SR", km:25.1, hasPortFee:true, station:"hiepphuoc", kw:["insee","holcim","fico","chinfon","nghi son","xm hiep phuoc","xi mang hiep phuoc"] },
+    { id:"phao_sr_deep", short:"Phao SR6–SR12", kind:"buoy", name:"Phao / Khu neo Soài Rạp dưới (P.SR6–SR12)", branch:"Soài Rạp", group:"SR", km:28.1, hasPortFee:false, station:"hiepphuoc", kw:["phao sr6","phao sr7","phao sr8","phao sr9","phao sr10","phao sr11","phao sr12","phao sr 6","phao sr 7","phao sr 8","phao sr 9","phao sr 10","phao sr 11","phao sr 12","sr6","sr7","sr8","sr9","sr10","sr11","sr12","neo soai rap","khu neo soai rap"] },
+    { id:"long_an", short:"Cảng Long An", kind:"port", name:"Cảng Quốc tế Long An (LAIP)", branch:"Soài Rạp", group:"SR", km:37.4, hasPortFee:true, station:"hiepphuoc", kw:["long an","laip","cang long an"] },
 
     /* === 5. NHÁNH LÒNG TÀU (5 điểm — luồng chính, không rạch tắt) === */
-    { id:"phuoc_khanh", kind:"anchor", name:"Ngã ba Phước Khánh", branch:"Lòng Tàu", group:"LT", km:23.1, hasPortFee:false, station:"hiepphuoc", kw:["phuoc khanh","nga ba phuoc khanh"] },
-    { id:"phao_phu_my", kind:"buoy", name:"Phao Phú Mỹ (P.PM — dưới cầu Phước Khánh)", branch:"Lòng Tàu", group:"LT", km:25.3, hasPortFee:false, station:"hiepphuoc", kw:["phao phu my","phao pm","phu my 1","pm1","pm2"] },
-    { id:"phao_lt", kind:"buoy", name:"Phao Lòng Tàu / Phước Khánh (P.LT / P.PK / LT1–6)", branch:"Lòng Tàu", group:"LT", km:28.1, hasPortFee:false, station:"hiepphuoc", kw:["phao long tau","phao phuoc khanh","phao lt","phao pk","lt1","lt2","lt3","lt4","lt5","lt6","pk1","pk2","pk3","pk4"] },
-    { id:"long_tau_mid", kind:"anchor", name:"Khu neo Lòng Tàu", branch:"Lòng Tàu", group:"LT", km:32.5, hasPortFee:false, station:"thienglieng", kw:["long tau","neo long tau"] },
-    { id:"phuoc_an", kind:"port", name:"Cảng Quốc tế Phước An (Nhơn Trạch)", branch:"Lòng Tàu", group:"LT", km:36.9, hasPortFee:true, station:"thienglieng", kw:["phuoc an","cang phuoc an","pap"] },
+    { id:"phuoc_khanh", short:"Ngã ba Phước Khánh", kind:"anchor", name:"Ngã ba Phước Khánh", branch:"Lòng Tàu", group:"LT", km:23.1, hasPortFee:false, station:"hiepphuoc", kw:["phuoc khanh","nga ba phuoc khanh"] },
+    { id:"phao_phu_my", short:"Phao Phú Mỹ", kind:"buoy", name:"Phao Phú Mỹ (P.PM — dưới cầu Phước Khánh)", branch:"Lòng Tàu", group:"LT", km:25.3, hasPortFee:false, station:"hiepphuoc", kw:["phao phu my","phao pm","phu my 1","pm1","pm2"] },
+    { id:"phao_lt", short:"Phao Lòng Tàu", kind:"buoy", name:"Phao Lòng Tàu / Phước Khánh (P.LT / P.PK / LT1–6)", branch:"Lòng Tàu", group:"LT", km:28.1, hasPortFee:false, station:"hiepphuoc", kw:["phao long tau","phao phuoc khanh","phao lt","phao pk","lt1","lt2","lt3","lt4","lt5","lt6","pk1","pk2","pk3","pk4"] },
+    { id:"long_tau_mid", short:"Khu neo Lòng Tàu", kind:"anchor", name:"Khu neo Lòng Tàu", branch:"Lòng Tàu", group:"LT", km:32.5, hasPortFee:false, station:"thienglieng", kw:["long tau","neo long tau"] },
+    { id:"phuoc_an", short:"Cảng Phước An", kind:"port", name:"Cảng Quốc tế Phước An (Nhơn Trạch)", branch:"Lòng Tàu", group:"LT", km:36.9, hasPortFee:true, station:"thienglieng", kw:["phuoc an","cang phuoc an","pap"] },
 
     /* === 6. KHU VỰC THIỀNG LIỀNG (13 điểm đồng bộ VIMAWA: TL-11 → TL-01 + BTL6/8 + SOWATCO • Mặc định TL = TL-05) & GÒ GIA === */
-    { id:"tl_11", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 11 (TL-11 • gần Đăng tiêu 21)", branch:"Thiềng Liềng", group:"LT", km:37.7, hasPortFee:false, station:"thienglieng", kw:["phao tl11","neo tl11","tl11"] },
-    { id:"tl_10", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 10 (TL-10)", branch:"Thiềng Liềng", group:"LT", km:38.1, hasPortFee:false, station:"thienglieng", kw:["phao tl10","neo tl10","tl10"] },
-    { id:"tl_9", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 9 (TL-09)", branch:"Thiềng Liềng", group:"LT", km:38.5, hasPortFee:false, station:"thienglieng", kw:["phao tl9","neo tl9","tl9"] },
-    { id:"tl_8", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 8 (TL-08)", branch:"Thiềng Liềng", group:"LT", km:39.0, hasPortFee:false, station:"thienglieng", kw:["phao tl8","neo tl8","tl8"] },
-    { id:"tl_7", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 7 (TL-07 • trên Phao 14)", branch:"Thiềng Liềng", group:"LT", km:39.5, hasPortFee:false, station:"thienglieng", kw:["phao tl7","neo tl7","tl7"] },
-    { id:"phao_btl68", kind:"buoy", name:"Phao BTL6/8 (Thiềng Liềng — bờ Tây)", branch:"Thiềng Liềng", group:"LT", km:41.3, hasPortFee:false, station:"thienglieng", kw:["phao btl6/8","btl6/8","btl 6/8","phao btl","btl6","btl8"] },
-    { id:"tl_6", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 6 (TL-06 • dưới Miếu Bà)", branch:"Thiềng Liềng", group:"LT", km:41.4, hasPortFee:false, station:"thienglieng", kw:["phao tl6","neo tl6","tl6"] },
-    { id:"phao_sowatco_tl", kind:"buoy", name:"Phao SOWATCO Thiềng Liềng (bờ Tây — đối diện TL-05)", branch:"Thiềng Liềng", group:"LT", km:41.7, hasPortFee:false, station:"thienglieng", kw:["sowatco thieng lieng","phao sowatco thieng lieng","sowatco tl","phao sowatco tl"] },
-    { id:"thieng_lieng", kind:"anchor", name:"Khu neo Thiềng Liềng 5 (TL-05 • mặc định Thiềng Liềng / T.Liềng / TL)", branch:"Thiềng Liềng", group:"LT", km:41.8, hasPortFee:false, station:"thienglieng", kw:["phao tl5","neo tl5","tl5","khu neo thieng lieng","phao thieng lieng","thieng lieng","phao tl","neo tl","tl"] },
-    { id:"tl_4", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 4 (TL-04)", branch:"Thiềng Liềng", group:"LT", km:42.7, hasPortFee:false, station:"thienglieng", kw:["phao tl4","neo tl4","tl4"] },
-    { id:"tl_3", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 3 (TL-03 • trên Đăng tiêu 15)", branch:"Thiềng Liềng", group:"LT", km:43.1, hasPortFee:false, station:"thienglieng", kw:["phao tl3","neo tl3","tl3"] },
-    { id:"tl_2", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 2 (TL-02)", branch:"Thiềng Liềng", group:"LT", km:43.6, hasPortFee:false, station:"thienglieng", kw:["phao tl2","neo tl2","tl2"] },
-    { id:"tl_1", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 1 (TL-01 • gần Cù Lao Ban)", branch:"Thiềng Liềng", group:"LT", km:44.0, hasPortFee:false, station:"thienglieng", kw:["phao tl1","neo tl1","tl1"] },
-    { id:"go_gia", kind:"anchor", name:"Khu neo Gò Gia (P.GG / GG1–GG8)", branch:"Gò Gia", group:"LT", km:46.8, hasPortFee:false, station:"thienglieng", kw:["go gia","neo go gia","phao gg","neo gg","gg1","gg2","gg3","gg4","gg5","gg6","gg7","gg8"] },
+    { id:"tl_11", short:"Thiềng Liềng 11", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 11 (TL-11 • gần Đăng tiêu 21)", branch:"Thiềng Liềng", group:"LT", km:37.7, hasPortFee:false, station:"thienglieng", kw:["phao tl11","neo tl11","tl11"] },
+    { id:"tl_10", short:"Thiềng Liềng 10", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 10 (TL-10)", branch:"Thiềng Liềng", group:"LT", km:38.1, hasPortFee:false, station:"thienglieng", kw:["phao tl10","neo tl10","tl10"] },
+    { id:"tl_9", short:"Thiềng Liềng 9", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 9 (TL-09)", branch:"Thiềng Liềng", group:"LT", km:38.5, hasPortFee:false, station:"thienglieng", kw:["phao tl9","neo tl9","tl9"] },
+    { id:"tl_8", short:"Thiềng Liềng 8", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 8 (TL-08)", branch:"Thiềng Liềng", group:"LT", km:39.0, hasPortFee:false, station:"thienglieng", kw:["phao tl8","neo tl8","tl8"] },
+    { id:"tl_7", short:"Thiềng Liềng 7", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 7 (TL-07 • trên Phao 14)", branch:"Thiềng Liềng", group:"LT", km:39.5, hasPortFee:false, station:"thienglieng", kw:["phao tl7","neo tl7","tl7"] },
+    { id:"phao_btl68", short:"Phao BTL6/8", kind:"buoy", name:"Phao BTL6/8 (Thiềng Liềng — bờ Tây)", branch:"Thiềng Liềng", group:"LT", km:41.3, hasPortFee:false, station:"thienglieng", kw:["phao btl6/8","btl6/8","btl 6/8","phao btl","btl6","btl8"] },
+    { id:"tl_6", short:"Thiềng Liềng 6", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 6 (TL-06 • dưới Miếu Bà)", branch:"Thiềng Liềng", group:"LT", km:41.4, hasPortFee:false, station:"thienglieng", kw:["phao tl6","neo tl6","tl6"] },
+    { id:"phao_sowatco_tl", short:"Phao SOWATCO TL", kind:"buoy", name:"Phao SOWATCO Thiềng Liềng (bờ Tây — đối diện TL-05)", branch:"Thiềng Liềng", group:"LT", km:41.7, hasPortFee:false, station:"thienglieng", kw:["sowatco thieng lieng","phao sowatco thieng lieng","sowatco tl","phao sowatco tl"] },
+    { id:"thieng_lieng", short:"Thiềng Liềng 5", kind:"anchor", name:"Khu neo Thiềng Liềng 5 (TL-05 • mặc định Thiềng Liềng / T.Liềng / TL)", branch:"Thiềng Liềng", group:"LT", km:41.8, hasPortFee:false, station:"thienglieng", kw:["phao tl5","neo tl5","tl5","khu neo thieng lieng","phao thieng lieng","thieng lieng","phao tl","neo tl","tl"] },
+    { id:"tl_4", short:"Thiềng Liềng 4", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 4 (TL-04)", branch:"Thiềng Liềng", group:"LT", km:42.7, hasPortFee:false, station:"thienglieng", kw:["phao tl4","neo tl4","tl4"] },
+    { id:"tl_3", short:"Thiềng Liềng 3", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 3 (TL-03 • trên Đăng tiêu 15)", branch:"Thiềng Liềng", group:"LT", km:43.1, hasPortFee:false, station:"thienglieng", kw:["phao tl3","neo tl3","tl3"] },
+    { id:"tl_2", short:"Thiềng Liềng 2", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 2 (TL-02)", branch:"Thiềng Liềng", group:"LT", km:43.6, hasPortFee:false, station:"thienglieng", kw:["phao tl2","neo tl2","tl2"] },
+    { id:"tl_1", short:"Thiềng Liềng 1", kind:"anchor", name:"Khu neo / Phao Thiềng Liềng 1 (TL-01 • gần Cù Lao Ban)", branch:"Thiềng Liềng", group:"LT", km:44.0, hasPortFee:false, station:"thienglieng", kw:["phao tl1","neo tl1","tl1"] },
+    { id:"go_gia", short:"Khu neo Gò Gia", kind:"anchor", name:"Khu neo Gò Gia (P.GG / GG1–GG8)", branch:"Gò Gia", group:"LT", km:46.8, hasPortFee:false, station:"thienglieng", kw:["go gia","neo go gia","phao gg","neo gg","gg1","gg2","gg3","gg4","gg5","gg6","gg7","gg8"] },
 
     /* === 7. NHÁNH THỊ VẢI – CÁI MÉP (4 điểm) === */
-    { id:"go_dau", kind:"port", name:"Cảng Gò Dầu (A/B) / Vedan / Ông Kèo", branch:"Thị Vải", group:"LT", km:48.4, hasPortFee:true, station:"thienglieng", kw:["go dau","go dau a","go dau b","vedan","ong keo"] },
-    { id:"thi_vai", kind:"port", name:"Cảng Thị Vải / Phú Mỹ BR-VT (Baria Serece / PTSC / SITV)", branch:"Thị Vải", group:"LT", km:50.6, hasPortFee:true, station:"cangio", kw:["thi vai","baria","serece","ptsc phu my","sitv","interflour","cang phu my","brvt","dam phu my","hoa phat","posco"] },
-    { id:"neo_thi_vai", kind:"anchor", name:"Khu neo / Phao Thị Vải – Cái Mép (P.TV / P.CM)", branch:"Thị Vải", group:"LT", km:52.8, hasPortFee:false, station:"cangio", kw:["neo thi vai","phao thi vai","neo cai mep","phao cai mep","phao tv","phao cm","tv1","tv2","tv3","tv4","tv5","tv6","cm1","cm2","cm3"] },
-    { id:"cai_mep", kind:"port", name:"Cụm Cảng Cái Mép (CMIT / TCIT / TCTT / SSIT / Gemalink)", branch:"Thị Vải", group:"LT", km:56.1, hasPortFee:true, station:"cangio", kw:["cai mep","cmit","tcit","tctt","ssit","gemalink","tan cang cai mep","sp-psa","psa"] },
+    { id:"go_dau", short:"Cảng Gò Dầu", kind:"port", name:"Cảng Gò Dầu (A/B) / Vedan / Ông Kèo", branch:"Thị Vải", group:"LT", km:48.4, hasPortFee:true, station:"thienglieng", kw:["go dau","go dau a","go dau b","vedan","ong keo"] },
+    { id:"thi_vai", short:"Cảng Thị Vải", kind:"port", name:"Cảng Thị Vải / Phú Mỹ BR-VT (Baria Serece / PTSC / SITV)", branch:"Thị Vải", group:"LT", km:50.6, hasPortFee:true, station:"cangio", kw:["thi vai","baria","serece","ptsc phu my","sitv","interflour","cang phu my","brvt","dam phu my","hoa phat","posco"] },
+    { id:"neo_thi_vai", short:"Phao Thị Vải", kind:"anchor", name:"Khu neo / Phao Thị Vải – Cái Mép (P.TV / P.CM)", branch:"Thị Vải", group:"LT", km:52.8, hasPortFee:false, station:"cangio", kw:["neo thi vai","phao thi vai","neo cai mep","phao cai mep","phao tv","phao cm","tv1","tv2","tv3","tv4","tv5","tv6","cm1","cm2","cm3"] },
+    { id:"cai_mep", short:"Cảng Cái Mép", kind:"port", name:"Cụm Cảng Cái Mép (CMIT / TCIT / TCTT / SSIT / Gemalink)", branch:"Thị Vải", group:"LT", km:56.1, hasPortFee:true, station:"cangio", kw:["cai mep","cmit","tcit","tctt","ssit","gemalink","tan cang cai mep","sp-psa","psa"] },
 
     /* === 8. KHU VỰC CẦN GIỜ & VŨNG TÀU (3 điểm) === */
-    { id:"can_gio", kind:"anchor", name:"Khu neo Cần Giờ / Vịnh Gành Rái (P.CG / CG1–CG5)", branch:"Cần Giờ", group:"LT", km:53.9, hasPortFee:false, station:"cangio", kw:["can gio","ganh rai","neo can gio","phao cg","cg1","cg2","cg3","cg4","cg5"] },
-    { id:"cang_vt", kind:"port", name:"Cảng Vũng Tàu (PTSC / Vietsovpetro / Cát Lở / Bến Đình)", branch:"Vũng Tàu", group:"LT", km:66.6, hasPortFee:true, station:"cangio", kw:["cang vung tau","ptsc vung tau","vietsovpetro","cat lo","ben dinh","cang dau khi"] },
-    { id:"vung_tau", kind:"anchor", name:"Khu neo Vũng Tàu (H1–H6 / Trạm Hoa Tiêu)", branch:"Vũng Tàu", group:"LT", km:68.2, hasPortFee:false, station:"cangio", kw:["vung tau","neo vung tau","tram hoa tieu","bai truoc","sao mai","h1","h2","h3","h4","h5","h6"] }
+    { id:"can_gio", short:"Khu neo Cần Giờ", kind:"anchor", name:"Khu neo Cần Giờ / Vịnh Gành Rái (P.CG / CG1–CG5)", branch:"Cần Giờ", group:"LT", km:53.9, hasPortFee:false, station:"cangio", kw:["can gio","ganh rai","neo can gio","phao cg","cg1","cg2","cg3","cg4","cg5"] },
+    { id:"cang_vt", short:"Cảng Vũng Tàu", kind:"port", name:"Cảng Vũng Tàu (PTSC / Vietsovpetro / Cát Lở / Bến Đình)", branch:"Vũng Tàu", group:"LT", km:66.6, hasPortFee:true, station:"cangio", kw:["cang vung tau","ptsc vung tau","vietsovpetro","cat lo","ben dinh","cang dau khi"] },
+    { id:"vung_tau", short:"Khu neo Vũng Tàu", kind:"anchor", name:"Khu neo Vũng Tàu (H1–H6 / Trạm Hoa Tiêu)", branch:"Vũng Tàu", group:"LT", km:68.2, hasPortFee:false, station:"cangio", kw:["vung tau","neo vung tau","tram hoa tieu","bai truoc","sao mai","h1","h2","h3","h4","h5","h6"] }
   ];
 
   var UNKNOWN_PORT = { id:"unknown", name:"⚠️ Chưa rõ cảng (bấm đổi)", branch:"Chưa rõ", group:"NB", km:16.5, hasPortFee:false, station:"saigon", kw:[] };
@@ -1280,11 +1361,15 @@ textarea{min-height:92px;resize:vertical}
     var days = ["CN","T2","T3","T4","T5","T6","T7"];
     return days[d.getDay()];
   }
-  function fmtClock(absMin){
+  function fmtClock(absMin, baseDate){
     var m = ((Math.round(absMin) % 1440) + 1440) % 1440;
     var dayOff = Math.floor(Math.round(absMin) / 1440);
     var s = pad(Math.floor(m / 60)) + ":" + pad(m % 60);
-    return dayOff > 0 ? (s + " (+" + dayOff + "n)") : s;
+    if(dayOff > 0){
+      var bd = baseDate || state.depDate || isoDate(new Date());
+      return s + " (" + vnDateShort(shiftIsoDate(bd, dayOff)) + ")";
+    }
+    return s;
   }
   function fmtDur(mins){
     var m = Math.max(0, Math.round(mins));
@@ -1348,11 +1433,17 @@ textarea{min-height:92px;resize:vertical}
     }
     return UNKNOWN_PORT;
   }
-  function shortPortName(port, ship){
+  function shortPortName(port, ship, plain){
     if(ship && ship.portId === "unknown"){
+      if(plain) return ship.portRaw ? ship.portRaw : "Chưa rõ cảng";
       return ship.portRaw ? ("⚠️ " + ship.portRaw) : "⚠️ Chưa rõ cảng";
     }
-    return (port && port.name ? port.name.split("(")[0].trim() : "⚠️ Chưa rõ cảng");
+    if(port && port.short) return port.short;
+    if(port && port.name){
+      var cleaned = port.name.split("(")[0].split("/")[0].trim();
+      return plain ? cleaned.replace(/^⚠️\s*/, "") : cleaned;
+    }
+    return plain ? "Chưa rõ cảng" : "⚠️ Chưa rõ cảng";
   }
   function saveState(){
     state.schemaBuild = APP_BUILD;
@@ -2211,8 +2302,8 @@ textarea{min-height:92px;resize:vertical}
       dist: seg.dist,
       departMin: startMin,
       arriveMin: startMin + runMin,
-      departStr: fmtClock(startMin),
-      arriveStr: fmtClock(startMin + runMin),
+      departStr: fmtClock(startMin, depDate),
+      arriveStr: fmtClock(startMin + runMin, depDate),
       runMin: runMin,
       avgSpeed: avgSpeed,
       speedPct: speedPct,
@@ -2339,8 +2430,8 @@ textarea{min-height:92px;resize:vertical}
             waitMin: bestW,
             startMin: arriveBMin,
             endMin: arriveBMin + bestW,
-            startStr: fmtClock(arriveBMin),
-            endStr: fmtClock(arriveBMin + bestW),
+            startStr: fmtClock(arriveBMin, depDate),
+            endStr: fmtClock(arriveBMin + bestW, depDate),
             junctionName: junctionName,
             avoidedKm: avoidedB,
             avoidedStrongKm: avoidedStrongB,
@@ -2715,8 +2806,8 @@ textarea{min-height:92px;resize:vertical}
       waitMin: wB0,
       startMin: resA.arriveMin,
       endMin: resA.arriveMin + wB0,
-      startStr: fmtClock(resA.arriveMin),
-      endStr: fmtClock(resA.arriveMin + wB0),
+      startStr: fmtClock(resA.arriveMin, depDate),
+      endStr: fmtClock(resA.arriveMin + wB0, depDate),
       junctionName: junctionName,
       avoidedKm: Math.round(resB.dist * 10) / 10,
       avoidedStrongKm: 0,
@@ -2953,15 +3044,15 @@ textarea{min-height:92px;resize:vertical}
           refillMin: refillDurMin,
           waitMin: refPlan.waitMin,
           waitStartMin: refPlan.waitStart,
-          waitStartStr: fmtClock(refPlan.waitStart),
-          waitEndStr: fmtClock(refDepartMin),
+          waitStartStr: fmtClock(refPlan.waitStart, depDate),
+          waitEndStr: fmtClock(refDepartMin, depDate),
           waitReason: refPlan.waitReason,
           departMin: refDepartMin,
-          departStr: fmtClock(refDepartMin),
+          departStr: fmtClock(refDepartMin, depDate),
           arriveDockMin: refArriveDockMin,
-          arriveDockStr: fmtClock(refArriveDockMin),
+          arriveDockStr: fmtClock(refArriveDockMin, depDate),
           refillEndMin: refEndMin,
-          refillEndStr: fmtClock(refEndMin),
+          refillEndStr: fmtClock(refEndMin, depDate),
           dist: refTr.dist,
           avgSpeed: refTr.avgSpeed,
           speedPct: refTr.speedPct,
@@ -3006,7 +3097,7 @@ textarea{min-height:92px;resize:vertical}
       if(i === 0 && fromPort.id === PORTS[0].id && waitMin >= 15){
         effectiveDepMin = curMin;
         preDepDelayMin = waitMin;
-        preDepNote = "Rời bến lúc " + fmtClock(curMin) + " (chủ động lùi " + fmtDur(waitMin) + " so với " + fmtClock(depMin) + " để đi xuôi nước, không cần neo chờ)";
+        preDepNote = "Rời bến lúc " + fmtClock(curMin, depDate) + " (chủ động lùi " + fmtDur(waitMin) + " so với " + fmtClock(depMin, depDate) + " để đi xuôi nước, không cần neo chờ)";
         waitMin = 0;
         waitReason = "";
       }
@@ -3207,17 +3298,17 @@ textarea{min-height:92px;resize:vertical}
         tooEarlyRisk: tooEarlyRisk,
         shipDayOff: shipDayOff,
         waitMin: waitMin,
-        waitStartStr: fmtClock(waitStart),
-        waitEndStr: fmtClock(departMin),
+        waitStartStr: fmtClock(waitStart, depDate),
+        waitEndStr: fmtClock(departMin, depDate),
         waitReason: waitReason,
         departMin: departMin,
-        departStr: fmtClock(departMin),
+        departStr: fmtClock(departMin, depDate),
         arriveMin: arriveMin,
-        arriveStr: fmtClock(arriveMin),
-        pumpStartStr: fmtClock(pumpStartMin),
-        pumpEndStr: fmtClock(pumpEndMin),
+        arriveStr: fmtClock(arriveMin, depDate),
+        pumpStartStr: fmtClock(pumpStartMin, depDate),
+        pumpEndStr: fmtClock(pumpEndMin, depDate),
         doneMin: doneMin,
-        doneStr: fmtClock(doneMin),
+        doneStr: fmtClock(doneMin, depDate),
         lateMin: lateMin,
         constraintLabel: cons.label,
         statusType: statusType,
@@ -3302,11 +3393,11 @@ textarea{min-height:92px;resize:vertical}
         waitStartMin: backPlan.waitStart,
         departMin: backDepartMin,
         arriveMin: backArriveMin,
-        waitStartStr: fmtClock(backPlan.waitStart),
-        waitEndStr: fmtClock(backDepartMin),
+        waitStartStr: fmtClock(backPlan.waitStart, depDate),
+        waitEndStr: fmtClock(backDepartMin, depDate),
         waitReason: backPlan.waitReason,
-        departStr: fmtClock(backDepartMin),
-        arriveStr: fmtClock(backArriveMin)
+        departStr: fmtClock(backDepartMin, depDate),
+        arriveStr: fmtClock(backArriveMin, depDate)
       };
     } else {
       returnLegObj = {
@@ -3326,8 +3417,8 @@ textarea{min-height:92px;resize:vertical}
         segNotes: [],
         isTwoTide: false, junctionName: "", segA: null, segB: null, midWait: null, midWaitMin: 0,
         seamlessTurnAtB: false, waitMin: 0, waitStartMin: curMin, departMin: curMin, arriveMin: curMin,
-        waitStartStr: fmtClock(curMin), waitEndStr: fmtClock(curMin), waitReason: "",
-        departStr: fmtClock(curMin), arriveStr: fmtClock(curMin)
+        waitStartStr: fmtClock(curMin, depDate), waitEndStr: fmtClock(curMin, depDate), waitReason: "",
+        departStr: fmtClock(curMin, depDate), arriveStr: fmtClock(curMin, depDate)
       };
     }
 
@@ -3353,7 +3444,7 @@ textarea{min-height:92px;resize:vertical}
       allowTideWait: !!allowTideWait,
       depMin: depMin,
       effectiveDepMin: effectiveDepMin,
-      effectiveDepStr: fmtClock(effectiveDepMin),
+      effectiveDepStr: fmtClock(effectiveDepMin, depDate),
       preDepDelayMin: preDepDelayMin,
       preDepNote: preDepNote,
       endMin: endMin,
@@ -3959,6 +4050,7 @@ textarea{min-height:92px;resize:vertical}
     state.aiSubTab = "analysis";
     saveState();
     renderAI();
+    renderSchedule();
     renderQuote();
     var p0 = cachedPlans[0];
     var agTxt = p0.sim.againstKm <= 0.5 ? "0 km ngược nước" : (p0.sim.againstKm + "km ngược");
@@ -4209,7 +4301,7 @@ textarea{min-height:92px;resize:vertical}
       var ico = l.statusType === "bad" ? "🚨" : (l.statusType === "warn" ? "⚠️" : (l.statusType === "wait" ? "⚓" : "✅"));
       html += '<div class="an-stop-row">';
       html += '<span class="an-stop-name">' + ico + ' <strong>#' + (idx+1) + ' ' + esc(l.ship.name) + '</strong> <span style="color:var(--muted)">• ' + esc(shortPortName(l.port, l.ship)) + '</span></span>';
-      html += '<span class="an-stop-time">' + l.arriveStr + ' (' + fmtDur(l.pumpMin) + ')</span>';
+      html += '<span class="an-stop-time">' + l.arriveStr + ' • ' + fmtDur(l.pumpMin) + '</span>';
       html += '</div>';
     });
     html += '</div>';
@@ -4276,7 +4368,7 @@ textarea{min-height:92px;resize:vertical}
     if(!sim) return { segs: segs, markers: markers };
 
     var effDepM = (typeof sim.effectiveDepMin === "number") ? sim.effectiveDepMin : sim.depMin;
-    markers.push({ m: effDepM, kind: "dep", label: "Đi " + (sim.effectiveDepStr || state.depTime).replace(/ \(\+1n\)/,""), color: "#10b981" });
+    markers.push({ m: effDepM, kind: "dep", label: "Đi " + (sim.effectiveDepStr || state.depTime).replace(/ \(\d{2}\/\d{2}\)/,""), color: "#10b981" });
 
     (sim.legs || []).forEach(function(l, idx){
       if(l.refillBefore){
@@ -4973,16 +5065,22 @@ textarea{min-height:92px;resize:vertical}
     cachedPlans.forEach(function(pl, pIdx){
       var sim = pl.sim;
       var isSel = pIdx === state.selectedPlanIdx;
-      var routeStr = sim.legs.map(function(l, idx){
-        return "<strong>#" + (idx+1) + "</strong> " + esc(l.ship.name) + " <span style=\"color:var(--muted)\">(" + esc(shortPortName(l.port, l.ship)) + " • " + l.arriveStr + ")</span>";
-      }).join(" → ");
+      var routeRows = '<div class="pareto-route-list">';
+      sim.legs.forEach(function(l, idx){
+        routeRows += '<div class="pr-row">';
+        routeRows += '<div class="pr-left"><span class="pr-num">#' + (idx+1) + '</span>';
+        routeRows += '<span class="pr-info"><strong>' + esc(l.ship.name) + '</strong> <span class="pr-port">• ' + esc(shortPortName(l.port, l.ship)) + '</span></span></div>';
+        routeRows += '<span class="pr-time">' + l.arriveStr + '</span>';
+        routeRows += '</div>';
+      });
+      routeRows += '</div>';
 
       var agStatCls = sim.againstKm <= 0.5 ? "good" : (sim.againstKm <= 4 ? "warn" : "bad");
       html += '<div class="pareto-card ' + (pl.best ? 'best ' : '') + (isSel ? 'selected' : '') + '">';
       html += '<div class="pareto-head"><div style="font-weight:800;font-size:13px">' + pl.title + '</div>';
       html += isSel ? '<span class="badge badge-green">✓ Đang chọn</span>' : '<span class="badge">Top ' + (pIdx+1) + '</span>';
       html += '</div>';
-      html += '<div style="font-size:12.5px;color:#e2e8f0;line-height:1.45">' + routeStr + '</div>';
+      html += routeRows;
 
       html += '<div class="pareto-stats">';
       html += '<div class="ps-box"><span class="ps-l">Quãng đường</span><span class="ps-v">' + sim.totalKm + ' km</span></div>';
@@ -5103,42 +5201,78 @@ textarea{min-height:92px;resize:vertical}
     return etd ? (base + " • ETD " + etd) : base;
   }
 
+  function getOrderedScheduleShips(){
+    var ordered = [];
+    var seen = {};
+    var selPlan = getSelectedPlan();
+    if(selPlan && selPlan.order && selPlan.order.length){
+      selPlan.order.forEach(function(s){
+        if(!s.done && !seen[s.id]){
+          seen[s.id] = true;
+          ordered.push(s);
+        }
+      });
+    }
+    state.ships.forEach(function(s){
+      if(!s.done && !seen[s.id]){
+        seen[s.id] = true;
+        ordered.push(s);
+      }
+    });
+    state.ships.forEach(function(s){
+      if(s.done && !seen[s.id]){
+        seen[s.id] = true;
+        ordered.push(s);
+      }
+    });
+    return ordered;
+  }
+
   function renderSchedule(){
     var box = document.getElementById("shipEditorList");
     if(!state.ships.length){
-      box.innerHTML = '<div style="color:var(--muted);font-size:13px">Chưa có tàu nào. Bấm "➕ Thêm" hoặc dán tin nhắn ở tab AI.</div>';
+      box.innerHTML = '<div style="color:var(--muted);font-size:13px">Chưa có tàu nào. Bấm "Thêm" hoặc dán tin nhắn ở tab AI.</div>';
       return;
     }
-    var html = "";
-    state.ships.forEach(function(s, idx){
+    var orderedShips = getOrderedScheduleShips();
+    var html = '<div class="sch-sub-hint">Tự động sắp xếp theo thứ tự đi cấp • Chạm vào tàu để chỉnh sửa</div>';
+    var activeOrderNum = 0;
+
+    orderedShips.forEach(function(s){
+      var idx = state.ships.indexOf(s);
+      if(idx < 0) return;
       var port = getPort(s.portId, s.portRaw);
       var isWarn = s.portUnmatched || s.portId === "unknown";
       var isExp = state.expandedShipId === s.id;
       var tp = s.timePref || "";
+      if(!s.done) activeOrderNum++;
 
-      html += '<div class="ship-compact ' + (s.done ? 'done ' : '') + (isExp ? 'expanded' : '') + '">';
-      html += '<div class="sc-clean-row">';
-      html += '<div class="sc-clean-info" data-action="toggle-expand-ship" data-idx="' + idx + '" title="Chạm để sửa chi tiết">';
-      html += '<div class="sc-clean-name">#' + (idx+1) + ' ' + esc(s.name) + (s.urgent ? ' 🚨' : '') + (s.done ? ' ✅' : '') + '</div>';
-      html += '<div class="sc-clean-meta">';
-      html += '<span class="sc-clean-pos ' + (isWarn ? 'warn' : '') + '">📍 ' + esc(shortPortName(port, s)) + '</span>';
-      html += '<span class="sc-clean-date">📅 ' + vnDateShort(s.date || state.depDate) + '</span>';
-      html += '</div></div>';
+      var cardCls = "sch-card" + (s.done ? " done" : "") + (s.urgent && !s.done ? " urgent" : "") + (isExp ? " expanded" : "");
+      html += '<div class="' + cardCls + '">';
+      html += '<div class="sch-top">';
+      html += '<div class="sch-ord">';
+      html += s.done ? '<span class="sch-done-tag">Đã xong</span>' : ('<span>Thứ tự #' + activeOrderNum + '</span>');
+      if(s.urgent && !s.done) html += '<span class="sch-urg-tag">Gấp</span>';
+      html += '</div>';
+      html += '<button type="button" class="sch-done-btn ' + (s.done ? 'is-done' : '') + '" data-action="toggle-done" data-idx="' + idx + '">' + (s.done ? 'Đã xong' : 'Xong') + '</button>';
+      html += '</div>';
 
-      html += '<div class="sc-clean-right">';
-      html += '<span class="badge">' + s.vol + ' m³</span>';
-      html += '<button type="button" class="sc-done-btn ' + (s.done ? 'is-done' : '') + '" data-action="toggle-done" data-idx="' + idx + '">' + (s.done ? '✅ Xong' : '⬜ Xong') + '</button>';
-      html += '</div></div>';
+      html += '<div class="sch-rows" data-action="toggle-expand-ship" data-idx="' + idx + '">';
+      html += '<div class="sch-row"><span class="sch-lbl">Tên tàu</span><span class="sch-val ship-title">' + esc(s.name) + '</span></div>';
+      html += '<div class="sch-row"><span class="sch-lbl">Khối lượng</span><span class="sch-val vol-val">' + s.vol + ' m³</span></div>';
+      html += '<div class="sch-row"><span class="sch-lbl">Vị trí</span><span class="sch-val' + (isWarn ? ' warn' : '') + '">' + esc(shortPortName(port, s, true)) + '</span></div>';
+      html += '<div class="sch-row"><span class="sch-lbl">Ngày cấp</span><span class="sch-val">' + vnDateShort(s.date || state.depDate) + '</span></div>';
+      html += '</div>';
 
       if(isExp){
         html += '<div class="sc-editor">';
         html += '<div class="field"><label>Tên tàu</label><input type="text" data-field="name" data-idx="' + idx + '" value="' + esc(s.name) + '"></div>';
         html += '<div class="btn-row" style="margin-top:0;margin-bottom:7px">';
-        html += '<button type="button" class="btn btn-ghost btn-xs" data-action="open-port-modal" data-idx="' + idx + '">📍 Đổi cảng/phao</button>';
-        html += '<button type="button" class="btn ' + (s.urgent ? 'btn-danger' : 'btn-ghost') + ' btn-xs" data-action="toggle-urgent" data-idx="' + idx + '">' + (s.urgent ? '🚨 Đang gấp' : '⚪ Đánh dấu gấp') + '</button>';
+        html += '<button type="button" class="btn btn-ghost btn-xs" data-action="open-port-modal" data-idx="' + idx + '">Đổi cảng / phao</button>';
+        html += '<button type="button" class="btn ' + (s.urgent ? 'btn-danger' : 'btn-ghost') + ' btn-xs" data-action="toggle-urgent" data-idx="' + idx + '">' + (s.urgent ? 'Đang ưu tiên gấp' : 'Đánh dấu gấp') + '</button>';
         html += '</div>';
         html += '<div class="btn-row" style="margin-top:0">';
-        html += '<div class="field"><label>Sản lượng (m³)</label><input type="number" data-field="vol" data-idx="' + idx + '" value="' + s.vol + '"></div>';
+        html += '<div class="field"><label>Khối lượng (m³)</label><input type="number" data-field="vol" data-idx="' + idx + '" value="' + s.vol + '"></div>';
         html += '<div class="field"><label>Ngày cấp</label><input type="date" data-field="date" data-idx="' + idx + '" value="' + esc(s.date || state.depDate) + '"></div>';
         html += '</div>';
         html += '<div class="btn-row" style="margin-top:0">';
@@ -5153,8 +5287,8 @@ textarea{min-height:92px;resize:vertical}
         html += '</div>';
         html += '<div class="field"><label>Ghi chú</label><input type="text" data-field="note" data-idx="' + idx + '" value="' + esc(s.note || "") + '" placeholder="Receipt, giờ yêu cầu..."></div>';
         html += '<div class="btn-row" style="margin-top:4px">';
-        html += '<button type="button" class="btn btn-ghost btn-xs" data-action="toggle-expand-ship" data-idx="' + idx + '">▲ Thu gọn</button>';
-        html += '<button type="button" class="btn btn-danger btn-xs" data-action="del-ship" data-idx="' + idx + '">✕ Xóa tàu này</button>';
+        html += '<button type="button" class="btn btn-ghost btn-xs" data-action="toggle-expand-ship" data-idx="' + idx + '">Thu gọn</button>';
+        html += '<button type="button" class="btn btn-danger btn-xs" data-action="del-ship" data-idx="' + idx + '">Xóa tàu này</button>';
         html += '</div></div>';
       }
       html += '</div>';
@@ -5958,6 +6092,7 @@ textarea{min-height:92px;resize:vertical}
     document.querySelectorAll(".nav-btn").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-tab")===t); });
     document.querySelectorAll(".tab-panel").forEach(function(p){ p.classList.toggle("active", p.id==="tab-"+t); });
     if(t === "tide") renderTide();
+    if(t === "schedule") renderSchedule();
   }
 
   function renderAll(){
@@ -6416,8 +6551,8 @@ textarea{min-height:92px;resize:vertical}
       renderTide();
       return;
     }
-    if(e.target.id === "depDate"){ state.depDate = e.target.value; saveState(); renderAI(); renderQuote(); renderTide(); return; }
-    if(e.target.id === "depTime"){ state.depTime = e.target.value; saveState(); renderAI(); renderQuote(); renderTide(); return; }
+    if(e.target.id === "depDate"){ state.depDate = e.target.value; saveState(); renderAI(); renderSchedule(); renderQuote(); renderTide(); return; }
+    if(e.target.id === "depTime"){ state.depTime = e.target.value; saveState(); renderAI(); renderSchedule(); renderQuote(); renderTide(); return; }
     var tc = e.target.getAttribute("data-tcheck");
     if(tc){
       state.tripFees = state.tripFees || { useBorder:false, usePaper:false, other:0 };
