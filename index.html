@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AI Điều Độ & Báo Giá Sà Lan v5.2.0</title>
+<title>AI Điều Độ & Báo Giá Sà Lan v5.3.0</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
@@ -567,7 +567,7 @@ textarea{min-height:92px;resize:vertical}
 <body>
 
 <header class="app-header">
-  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.2.0</span></div>
+  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.3.0</span></div>
   <div class="header-pills">
     <div id="liveClock" class="clock-pill">--/-- • --:--</div>
     <div id="tideSyncBadge" class="status-pill">• v7.1.2</div>
@@ -644,7 +644,7 @@ textarea{min-height:92px;resize:vertical}
     <div class="card">
       <div class="card-head">
         <span class="card-title">3. AI Điều độ tối ưu (Hydro-Pareto)</span>
-        <span class="badge badge-purple">AI v5.2.0</span>
+        <span class="badge badge-purple">AI v5.3.0</span>
       </div>
       <div class="btn-row-3">
         <button type="button" class="btn btn-purple btn-xs" data-action="ai-optimize">🤖 Chạy AI</button>
@@ -874,10 +874,10 @@ textarea{min-height:92px;resize:vertical}
       <button type="button" class="acc-head" data-action="toggle-acc" data-acc="ota">
         <div class="acc-title-wrap">
           <span class="acc-title">☁️ GitHub Thủy Triều & OTA</span>
-          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.2.0</span>
+          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.3.0</span>
         </div>
         <div class="acc-right">
-          <span class="badge badge-green">v5.2.0</span>
+          <span class="badge badge-green">v5.3.0</span>
           <span class="acc-arrow">▾</span>
         </div>
       </button>
@@ -928,8 +928,8 @@ textarea{min-height:92px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "5.2.0";
-  var APP_BUILD = 520;
+  var APP_VERSION = "5.3.0";
+  var APP_BUILD = 530;
   var STORAGE_KEY = "barge_ai_v380_state";
   var TIDE_CACHE_KEY = "barge_ai_v380_tide_cache";
 
@@ -1211,18 +1211,21 @@ textarea{min-height:92px;resize:vertical}
         s.note = s.note ? (s.note + " | " + extractedNote) : extractedNote;
       }
       var nNorm = stripAccent(s.note || "");
-      var hasRealUrg = /sap roi|chuan bi roi|nho neo|chay gap|\bgap\b|\bkhan\b|khong kip|uu tien|tau chay|truoc\s*(?:toi|chieu|trua|\d)|\betd\b|\bhan\b|\bchot\b/.test(nNorm) || !!s.etd;
+      var hasRealUrg = /sap roi|chuan bi roi|nho neo|het\s*nuoc|can\s*nuoc|thieu\s*nuoc|khong\s*con\s*nuoc|chay gap|\bgap\b|\bkhan\b|khong kip|tau chay|truoc\s*(?:toi|chieu|trua|\d)|\betd\b|\bhan\b|\bchot\b/.test(nNorm) || !!s.etd;
       if(!s.timePref){
         if(/cap som|som nhe|dau ngay|sang som|sang mai/.test(nNorm)){ s.timePref = "early"; }
         else if(/buoi trua|trua nay|trua mai/.test(nNorm)) s.timePref = "noon";
         else if(/buoi chieu|chieu nay|chieu mai/.test(nNorm)) s.timePref = "afternoon";
         else if(/toi mai|toi nay|buoi toi|cap toi/.test(nNorm)) s.timePref = "evening";
       }
-      if(oldBuild < 510 && s.urgent && !hasRealUrg && /cap som|som nhe|dau ngay|sang som|sang mai/.test(nNorm)){
+      if(oldBuild < 530 && s.urgent && !hasRealUrg){
         s.urgent = false;
       }
-      if(oldBuild < 510 && /\b(?:sang|trua|chieu|toi|ngay)\s+mai\b/.test(nNorm) && s.date === isoDate(new Date())){
-        s.date = shiftIsoDate(s.date, 1);
+      // Hoàn lại ngày hôm nay nếu bản v5.1/v5.2 trước đó lỡ đẩy nhầm tàu ghi chú "sáng mai/tối mai" dưới tiêu đề hôm nay sang ngày mai
+      var todayMig = isoDate(new Date());
+      var tomMig = shiftIsoDate(todayMig, 1);
+      if(oldBuild >= 510 && oldBuild < 530 && /\b(?:sang|trua|chieu|toi|ngay)\s+mai\b/.test(nNorm) && s.date === tomMig){
+        s.date = todayMig;
       }
       if(s.timePref === "late") s.timePref = "evening";
       cleaned.push(s);
@@ -1263,12 +1266,18 @@ textarea{min-height:92px;resize:vertical}
     } catch(e){}
     var nowInit = new Date();
     var todayInit = isoDate(nowInit);
+    var mInit = Math.ceil((nowInit.getHours()*60 + nowInit.getMinutes()) / 15) * 15;
     if(!state.depDate || state.depDate < todayInit){
       state.depDate = todayInit;
-      var mInit = Math.ceil((nowInit.getHours()*60 + nowInit.getMinutes()) / 15) * 15;
       if(mInit > 1425){ state.depDate = shiftIsoDate(todayInit, 1); mInit = 0; }
       state.depTime = pad(Math.floor(mInit/60)) + ":" + pad(mInit%60);
       migrated = true;
+    } else if(migrated && state.depDate > todayInit && mInit <= 1350){
+      var hasDueTodayInit = state.ships.some(function(s){ return !s.done && (s.date || todayInit) <= todayInit; });
+      if(hasDueTodayInit){
+        state.depDate = todayInit;
+        state.depTime = pad(Math.floor(mInit/60)) + ":" + pad(mInit%60);
+      }
     }
     if(migrated) saveState();
   }
@@ -1523,7 +1532,8 @@ textarea{min-height:92px;resize:vertical}
       }
     }
 
-    if(/sap roi|chuan bi roi|nho neo|chay gap|\bgap\b|\bkhan\b|khong kip|uu tien|tau chay/.test(nNorm)){
+    // CHỈ ưu tiên tuyệt đối cho tàu SẮP RỜI hoặc TÀU HẾT NƯỚC (hoặc ghi rõ gấp/khẩn/ETD)
+    if(/sap roi|chuan bi roi|nho neo|het\s*nuoc|can\s*nuoc|thieu\s*nuoc|khong\s*con\s*nuoc|chay gap|\bgap\b|\bkhan\b|khong kip|tau chay/.test(nNorm)){
       urgent = true;
     }
 
@@ -1537,7 +1547,6 @@ textarea{min-height:92px;resize:vertical}
       if(!etd) etd = "11:30";
       urgent = true;
     } else if(/cap som|som nhe|dau ngay|sang som|sang mai/.test(nNorm)){
-      // "Cấp sớm / Sáng mai" là khung giờ ưu tiên buổi sáng — KHÔNG phải tàu sắp rời buộc chạy ngược nước!
       timePref = "early";
     } else if(/buoi trua|trua mai|trua nay/.test(nNorm)){
       timePref = "noon";
@@ -1550,7 +1559,7 @@ textarea{min-height:92px;resize:vertical}
     return { etd: etd, timePref: timePref, urgent: urgent, isTomorrow: isTomorrow };
   }
 
-  function extractShipFromLine(line, curDate, idx){
+  function extractShipFromLine(line, curDate, idx, hasExplicitDate){
     var volUnitRegex = /(\d+(?:[.,]\d+)?)\s*(?:m3|m³|mt|t[ấa]n|kh[ốo]i)\b/i;
     var volDashRegex = /[-–]\s*(\d{2,3})\s*(?:\)|$)/;
 
@@ -1605,7 +1614,8 @@ textarea{min-height:92px;resize:vertical}
 
     var cues = parseTimeCues(note);
     var shipDate = curDate;
-    if(cues.isTomorrow && curDate === isoDate(new Date())){
+    // Chỉ dịch sang ngày mai theo từ "sáng mai/tối mai" khi tin nhắn KHÔNG có tiêu đề ngày (VD: không ghi "20/12")!
+    if(!hasExplicitDate && cues.isTomorrow && curDate === isoDate(new Date())){
       shipDate = shiftIsoDate(curDate, 1);
     }
 
@@ -1636,9 +1646,10 @@ textarea{min-height:92px;resize:vertical}
     var curDate = state.depDate || isoDate(new Date());
     var yearNow = new Date().getFullYear();
     var detectedHeaderDate = "";
+    var hasExplicitDate = false;
     var parsed = [];
 
-    var dateOnlyRegex = /^(?:ng[àa]y|l[ịi]ch|k[ếe]\s*ho[ạa]ch|ds|danh\s*s[áa]ch)?\s*(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\s*[:\-–]*$/i;
+    var dateOnlyRegex = /^(?:v[ụu]|ng[àa]y|l[ịi]ch|k[ếe]\s*ho[ạa]ch|ds|danh\s*s[áa]ch)?\s*(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\s*[:\-–]*$/i;
 
     for(var i=0;i<lines.length;i++){
       var line = lines[i];
@@ -1649,7 +1660,8 @@ textarea{min-height:92px;resize:vertical}
         if(dd>=1 && dd<=31 && mm>=1 && mm<=12){
           var yy = dOnly[3] ? (dOnly[3].length===2 ? 2000+parseInt(dOnly[3],10) : parseInt(dOnly[3],10)) : yearNow;
           curDate = yy + "-" + pad(mm) + "-" + pad(dd);
-          if(!detectedHeaderDate) detectedHeaderDate = curDate;
+          hasExplicitDate = true;
+          if(!detectedHeaderDate || curDate < detectedHeaderDate) detectedHeaderDate = curDate;
         }
         continue;
       }
@@ -1660,11 +1672,12 @@ textarea{min-height:92px;resize:vertical}
         if(d2>=1 && d2<=31 && mo2>=1 && mo2<=12){
           var y2 = dm[3] ? (dm[3].length===2 ? 2000+parseInt(dm[3],10) : parseInt(dm[3],10)) : yearNow;
           curDate = y2 + "-" + pad(mo2) + "-" + pad(d2);
-          if(!detectedHeaderDate) detectedHeaderDate = curDate;
+          hasExplicitDate = true;
+          if(!detectedHeaderDate || curDate < detectedHeaderDate) detectedHeaderDate = curDate;
         }
       }
 
-      var ship = extractShipFromLine(line, curDate, i);
+      var ship = extractShipFromLine(line, curDate, i, hasExplicitDate);
       if(ship){
         parsed.push(ship);
       } else if(parsed.length > 0 && !/^[\*\-•+]/.test(line)){
@@ -1674,7 +1687,7 @@ textarea{min-height:92px;resize:vertical}
         if(cues.etd && !prev.etd) prev.etd = cues.etd;
         if(cues.timePref && !prev.timePref) prev.timePref = cues.timePref;
         if(cues.urgent) prev.urgent = true;
-        if(cues.isTomorrow && prev.date === isoDate(new Date())) prev.date = shiftIsoDate(prev.date, 1);
+        if(!hasExplicitDate && cues.isTomorrow && prev.date === isoDate(new Date())) prev.date = shiftIsoDate(prev.date, 1);
       }
     }
 
@@ -1691,11 +1704,24 @@ textarea{min-height:92px;resize:vertical}
     if(msgEl) msgEl.value = "";
     state.lastParsedInput = "";
 
-    // Tự động đồng bộ Ngày rời bến theo ngày tiêu đề trong tin nhắn (khi tạo chuyến mới)
+    // Tự động đồng bộ Ngày rời bến theo ngày sớm nhất trong tin nhắn & kiểm tra còn nước ròng hôm nay không
     var dateSwitched = false;
-    if(!append && detectedHeaderDate && detectedHeaderDate !== state.depDate){
-      state.depDate = detectedHeaderDate;
-      dateSwitched = true;
+    if(!append && detectedHeaderDate){
+      var tBoundP = getMinValidDepSlot(isoDate(new Date()));
+      var targetDepP = detectedHeaderDate < tBoundP.date ? tBoundP.date : detectedHeaderDate;
+      if(targetDepP === tBoundP.date && !hasRemainingEbbTideToday(tBoundP.date, tBoundP.minSlot)){
+        targetDepP = shiftIsoDate(tBoundP.date, 1);
+      }
+      if(targetDepP !== state.depDate){
+        state.depDate = targetDepP;
+        dateSwitched = true;
+      }
+      if(state.depDate === tBoundP.date){
+        var curDepM = parseHHMM(state.depTime);
+        if(curDepM === null || curDepM < tBoundP.minSlot){
+          state.depTime = pad(Math.floor(tBoundP.minSlot/60)) + ":" + pad(tBoundP.minSlot%60);
+        }
+      }
     }
 
     lastParetoKey = "";
@@ -2230,7 +2256,15 @@ textarea{min-height:92px;resize:vertical}
     };
   }
 
-  /* Độ lệch ngày cấp của tàu so với ngày rời bến (0 = sát ngày/hôm nay, 1 = ngày mai, ...) */
+  /* Chỉ ưu tiên tuyệt đối tàu SẮP RỜI, TÀU HẾT NƯỚC, hoặc có hạn ETD / bật cờ Gấp */
+  function isCriticalUrgentShip(ship){
+    if(!ship) return false;
+    if(ship.urgent || ship.etd) return true;
+    var nNorm = stripAccent(ship.note || "");
+    return /sap roi|chuan bi roi|nho neo|het\s*nuoc|can\s*nuoc|thieu\s*nuoc|khong\s*con\s*nuoc|chay gap|\bgap\b|\bkhan\b|tau chay/.test(nNorm);
+  }
+
+  /* Độ lệch ngày cấp của tàu so với ngày rời bến (luôn tôn trọng đúng ngày ship.date, không tự bịa +1 ngày từ chữ "mai" trong ghi chú!) */
   function getShipDayOffset(ship, depDate){
     var dayDiff = 0;
     if(ship && ship.date && depDate){
@@ -2239,43 +2273,46 @@ textarea{min-height:92px;resize:vertical}
       if(!isNaN(d1) && !isNaN(d2)) dayDiff = Math.round((d2 - d1) / 86400000);
     }
     if(dayDiff < 0) dayDiff = 0;
-    if(dayDiff === 0 && depDate === isoDate(new Date()) && /\b(?:sang|trua|chieu|toi|ngay)\s+mai\b/.test(stripAccent((ship && ship.note) || ""))){
-      dayDiff = 1;
-    }
     return dayDiff;
   }
 
-  /* Khung giờ hẹn & hạn chót cho từng tàu */
+  /* Khung giờ hẹn (softWindow) tách biệt hoàn toàn với Hạn chót cứng ETD / sắp rời / hết nước (hardDeadline) */
   function getShipConstraints(ship, depDate){
     var dayDiff = getShipDayOffset(ship, depDate);
     var base = dayDiff * 1440;
-    var earliest = null, deadline = null, label = "";
+    var earliest = null, softDeadline = null, hardDeadline = null, label = "";
 
     if(ship.timePref === "early"){
       earliest = base + 300;
-      deadline = base + 690;
-      label = "Sáng sớm (trước 11:30)";
+      softDeadline = base + 690;
+      label = "Ưu tiên sáng (<11:30)";
     } else if(ship.timePref === "noon"){
       earliest = base + 660;
-      deadline = base + 840;
+      softDeadline = base + 840;
       label = "Trưa (11:00–14:00)";
     } else if(ship.timePref === "afternoon"){
       earliest = base + 810;
-      deadline = base + 1050;
+      softDeadline = base + 1050;
       label = "Chiều (13:30–17:30)";
     } else if(ship.timePref === "evening"){
       earliest = base + 1020;
-      deadline = base + 1350;
+      softDeadline = base + 1350;
       label = "Tối (17:00–22:30)";
     }
 
     var etdMin = parseHHMM(ship.etd);
     if(etdMin !== null){
-      deadline = base + etdMin;
+      hardDeadline = base + etdMin;
       label = (label ? (label + " • ") : "") + "Hạn ETD " + ship.etd;
     }
 
-    return { earliest: earliest, deadline: deadline, label: label };
+    return {
+      earliest: earliest,
+      deadline: hardDeadline,
+      hardDeadline: hardDeadline,
+      softDeadline: softDeadline,
+      label: label
+    };
   }
 
   /* Tối ưu 1 chặng chạy: tránh ròng mạnh + ưu tiên đón đầu con nước / nước xuôi mạnh để tiết kiệm dầu */
@@ -2644,15 +2681,19 @@ textarea{min-height:92px;resize:vertical}
     var strongFavKmTotal = 0, favKmTotal = 0, againstKmTotal = 0, strongAgainstKmTotal = 0, slackKmTotal = 0;
     var lateCount = 0, totalLateMin = 0, fuelSavedByWait = 0;
     var abcStopCount = 0, seamlessTurnCount = 0, urgentOverrideCount = 0, strongAnchorCount = 0;
-    var boostCount = 0, dateInversionCount = 0, tooEarlyFutureCount = 0;
+    var boostCount = 0, dateInversionCount = 0, tooEarlyFutureCount = 0, urgentOrderPenalty = 0;
+    var softLateCount = 0, totalSoftLateMin = 0;
     var legs = [];
     var refills = [];
 
-    // Đếm số cặp đảo ngược ngày (cấp tàu ngày sau trước tàu sát ngày trong danh sách)
+    // Đếm đảo ngược ngày (chỉ miễn cho tàu ưu tiên tuyệt đối: SẮP RỜI / HẾT NƯỚC)
+    // và ưu tiên tuyệt đối tàu sắp rời / hết nước lên trước tàu thường
     var dayRanks = activeOrder.map(function(sh){ return getShipDayOffset(sh, depDate); });
+    var critFlags = activeOrder.map(function(sh){ return isCriticalUrgentShip(sh); });
     for(var di = 0; di < dayRanks.length; di++){
       for(var dj = di + 1; dj < dayRanks.length; dj++){
-        if(dayRanks[di] > dayRanks[dj]) dateInversionCount++;
+        if(dayRanks[di] > dayRanks[dj] && !critFlags[di]) dateInversionCount++;
+        if(!critFlags[di] && critFlags[dj]) urgentOrderPenalty++;
       }
     }
 
@@ -2767,7 +2808,7 @@ textarea{min-height:92px;resize:vertical}
       var fromPort = curPort;
       var port = getPort(s.portId, s.portRaw);
       var cons = respectNotes ? getShipConstraints(s, depDate) : { earliest:null, deadline:null, label:"" };
-      var isUrgent = !!s.urgent;
+      var isUrgent = isCriticalUrgentShip(s);
 
       var legPlan = planLegMovement(fromPort, port, depDate, curMin, allowTideWait, cons, isUrgent, i === 0 || fromPort.id === PORTS[0].id);
       var travel = legPlan.travel;
@@ -2875,10 +2916,14 @@ textarea{min-height:92px;resize:vertical}
       if(tooEarlyRisk) tooEarlyFutureCount++;
 
       var lateMin = 0;
-      if(cons.deadline !== null && arriveMin > cons.deadline){
-        lateMin = Math.round(arriveMin - cons.deadline);
+      if(cons.hardDeadline !== null && cons.hardDeadline !== undefined && arriveMin > cons.hardDeadline){
+        lateMin = Math.round(arriveMin - cons.hardDeadline);
         lateCount++;
         totalLateMin += lateMin;
+      } else if(cons.softDeadline !== null && cons.softDeadline !== undefined && arriveMin > cons.softDeadline){
+        var sLate = Math.round(arriveMin - cons.softDeadline);
+        softLateCount++;
+        totalSoftLateMin += Math.min(360, sLate);
       }
 
       var statusType = "ok", statusText = "✅ Kịp giờ & xuôi nước";
@@ -3142,6 +3187,9 @@ textarea{min-height:92px;resize:vertical}
       boostCount: boostCount,
       dateInversionCount: dateInversionCount,
       tooEarlyFutureCount: tooEarlyFutureCount,
+      urgentOrderPenalty: urgentOrderPenalty,
+      softLateCount: softLateCount,
+      totalSoftLateMin: totalSoftLateMin,
       depPhase: getTidePhaseInfo(depDate, effectiveDepMin, "dongnai", "down"),
       strongFavKm: Math.round(strongFavKmTotal * 10) / 10,
       returnStrongFavKm: (returnLegObj && !returnLegObj.skipped) ? (Math.round((returnLegObj.strongFavDist || 0) * 10) / 10) : 0,
@@ -3249,8 +3297,10 @@ textarea{min-height:92px;resize:vertical}
   function scoreSimulation(sim, scoreMode){
     var goal = state.config.aiGoal || "balanced";
     var isPureTide = (scoreMode === "tide_loop");
-    var latePenalty = sim.lateCount * 6000 + sim.totalLateMin * 40;
-    var datePriorityPenalty = isPureTide ? 0 : ((sim.dateInversionCount || 0) * 5500 + (sim.tooEarlyFutureCount || 0) * 3500);
+    var latePenalty = sim.lateCount * 8000 + sim.totalLateMin * 45;
+    var urgentPrioPenalty = (sim.urgentOrderPenalty || 0) * 6500;
+    var datePriorityPenalty = isPureTide ? 0 : ((sim.dateInversionCount || 0) * 6000 + (sim.tooEarlyFutureCount || 0) * 3500);
+    var softWindowPenalty = (sim.softLateCount || 0) * 180 + (sim.totalSoftLateMin || 0) * 0.45;
 
     var startTideBonus = (sim.depPhase && sim.depPhase.isStartOfTide) ? 160 : ((sim.depPhase && sim.depPhase.isStrongNow) ? 90 : 0);
     var endTidePenalty = (sim.depPhase && sim.depPhase.isEndOfTide) ? 110 : 0;
@@ -3259,7 +3309,7 @@ textarea{min-height:92px;resize:vertical}
 
     var wellPenalty = 0;
     if(sim.refillCount > 0 && sim.waterSource === "well"){
-      var hasUrgentShip = sim.legs.some(function(l){ return l.ship.urgent || l.ship.etd; });
+      var hasUrgentShip = sim.legs.some(function(l){ return isCriticalUrgentShip(l.ship); });
       wellPenalty = hasUrgentShip ? 320 : 1200;
     }
     var refillReturnPenalty = 0;
@@ -3270,7 +3320,7 @@ textarea{min-height:92px;resize:vertical}
       });
     }
 
-    var baseCommon = latePenalty + datePriorityPenalty + wellPenalty + refillReturnPenalty + endTidePenalty + preDepPenalty - startTideBonus - strongFavBonus;
+    var baseCommon = latePenalty + urgentPrioPenalty + datePriorityPenalty + softWindowPenalty + wellPenalty + refillReturnPenalty + endTidePenalty + preDepPenalty - startTideBonus - strongFavBonus;
 
     if(goal === "no_against"){
       return baseCommon + sim.strongAgainstKm * 500 + sim.againstKm * 200 + sim.totalFuel * 20 + sim.totalWaitMin * 0.25 + sim.totalMin * 0.18;
@@ -3373,15 +3423,72 @@ textarea{min-height:92px;resize:vertical}
     return { date: shiftIsoDate(today, 1), minSlot: 0, isToday: false, isPastDate: depDate < today, rolledDay: true, nowMin: nowMin, today: today };
   }
 
-  /* Quét cửa sổ 24 giờ thực tế tới trước (tự lăn sang ngày mai nếu tối muộn không còn con nước ròng đẹp) */
+  /* Kiểm tra trong ngày dateIso (từ minSlot đến 23:00) có CÒN CON NƯỚC RÒNG để rời Bến ĐN hay không */
+  function hasRemainingEbbTideToday(dateIso, minSlot){
+    var startM = Math.max(0, Math.round(minSlot / 15) * 15);
+    var streak = 0;
+    for(var m = startM; m <= 1380; m += 15){
+      var rate = getTideRateCmH(dateIso, m, "dongnai");
+      if(rate <= -8){
+        streak++;
+        if(streak >= 3) return true; // Ít nhất 45 phút nước ròng thực sự (<= -8 cm/h) trong hôm nay
+      } else {
+        streak = 0;
+      }
+    }
+    return false;
+  }
+
+  /* Quét giờ đẹp STRICTLY theo nguyên tắc:
+     1) Không bao giờ đề xuất giờ quá khứ;
+     2) Nếu có tàu lịch HÔM NAY và hôm nay VẪN CÒN NƯỚC RÒNG → BẮT BUỘC đi trong hôm nay;
+     3) Chỉ khi hôm nay ĐÃ HẾT NƯỚC RÒNG mới chuyển sang đầu con nước ròng ngày mai! */
   function scanBestDepartureForShips(activeShips, depDate, stepMin){
-    var bound = getMinValidDepSlot(depDate);
-    var baseDate = bound.date;
-    var minSlot = bound.minSlot;
-    var nextDate = shiftIsoDate(baseDate, 1);
+    var nowTodayIso = isoDate(new Date());
+    var todayBound = getMinValidDepSlot(nowTodayIso);
+
+    var earliestShipDate = "";
+    activeShips.forEach(function(s){
+      var sd = s.date || depDate || todayBound.date;
+      if(!earliestShipDate || sd < earliestShipDate) earliestShipDate = sd;
+    });
+    if(!earliestShipDate) earliestShipDate = depDate || todayBound.date;
+
+    var hasDueToday = (earliestShipDate <= todayBound.date);
+    var ebbLeftToday = hasRemainingEbbTideToday(todayBound.date, todayBound.minSlot);
+
+    var targetDates = [];
+    var baseDate = todayBound.date;
+    var minSlot = todayBound.minSlot;
+    var lockedSameDay = false;
+    var rolledBecauseNoEbb = false;
+
+    if(hasDueToday){
+      if(ebbLeftToday){
+        // HÔM NAY CÓ TÀU VÀ VẪN CÒN NƯỚC RÒNG -> KHÓA CỨNG ĐI TRONG HÔM NAY!
+        baseDate = todayBound.date;
+        minSlot = todayBound.minSlot;
+        targetDates = [baseDate];
+        lockedSameDay = true;
+      } else {
+        // HÔM NAY HẾT NƯỚC RÒNG -> MỚI CHUYỂN SANG ĐẦU RÒNG NGÀY MAI!
+        baseDate = shiftIsoDate(todayBound.date, 1);
+        minSlot = 0;
+        targetDates = [baseDate];
+        rolledBecauseNoEbb = true;
+      }
+    } else {
+      // Toàn bộ tàu đều là lịch tương lai (VD: tất cả 21/12)
+      var chosen = (depDate && depDate >= todayBound.date) ? depDate : earliestShipDate;
+      if(chosen > earliestShipDate) chosen = earliestShipDate;
+      var cBound = getMinValidDepSlot(chosen);
+      baseDate = cBound.date;
+      minSlot = cBound.minSlot;
+      targetDates = [baseDate];
+    }
 
     var cap = Math.max(50, Number(state.config.cap) || 330);
-    var orders = getCandidateOrders(activeShips, 10, baseDate);
+    var orders = getCandidateOrders(activeShips, 16, baseDate);
     var allowWait = state.config.aiSmartWait !== false;
     var bestDate = baseDate, bestSlot = minSlot, bestScore = 1e12, bestSim = null;
 
@@ -3389,16 +3496,15 @@ textarea{min-height:92px;resize:vertical}
     var candTimes = [];
     function addCand(dtIso, m){
       var rm = Math.round(m / 15) * 15;
-      while(rm >= 1440){ dtIso = shiftIsoDate(dtIso, 1); rm -= 1440; }
+      if(rm < 0 || rm > 1425) return;
       if(dtIso === baseDate && rm < minSlot) return;
-      if(dtIso > nextDate) return;
-      if(dtIso === nextDate && rm > minSlot) return;
       var k = dtIso + "|" + rm;
       if(!slotMap[k]){ slotMap[k] = true; candTimes.push({ date: dtIso, slot: rm }); }
     }
 
-    addCand(baseDate, minSlot);
-    [baseDate, nextDate].forEach(function(dKey){
+    targetDates.forEach(function(dKey){
+      var dMin = (dKey === baseDate) ? minSlot : 0;
+      addCand(dKey, dMin);
       var exDN = getDayExtrema(dKey, "dongnai");
       exDN.forEach(function(e){
         if(e.type === "high"){
@@ -3408,27 +3514,38 @@ textarea{min-height:92px;resize:vertical}
           addCand(dKey, e.m + 60);
         }
       });
+      var gStart = (dKey === baseDate && dMin > 0) ? dMin : 0;
+      for(var m = gStart; m <= 1380; m += stepMin){
+        addCand(dKey, m);
+      }
     });
-    for(var m = minSlot; m < minSlot + 1440; m += stepMin){
-      addCand(baseDate, m);
-    }
 
     for(var si = 0; si < candTimes.length; si++){
       var ct = candTimes[si];
       for(var i = 0; i < orders.length; i++){
         var splits = generateRefillSplits(orders[i], cap);
         var sTry = evaluateOrderSplit(orders[i], ct.date, ct.slot, allowWait, splits[0], { smartBoost: true });
-        // Nếu mốc giờ đó buộc lùi khỏi bến quá lâu -> thực tế đã có mốc giờ sau tốt hơn!
-        var sc = scoreSimulation(sTry, "primary") + (sTry.preDepDelayMin > 0 ? (sTry.preDepDelayMin * 2.5) : 0);
+        // Phạt nặng nếu mốc giờ này buộc phải lùi giờ rời bến qua ngày hôm sau khi hôm nay vẫn còn nước ròng!
+        var spillsNextDayPen = (lockedSameDay && (sTry.effectiveDepMin >= 1440)) ? 25000 : 0;
+        var sc = scoreSimulation(sTry, "primary") + spillsNextDayPen + (sTry.preDepDelayMin > 0 ? (sTry.preDepDelayMin * 2.5) : 0);
         if(sc < bestScore){ bestScore = sc; bestDate = ct.date; bestSlot = ct.slot; bestSim = sTry; }
         if(splits.length > 1){
           var sEarly = evaluateOrderSplit(orders[i], ct.date, ct.slot, allowWait, splits[1], { smartBoost: true });
-          var scE = scoreSimulation(sEarly, "primary") + (sEarly.preDepDelayMin > 0 ? (sEarly.preDepDelayMin * 2.5) : 0);
+          var spillsNextDayPenE = (lockedSameDay && (sEarly.effectiveDepMin >= 1440)) ? 25000 : 0;
+          var scE = scoreSimulation(sEarly, "primary") + spillsNextDayPenE + (sEarly.preDepDelayMin > 0 ? (sEarly.preDepDelayMin * 2.5) : 0);
           if(scE < bestScore){ bestScore = scE; bestDate = ct.date; bestSlot = ct.slot; bestSim = sEarly; }
         }
       }
     }
-    return { date: bestDate, slot: bestSlot, score: bestScore, sim: bestSim, shiftedDay: bestDate !== depDate };
+    return {
+      date: bestDate,
+      slot: bestSlot,
+      score: bestScore,
+      sim: bestSim,
+      shiftedDay: bestDate !== depDate,
+      lockedSameDay: lockedSameDay,
+      rolledBecauseNoEbb: rolledBecauseNoEbb
+    };
   }
 
   function computeParetoKey(activeShips, depDate, depMin){
@@ -3528,14 +3645,18 @@ textarea{min-height:92px;resize:vertical}
     directCands.sort(function(a,b){ return (a.sim.totalMin - b.sim.totalMin) || (a.sim.totalFuel - b.sim.totalFuel); });
     var fuelCands = evals.slice().sort(function(a,b){ return (a.sim.totalFuel - b.sim.totalFuel) || (a.sim.againstKm - b.sim.againstKm); });
 
-    // Quét giờ khởi hành tốt hơn STRICTLY dựa vào thời gian thực tế (không bao giờ đề xuất giờ quá khứ!)
+    // Quét giờ khởi hành tốt hơn STRICTLY theo giờ thực tế & nguyên tắc: hôm nay còn nước ròng -> cấp trong hôm nay!
     var betterDep = null;
     var rtBound = getMinValidDepSlot(depDate);
+    var todayNowBound = getMinValidDepSlot(isoDate(new Date()));
+    var hasDueTodayBP = activeShips.some(function(s){ return (s.date || depDate) <= todayNowBound.date; });
+    var ebbLeftTodayBP = hasDueTodayBP && hasRemainingEbbTideToday(todayNowBound.date, todayNowBound.minSlot);
+    var wrongFutureDay = (depDate > todayNowBound.date && hasDueTodayBP && ebbLeftTodayBP);
     var isPastSelected = rtBound.isPastDate || (rtBound.isToday && depMin < (rtBound.nowMin - 10));
     var hasDockPreWait = (bestAll.sim.preDepDelayMin || 0) >= 30;
     var notStartTide = !(bestAll.sim.depPhase && (bestAll.sim.depPhase.isStartOfTide || bestAll.sim.depPhase.isStrongNow));
-    if(isPastSelected || hasDockPreWait || notStartTide || bestAll.sim.strongAgainstKm >= 0.8 || bestAll.sim.againstKm >= 1.5 || bestAll.sim.lateCount > 0 || bestAll.sim.totalWaitMin >= 90){
-      var scan = scanBestDepartureForShips(activeShips, depDate, (isPastSelected || hasDockPreWait) ? 30 : 60);
+    if(wrongFutureDay || isPastSelected || hasDockPreWait || notStartTide || bestAll.sim.strongAgainstKm >= 0.8 || bestAll.sim.againstKm >= 1.5 || bestAll.sim.lateCount > 0 || bestAll.sim.totalWaitMin >= 90){
+      var scan = scanBestDepartureForShips(activeShips, depDate, (wrongFutureDay || isPastSelected || hasDockPreWait) ? 30 : 60);
       if(scan.sim && (scan.date !== depDate || scan.slot !== depMin)){
         var improvesLate = scan.sim.lateCount < bestAll.sim.lateCount;
         var improvesStrong = scan.sim.strongAgainstKm < bestAll.sim.strongAgainstKm - 0.5 && scan.sim.lateCount <= bestAll.sim.lateCount;
@@ -3543,10 +3664,12 @@ textarea{min-height:92px;resize:vertical}
         var improvesWait = (bestAll.sim.totalWaitMin - scan.sim.totalWaitMin) >= 60 && scan.sim.againstKm <= bestAll.sim.againstKm + 0.5 && scan.sim.lateCount <= bestAll.sim.lateCount;
         var improvesStartFuel = (bestAll.sim.totalFuel - scan.sim.totalFuel) >= 1.5 && scan.sim.lateCount <= bestAll.sim.lateCount && scan.sim.againstKm <= bestAll.sim.againstKm + 0.5;
         var fixesPreWait = hasDockPreWait && (scan.sim.preDepDelayMin || 0) < (bestAll.sim.preDepDelayMin || 0) - 15;
-        if(isPastSelected || fixesPreWait || improvesLate || improvesStrong || improvesAgainst || improvesWait || improvesStartFuel){
+        if(wrongFutureDay || isPastSelected || fixesPreWait || improvesLate || improvesStrong || improvesAgainst || improvesWait || improvesStartFuel){
           betterDep = {
             isPastFix: isPastSelected,
-            isDockWaitFix: fixesPreWait && !isPastSelected,
+            isSameDayFix: wrongFutureDay,
+            isNoEbbRoll: !!scan.rolledBecauseNoEbb && scan.date > depDate,
+            isDockWaitFix: fixesPreWait && !isPastSelected && !wrongFutureDay,
             nowStr: pad(Math.floor(rtBound.nowMin/60)) + ":" + pad(rtBound.nowMin%60),
             dateIso: scan.date,
             shiftedDay: scan.date !== depDate,
@@ -3701,8 +3824,14 @@ textarea{min-height:92px;resize:vertical}
 
     if(scan.sim){
       var agTxt = scan.sim.againstKm <= 0.5 ? "0 km ngược nước" : (scan.sim.againstKm + " km ngược");
-      var dayTxt = scan.shiftedDay ? (" ngày " + vnDateShort(scan.date)) : "";
-      showToast("✨ Giờ đẹp thực tế: " + state.depTime + dayTxt + " (" + agTxt + " • " + scan.sim.totalFuel + "L dầu)");
+      var dayTxt = " (" + vnDateShort(scan.date) + ")";
+      if(scan.rolledBecauseNoEbb){
+        showToast("🌙 Hôm nay đã hết nước ròng → Chuyển sang đầu ròng ngày mai " + state.depTime + dayTxt + " (" + agTxt + ")");
+      } else if(scan.lockedSameDay){
+        showToast("🌊 Hôm nay còn nước ròng → Cấp ngay " + state.depTime + dayTxt + " (" + agTxt + " • " + scan.sim.totalFuel + "L)");
+      } else {
+        showToast("✨ Giờ đẹp thực tế: " + state.depTime + dayTxt + " (" + agTxt + " • " + scan.sim.totalFuel + "L dầu)");
+      }
     }
   }
 
@@ -3955,7 +4084,11 @@ textarea{min-height:92px;resize:vertical}
       var wMsg = bd.waitCutMin >= 60 ? (" • giảm " + fmtDur(bd.waitCutMin) + " chờ") : "";
       var dateLabel = bd.shiftedDay ? (" (" + vnDateShort(bd.dateIso) + ")") : "";
       html += '<button type="button" class="adv-suggest-btn" data-action="apply-suggested-dep" data-date="' + esc(bd.dateIso || state.depDate) + '" data-time="' + bd.timeStr + '">';
-      if(bd.isPastFix){
+      if(bd.isSameDayFix){
+        html += '🌊 Hôm nay (' + vnDateShort(bd.dateIso) + ') vẫn còn nước ròng → Bấm cấp ngay hôm nay lúc ' + bd.timeStr + ' (' + agMsg + ')';
+      } else if(bd.isNoEbbRoll){
+        html += '🌙 Hôm nay hết nước ròng → Bấm chuyển sang đầu ròng ngày mai ' + bd.timeStr + dateLabel + ' (' + agMsg + ')';
+      } else if(bd.isPastFix){
         html += '🕒 Giờ rời ' + state.depTime + ' đã qua (hiện tại ' + bd.nowStr + ') → Bấm dời sang ' + bd.timeStr + dateLabel + ' (' + agMsg + ')';
       } else if(bd.isDockWaitFix){
         html += '🚀 Bấm đặt thẳng giờ rời ' + bd.timeStr + dateLabel + ' (khỏi nằm chờ ở bến • ' + agMsg + ')';
