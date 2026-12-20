@@ -1,5 +1,5 @@
 {
-  "version": "5.1.0",
-  "build": 510,
-  "notes": "Nâng cấp logic điều độ AI & đồng bộ hiển thị 2 đoạn A→B→C với biểu đồ: luôn tách riêng đoạn [A→B] thuận nước (VD: Bến ĐN → Mũi Đèn Đỏ, chấm xanh) và [B→C] ngược nước (Mũi Đèn Đỏ → K17, chấm đỏ); sửa lỗi nhận nhầm ghi chú 'Sáng mai cấp sớm' thành tàu gấp hôm nay ép chạy ngược nước; ưu tiên chờ tại bến hơn neo giữa sông khi cắt được chờ tại ngã ba."
+  "version": "5.2.0",
+  "build": 520,
+  "notes": "Nâng cấp tối đa trí tuệ điều phối Hydro-AI v5.2.0: (1) Loại bỏ bước dừng đậu chờ thừa tại Bến xuất phát (tự lùi giờ rời bến thực tế & quét giờ đẹp xuyên 24h tới trước); (2) Ưu tiên tuyệt đối cấp tàu sát ngày trước cho Top 1, đẩy phương án ghép con nước ra xa/ngày sau trước xuống Top 2 kèm cảnh báo tàu chưa vào; (3) Thêm chiến thuật ⚡ Chạy Cao Ga Đuổi Con Nước (~4,2 ga, nhìn trước 1 chặng) như Phú Hữu → cao ga kịp Vĩnh Hưng → đón nước lớn quay thẳng vào K15, vừa tiết kiệm dầu vừa rút gọn tối đa thời gian."
 }
