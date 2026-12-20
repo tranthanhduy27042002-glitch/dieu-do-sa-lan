@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AI Điều Độ & Báo Giá Sà Lan v5.0.0</title>
+<title>AI Điều Độ & Báo Giá Sà Lan v5.1.0</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
@@ -557,7 +557,7 @@ textarea{min-height:92px;resize:vertical}
 <body>
 
 <header class="app-header">
-  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.0.0</span></div>
+  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.1.0</span></div>
   <div class="header-pills">
     <div id="liveClock" class="clock-pill">--/-- • --:--</div>
     <div id="tideSyncBadge" class="status-pill">• v7.1.2</div>
@@ -634,7 +634,7 @@ textarea{min-height:92px;resize:vertical}
     <div class="card">
       <div class="card-head">
         <span class="card-title">3. AI Điều độ tối ưu (Hydro-Pareto)</span>
-        <span class="badge badge-purple">AI v5.0.0</span>
+        <span class="badge badge-purple">AI v5.1.0</span>
       </div>
       <div class="btn-row-3">
         <button type="button" class="btn btn-purple btn-xs" data-action="ai-optimize">🤖 Chạy AI</button>
@@ -864,10 +864,10 @@ textarea{min-height:92px;resize:vertical}
       <button type="button" class="acc-head" data-action="toggle-acc" data-acc="ota">
         <div class="acc-title-wrap">
           <span class="acc-title">☁️ GitHub Thủy Triều & OTA</span>
-          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.0.0</span>
+          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.1.0</span>
         </div>
         <div class="acc-right">
-          <span class="badge badge-green">v5.0.0</span>
+          <span class="badge badge-green">v5.1.0</span>
           <span class="acc-arrow">▾</span>
         </div>
       </button>
@@ -918,8 +918,8 @@ textarea{min-height:92px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "5.0.0";
-  var APP_BUILD = 500;
+  var APP_VERSION = "5.1.0";
+  var APP_BUILD = 510;
   var STORAGE_KEY = "barge_ai_v380_state";
   var TIDE_CACHE_KEY = "barge_ai_v380_tide_cache";
 
@@ -1201,11 +1201,18 @@ textarea{min-height:92px;resize:vertical}
         s.note = s.note ? (s.note + " | " + extractedNote) : extractedNote;
       }
       var nNorm = stripAccent(s.note || "");
+      var hasRealUrg = /sap roi|chuan bi roi|nho neo|chay gap|\bgap\b|\bkhan\b|khong kip|uu tien|tau chay|truoc\s*(?:toi|chieu|trua|\d)|\betd\b|\bhan\b|\bchot\b/.test(nNorm) || !!s.etd;
       if(!s.timePref){
-        if(/cap som|gap|khan|uu tien|som nhe|dau ngay|sang som|sang mai/.test(nNorm)){ s.timePref = "early"; s.urgent = true; }
+        if(/cap som|som nhe|dau ngay|sang som|sang mai/.test(nNorm)){ s.timePref = "early"; }
         else if(/buoi trua|trua nay|trua mai/.test(nNorm)) s.timePref = "noon";
         else if(/buoi chieu|chieu nay|chieu mai/.test(nNorm)) s.timePref = "afternoon";
         else if(/toi mai|toi nay|buoi toi|cap toi/.test(nNorm)) s.timePref = "evening";
+      }
+      if(oldBuild < 510 && s.urgent && !hasRealUrg && /cap som|som nhe|dau ngay|sang som|sang mai/.test(nNorm)){
+        s.urgent = false;
+      }
+      if(oldBuild < 510 && /\b(?:sang|trua|chieu|toi|ngay)\s+mai\b/.test(nNorm) && s.date === isoDate(new Date())){
+        s.date = shiftIsoDate(s.date, 1);
       }
       if(s.timePref === "late") s.timePref = "evening";
       cleaned.push(s);
@@ -1494,6 +1501,7 @@ textarea{min-height:92px;resize:vertical}
     var etd = "";
     var timePref = "";
     var urgent = false;
+    var isTomorrow = /\b(?:sang|trua|chieu|toi|ngay)\s+mai\b/.test(nNorm);
 
     var mDead = nNorm.match(/(?:truoc|etd|han|chot|roi\s*cang|roi\s*ben|sap\s*roi|roi)\s*(\d{1,2})(?:[:h](\d{2}))?/) ||
                 nNorm.match(/(\d{1,2})(?:[:h](\d{2}))?\s*(?:roi|nho neo|chay)/);
@@ -1505,7 +1513,7 @@ textarea{min-height:92px;resize:vertical}
       }
     }
 
-    if(/sap roi|chuan bi roi|nho neo|chay gap|gap|khan|khong kip|uu tien|tau chay/.test(nNorm)){
+    if(/sap roi|chuan bi roi|nho neo|chay gap|\bgap\b|\bkhan\b|khong kip|uu tien|tau chay/.test(nNorm)){
       urgent = true;
     }
 
@@ -1519,8 +1527,8 @@ textarea{min-height:92px;resize:vertical}
       if(!etd) etd = "11:30";
       urgent = true;
     } else if(/cap som|som nhe|dau ngay|sang som|sang mai/.test(nNorm)){
+      // "Cấp sớm / Sáng mai" là khung giờ ưu tiên buổi sáng — KHÔNG phải tàu sắp rời buộc chạy ngược nước!
       timePref = "early";
-      urgent = true;
     } else if(/buoi trua|trua mai|trua nay/.test(nNorm)){
       timePref = "noon";
     } else if(/buoi chieu|chieu mai|chieu nay/.test(nNorm)){
@@ -1529,7 +1537,7 @@ textarea{min-height:92px;resize:vertical}
       timePref = "evening";
     }
 
-    return { etd: etd, timePref: timePref, urgent: urgent };
+    return { etd: etd, timePref: timePref, urgent: urgent, isTomorrow: isTomorrow };
   }
 
   function extractShipFromLine(line, curDate, idx){
@@ -1586,6 +1594,10 @@ textarea{min-height:92px;resize:vertical}
     if(!name || name.length < 2 || /^\d+$/.test(name)) return null;
 
     var cues = parseTimeCues(note);
+    var shipDate = curDate;
+    if(cues.isTomorrow && curDate === isoDate(new Date())){
+      shipDate = shiftIsoDate(curDate, 1);
+    }
 
     return {
       id: "s_" + Date.now() + "_" + idx,
@@ -1594,7 +1606,7 @@ textarea{min-height:92px;resize:vertical}
       portId: pm.id,
       portRaw: portRaw,
       portUnmatched: !pm.matched,
-      date: curDate,
+      date: shipDate,
       note: note,
       etd: cues.etd,
       urgent: cues.urgent,
@@ -1652,6 +1664,7 @@ textarea{min-height:92px;resize:vertical}
         if(cues.etd && !prev.etd) prev.etd = cues.etd;
         if(cues.timePref && !prev.timePref) prev.timePref = cues.timePref;
         if(cues.urgent) prev.urgent = true;
+        if(cues.isTomorrow && prev.date === isoDate(new Date())) prev.date = shiftIsoDate(prev.date, 1);
       }
     }
 
@@ -2046,30 +2059,31 @@ textarea{min-height:92px;resize:vertical}
 
     if(isTwoTide){
       var bHasStrong = resBDirect.strongAgainstDist >= 0.8;
-      var bHasAgainst = (resBDirect.againstDist >= 1.5 || resBDirect.avgSigned <= -6 || bHasStrong);
+      var bHasAgainst = (resBDirect.againstDist >= 1.0 || resBDirect.avgSigned <= -2 || bHasStrong);
       var bWeakSlack = (!bHasAgainst && resBDirect.avgSigned < 14 && opts.preferStrongRide);
       if(!bHasAgainst && !bWeakSlack){
         seamlessTurnAtB = true;
       } else if(opts.allowMidWait){
+        // Chỉ giới hạn thời gian chờ theo deadline khi tàu THỰC SỰ gấp hoặc deadline vẫn còn ở phía trước
+        var enforceDeadB = (opts.deadline !== null && opts.deadline !== undefined) && (opts.isUrgent || arriveBMin < opts.deadline);
         var maxWaitB = bWeakSlack ? 90 : ((opts.isUrgent && opts.deadline === null) ? (bHasStrong ? 90 : 45) : 360);
         var bestW = 0, bestResB = resBDirect, bestScoreB = 1e12;
         var baseScoreB = resBDirect.strongAgainstDist * 450 + resBDirect.againstDist * 110 + resBDirect.fuelRun * 24 - resBDirect.strongFavDist * 16;
 
         for(var w = 15; w <= maxWaitB; w += 15){
           var candB = simulateSingleSegment(segs[1], depDate, arriveBMin + w);
-          var okDead = (opts.deadline === null || opts.deadline === undefined) || (candB.arriveMin <= opts.deadline);
-          if(!okDead) break;
+          if(enforceDeadB && candB.arriveMin > opts.deadline) break;
           var cutStrong = resBDirect.strongAgainstDist - candB.strongAgainstDist;
           var cutKm = resBDirect.againstDist - candB.againstDist;
           var gainStrongFav = candB.strongFavDist - resBDirect.strongFavDist;
           var saveFB = resBDirect.fuelRun - candB.fuelRun;
-          if(cutStrong < 0.8 && cutKm < 1.5 && !(gainStrongFav >= 2.0 && (saveFB >= 0.4 || resBDirect.avgSigned < 12))) continue;
+          if(cutStrong < 0.8 && cutKm < 1.0 && !(gainStrongFav >= 2.0 && (saveFB >= 0.4 || resBDirect.avgSigned < 12))) continue;
           var scB = candB.strongAgainstDist * 450 + candB.againstDist * 110 + candB.fuelRun * 24 - candB.strongFavDist * 16 + w * 0.22;
-          if(scB < bestScoreB && scB < baseScoreB - 28){
+          if(scB < bestScoreB && scB < baseScoreB - 24){
             bestScoreB = scB;
             bestW = w;
             bestResB = candB;
-            if(candB.strongAgainstDist === 0 && candB.againstDist <= 0.5 && candB.avgSigned >= 20) break;
+            if(candB.strongAgainstDist === 0 && candB.againstDist <= 0.3 && candB.avgSigned >= 20) break;
           }
         }
 
@@ -2116,24 +2130,40 @@ textarea{min-height:92px;resize:vertical}
     var fuelPerKm = Math.round((totalFuel / totalDist) * 100) / 100;
     var fuelMult = Math.round((fuelPerKm / baseFuelKm) * 100) / 100;
     var avgSigned = Math.round((resA.avgSigned * resA.dist + resB.avgSigned * resB.dist) / totalDist);
-    var dom = strongAgainstDist >= 0.8 ? "strong_against"
-      : (againstDist >= 2.0 ? "against"
-        : (strongFavDist >= totalDist * 0.45 ? "strong_fav"
-          : (favDist >= totalDist * 0.45 ? "fav" : "slack")));
 
-    var tideLabel = isTwoTide
-      ? (midWait
-          ? ("2 con nước A→B→C (đậu tại " + junctionName.split("/")[0].trim() + ")")
-          : (seamlessTurnAtB
-              ? ("2 con nước khớp giao triều tại " + junctionName.split("/")[0].trim() + " (0p chờ)")
-              : (forcedStrongAgainst
-                  ? ("Chạy xuyên ròng mạnh (tàu gấp • ×" + fuelMult.toFixed(1).replace(".",",") + " dầu)")
-                  : (forcedAgainstUrgent
-                      ? ("Chạy thẳng ngược nước (tàu gấp • ×" + fuelMult.toFixed(1).replace(".",",") + " dầu)")
-                      : (dom === "strong_against"
-                          ? ("Ròng mạnh " + strongAgainstDist + "km (×" + fuelMult.toFixed(1).replace(".",",") + " dầu)")
-                          : (dom === "against" ? ("Ngược nước " + againstDist + "km (×" + fuelMult.toFixed(1).replace(".",",") + " dầu)") : (dom === "strong_fav" ? ("Nước xuôi MẠNH (+" + avgSigned + " cm/h)") : ("Thuận nước (" + (avgSigned>=0?"+":"") + avgSigned + " cm/h)"))))))))
-      : (dom === "strong_fav" ? ("Nước xuôi MẠNH (+" + avgSigned + " cm/h)") : (dom === "fav" ? ("Thuận nước (+" + avgSigned + " cm/h)") : (dom === "strong_against" ? ("Ròng mạnh (" + avgSigned + " cm/h)") : (dom === "against" ? ("Ngược nước (" + avgSigned + " cm/h)") : ("Nước đứng êm")))));
+    var aIsAg = (resA.dominantState === "against" || resA.dominantState === "strong_against" || resA.dominantState === "light_against");
+    var bIsAg = (resB.dominantState === "against" || resB.dominantState === "strong_against" || resB.dominantState === "light_against");
+    var againstSegOnly = (!aIsAg && bIsAg) ? "B" : ((aIsAg && !bIsAg) ? "A" : ((aIsAg && bIsAg) ? "AB" : ""));
+
+    var dom = strongAgainstDist >= 0.8 ? "strong_against"
+      : (againstDist >= 1.5 ? ((resA.dominantState === "light_against" || resB.dominantState === "light_against") && (resA.modAgainstDist || 0) + (resB.modAgainstDist || 0) < 1.2 ? "light_against" : "against")
+        : (againstDist >= 1.0 ? "light_against"
+          : (strongFavDist >= totalDist * 0.45 ? "strong_fav"
+            : (favDist >= totalDist * 0.45 ? "fav" : "slack"))));
+
+    var jShort = junctionName ? junctionName.split("/")[0].trim() : "ngã ba";
+    var tideLabel;
+    if(isTwoTide){
+      if(midWait){
+        tideLabel = "2 con nước A→B→C (đậu tại " + jShort + ")";
+      } else if(seamlessTurnAtB && !aIsAg && !bIsAg){
+        tideLabel = "2 con nước khớp giao triều tại " + jShort + " (0p chờ)";
+      } else if(!aIsAg && bIsAg){
+        tideLabel = "A→B thuận (" + resA.dist + "km) • chỉ ngược B→C (" + resB.againstDist + "km" + (forcedAgainstUrgent ? ", tàu gấp" : "") + ")";
+      } else if(aIsAg && !bIsAg){
+        tideLabel = "Chỉ ngược A→B (" + resA.againstDist + "km) • B→C thuận (" + resB.dist + "km)";
+      } else if(aIsAg && bIsAg){
+        tideLabel = (forcedStrongAgainst ? "Xuyên ròng mạnh 2 đoạn" : "Cả 2 đoạn ngược") + " (" + againstDist + "km • ×" + fuelMult.toFixed(1).replace(".",",") + " dầu)";
+      } else {
+        tideLabel = dom === "strong_fav" ? ("Nước xuôi MẠNH (+" + avgSigned + " cm/h)") : ("Thuận nước (" + (avgSigned>=0?"+":"") + avgSigned + " cm/h)");
+      }
+    } else {
+      tideLabel = dom === "strong_fav" ? ("Nước xuôi MẠNH (+" + avgSigned + " cm/h)")
+        : (dom === "fav" ? ("Thuận nước (+" + avgSigned + " cm/h)")
+          : (dom === "strong_against" ? ("Ròng mạnh (" + avgSigned + " cm/h)")
+            : (dom === "against" ? ("Ngược nước (" + avgSigned + " cm/h)")
+              : (dom === "light_against" ? ("Có ngược nhẹ " + againstDist + "km (" + fuelPerKm.toFixed(2).replace(".",",") + " L/km)") : ("Nước đứng êm")))));
+    }
 
     return {
       dist: totalDist,
@@ -2152,6 +2182,7 @@ textarea{min-height:92px;resize:vertical}
       slackDist: slackDist,
       avgSigned: avgSigned,
       dominantState: dom,
+      againstSegOnly: againstSegOnly,
       dirText: isTwoTide ? ("2 con nước qua " + junctionName) : "2 đoạn cùng chiều",
       tideLabel: tideLabel,
       isTwoTide: isTwoTide,
@@ -2175,8 +2206,11 @@ textarea{min-height:92px;resize:vertical}
       var d2 = new Date(ship.date + "T00:00:00").getTime();
       if(!isNaN(d1) && !isNaN(d2)) dayDiff = Math.round((d2 - d1) / 86400000);
     }
-    // Nếu ghép tin nhắn có ngày cũ hơn ngày rời bến -> coi như chạy trong ngày rời bến (tránh lỗi trễ ảo âm ngày)
     if(dayDiff < 0) dayDiff = 0;
+    // Nếu ghi chú ghi rõ "sáng mai / trưa mai / chiều mai / tối mai" mà ngày tàu còn trùng hôm nay -> tự hiểu là ngày mai (+1)
+    if(dayDiff === 0 && depDate === isoDate(new Date()) && /\b(?:sang|trua|chieu|toi|ngay)\s+mai\b/.test(stripAccent(ship.note || ""))){
+      dayDiff = 1;
+    }
     var base = dayDiff * 1440;
     var earliest = null, deadline = null, label = "";
 
@@ -2238,37 +2272,41 @@ textarea{min-height:92px;resize:vertical}
         waitReason = "Đậu chờ tại " + shortPortName(fromPort) + " đúng khung giờ khách (" + cons.label + ")" + (svE >= 0.5 ? (" • lợi ~" + svE.toFixed(1).replace(".",",") + "L dầu") : "");
       }
     }
-    // 2. Nếu ngược nước / ròng mạnh HOẶC nước đang đứng/yếu mà đợi ngắn bắt được NƯỚC MẠNH (đặc biệt lúc đi & về bến!)
+    // 2. Nếu ngược nước / ròng mạnh / phải neo chờ giữa sông HOẶC nước đang đứng/yếu mà đợi ngắn bắt được NƯỚC MẠNH
     else if(allowTideWait && travel.dist >= 2){
-      var hasAgainst = (travel.strongAgainstDist >= 0.8 || travel.againstDist >= 1.5 || (travel.segA && travel.segA.againstDist >= 1.5));
-      var isWeakOrSlack = (!hasAgainst && !isUrgent && travel.dist >= 4 && (travel.avgSigned < 16 || travel.strongFavDist < travel.dist * 0.35));
+      var hasAgainst = (travel.strongAgainstDist >= 0.8 || travel.againstDist >= 1.0 || (travel.segA && travel.segA.againstDist >= 1.0));
+      var hasLongMidWait = (travel.midWaitMin >= 45);
+      var isWeakOrSlack = (!hasAgainst && !hasLongMidWait && !isUrgent && travel.dist >= 4 && (travel.avgSigned < 16 || travel.strongFavDist < travel.dist * 0.35));
 
-      if(hasAgainst || (preferStrongRide && isWeakOrSlack)){
+      if(hasAgainst || hasLongMidWait || (preferStrongRide && isWeakOrSlack)){
         var hasStrongA = (travel.strongAgainstDist >= 0.8) || (travel.segA && travel.segA.strongAgainstDist >= 0.8);
-        var maxWaitA = hasAgainst
-          ? ((isUrgent && cons.deadline === null) ? (hasStrongA ? 90 : 30) : 330)
-          : 120; // Đợi tối đa 2g nếu chỉ để đón đỉnh con nước mạnh!
-        var basePenA = travel.strongAgainstDist * 450 + travel.againstDist * 105 + travel.fuelRun * 24 - travel.strongFavDist * 16 + travel.midWaitMin * 0.30;
+        var enforceDeadA = (cons.deadline !== null) && (isUrgent || (curMin + travel.runMin) < cons.deadline);
+        var maxWaitA = (hasAgainst || hasLongMidWait)
+          ? ((isUrgent && cons.deadline === null) ? (hasStrongA ? 90 : 30) : 360)
+          : 120;
+        var atHomeDock = (fromPort && fromPort.id === PORTS[0].id);
+        var midWaitWeight = atHomeDock ? 0.38 : 0.34;
+        var waitAWeight = atHomeDock ? 0.28 : 0.31;
+        var basePenA = travel.strongAgainstDist * 450 + travel.againstDist * 105 + travel.fuelRun * 24 - travel.strongFavDist * 16 + travel.midWaitMin * midWaitWeight;
         var bestWA = 0, bestTrA = travel, bestGainA = 0;
 
         for(var w = 15; w <= maxWaitA; w += 15){
           var trW = simulateTravelLeg(fromPort, toPort, depDate, curMin + w, { allowMidWait: false, deadline: cons.deadline, isUrgent: isUrgent });
           var arrW = curMin + w + trW.runMin;
-          var okDead = (cons.deadline === null) || (arrW <= cons.deadline);
-          if(!okDead) break;
+          if(enforceDeadA && arrW > cons.deadline) break;
           var cutStrongA = travel.strongAgainstDist - trW.strongAgainstDist;
           var cutAgainst = travel.againstDist - trW.againstDist;
           var cutMidWait = travel.midWaitMin - trW.midWaitMin;
           var gainStrongFav = trW.strongFavDist - travel.strongFavDist;
           var saveFuelW = travel.fuelRun - trW.fuelRun;
-          if(cutStrongA < 0.8 && cutAgainst < 1.5 && cutMidWait < 45 && !(gainStrongFav >= 2.5 && (saveFuelW >= 0.5 || travel.avgSigned < 12))) continue;
-          var penW = trW.strongAgainstDist * 450 + trW.againstDist * 105 + trW.fuelRun * 24 - trW.strongFavDist * 16 + w * 0.32;
+          if(cutStrongA < 0.8 && cutAgainst < 1.0 && !(cutMidWait >= 45 && trW.againstDist <= travel.againstDist + 0.5) && !(gainStrongFav >= 2.5 && (saveFuelW >= 0.5 || travel.avgSigned < 12))) continue;
+          var penW = trW.strongAgainstDist * 450 + trW.againstDist * 105 + trW.fuelRun * 24 - trW.strongFavDist * 16 + w * waitAWeight;
           var gain = basePenA - penW;
           if(gain > bestGainA){
             bestGainA = gain;
             bestWA = w;
             bestTrA = trW;
-            if(trW.strongAgainstDist === 0 && trW.againstDist <= 0.5 && trW.strongFavDist >= trW.dist * 0.75) break;
+            if(trW.strongAgainstDist === 0 && trW.againstDist <= 0.3 && trW.strongFavDist >= trW.dist * 0.75) break;
           }
         }
 
@@ -2278,20 +2316,23 @@ textarea{min-height:92px;resize:vertical}
           curMin += bestWA;
           var avoidedStrongA = Math.max(0, Math.round((travel.strongAgainstDist - bestTrA.strongAgainstDist) * 10) / 10);
           var avoidedA = Math.max(0, Math.round((travel.againstDist - bestTrA.againstDist) * 10) / 10);
+          var cutMid = Math.max(0, travel.midWaitMin - bestTrA.midWaitMin);
           travel = bestTrA;
           var svA = Math.max(0, Math.round((travelDirectNoWait.fuelRun - travel.fuelRun) * 10) / 10);
           waitReason = (avoidedStrongA >= 0.8
               ? "Neo đậu tránh ròng mạnh "
-              : (avoidedA >= 1 ? "Đậu chờ con nước " : "Chờ đầu con nước mạnh ")) +
+              : (cutMid >= 45 && avoidedA < 1
+                  ? "Chờ tại bến/điểm A để đi thẳng khớp giao triều (khỏi neo giữa sông) "
+                  : (avoidedA >= 1 ? "Đậu chờ con nước " : "Chờ đầu con nước mạnh "))) +
             fmtDur(bestWA) + " tại điểm A (" + shortPortName(fromPort) + ")" +
-            (avoidedA >= 1 ? (" — tránh " + avoidedA + "km ngược") : (" — đón dòng xuôi mạnh +" + travel.avgSigned + "cm/h")) +
+            (avoidedA >= 1 ? (" — tránh " + avoidedA + "km ngược") : (" — đón dòng xuôi +" + travel.avgSigned + "cm/h")) +
             (svA >= 0.4 ? (" • lợi ~" + svA.toFixed(1).replace(".",",") + "L dầu") : "");
           return {
             travel: travel, waitMin: waitMin, waitStart: waitStart, departMin: curMin,
             waitReason: waitReason, avoidedStrongA: avoidedStrongA,
             savedFuel: Math.max(0, Math.round((travelDirectNoWait.fuelRun - travel.fuelRun) * 10) / 10)
           };
-        } else if(isUrgent && (travel.againstDist >= 1.5 || travel.strongAgainstDist >= 0.8)){
+        } else if(isUrgent && (travel.againstDist >= 1.0 || travel.strongAgainstDist >= 0.8)){
           travel.forcedAgainstUrgent = true;
           if(travel.strongAgainstDist >= 0.8) travel.forcedStrongAgainst = true;
         }
@@ -2782,6 +2823,7 @@ textarea{min-height:92px;resize:vertical}
         strongAgainstDist: travel.strongAgainstDist,
         slackDist: travel.slackDist,
         dominantState: travel.dominantState,
+        againstSegOnly: travel.againstSegOnly || "",
         avgSigned: travel.avgSigned,
         tideLabel: travel.tideLabel,
         dirText: travel.dirText,
@@ -2876,6 +2918,7 @@ textarea{min-height:92px;resize:vertical}
         againstDist: backTravel.againstDist,
         strongAgainstDist: backTravel.strongAgainstDist,
         dominantState: backTravel.dominantState,
+        againstSegOnly: backTravel.againstSegOnly || "",
         avgSigned: backTravel.avgSigned,
         tideLabel: backTravel.tideLabel,
         segNotes: backTravel.segNotes || [],
@@ -3418,9 +3461,11 @@ textarea{min-height:92px;resize:vertical}
       }
       if(l.dist === 0){
         lines.push("• " + l.departStr + " — 🔄 Cùng cảng " + shortPortName(l.port, l.ship) + ", dịch chuyển cập mạn tàu kế bên");
-      } else if(l.isTwoTide && l.midWait && l.midWait.waitMin >= 15){
+      } else if(l.isTwoTide && l.segA && l.segB){
         lines.push("• " + l.segA.departStr + " → " + l.segA.arriveStr + " (" + fmtDur(l.segA.runMin) + ") — 🚢 [A→B] " + l.segA.fromLabel + " → " + l.segA.toLabel + " (" + l.segA.dist + "km • " + l.segA.avgSpeed + "km/h • " + l.segA.fuelPerKm + "L/km • " + l.segA.tideLabel + ")");
-        lines.push("• " + l.midWait.startStr + " → " + l.midWait.endStr + " (" + fmtDur(l.midWait.waitMin) + ") — ⚓ [Đậu điểm B] " + l.midWait.reason);
+        if(l.midWait && l.midWait.waitMin >= 15){
+          lines.push("• " + l.midWait.startStr + " → " + l.midWait.endStr + " (" + fmtDur(l.midWait.waitMin) + ") — ⚓ [Đậu điểm B] " + l.midWait.reason);
+        }
         lines.push("• " + l.segB.departStr + " → " + l.segB.arriveStr + " (" + fmtDur(l.segB.runMin) + ") — 🚢 [B→C] " + l.segB.fromLabel + " → " + l.segB.toLabel + " (" + l.segB.dist + "km • " + l.segB.avgSpeed + "km/h • " + l.segB.fuelPerKm + "L/km • " + l.segB.tideLabel + ")");
       } else {
         lines.push("• " + l.departStr + " → " + l.arriveStr + " (" + fmtDur(l.runMin) + ") — 🚢 Chạy " + shortPortName(l.fromPort) + " → " + shortPortName(l.port, l.ship) + " (" + l.dist + "km • " + l.avgSpeed + "km/h [" + l.speedPct + "%] • " + l.fuelPerKm + "L/km • " + l.tideLabel + ")");
@@ -3436,9 +3481,11 @@ textarea{min-height:92px;resize:vertical}
       if(rl.waitMin >= 15){
         lines.push("• " + rl.waitStartStr + " → " + rl.waitEndStr + " (" + fmtDur(rl.waitMin) + ") — ⚓ Dừng đậu chờ: " + rl.waitReason);
       }
-      if(rl.isTwoTide && rl.midWait && rl.midWait.waitMin >= 15){
+      if(rl.isTwoTide && rl.segA && rl.segB){
         lines.push("• " + rl.segA.departStr + " → " + rl.segA.arriveStr + " (" + fmtDur(rl.segA.runMin) + ") — ↩️ [A→B] " + rl.segA.fromLabel + " → " + rl.segA.toLabel + " (" + rl.segA.dist + "km • " + rl.segA.avgSpeed + "km/h • " + rl.segA.fuelPerKm + "L/km • " + rl.segA.tideLabel + ")");
-        lines.push("• " + rl.midWait.startStr + " → " + rl.midWait.endStr + " (" + fmtDur(rl.midWait.waitMin) + ") — ⚓ [Đậu điểm B] " + rl.midWait.reason);
+        if(rl.midWait && rl.midWait.waitMin >= 15){
+          lines.push("• " + rl.midWait.startStr + " → " + rl.midWait.endStr + " (" + fmtDur(rl.midWait.waitMin) + ") — ⚓ [Đậu điểm B] " + rl.midWait.reason);
+        }
         lines.push("• " + rl.segB.departStr + " → " + rl.segB.arriveStr + " (" + fmtDur(rl.segB.runMin) + ") — ↩️ [B→C] " + rl.segB.fromLabel + " → " + dLbl + " (" + rl.segB.dist + "km • " + rl.segB.avgSpeed + "km/h • " + rl.segB.fuelPerKm + "L/km • " + rl.segB.tideLabel + ") → " + arrVerb);
       } else {
         lines.push("• " + rl.departStr + " → " + rl.arriveStr + " (" + fmtDur(rl.runMin) + ") — " + (rl.isStandby ? "⚓ Xuôi nước về " : "↩️ Quay về ") + dLbl + " (" + rl.dist + "km • " + rl.avgSpeed + "km/h [" + rl.speedPct + "%] • " + rl.fuelPerKm + "L/km • " + rl.tideLabel + ") → " + arrVerb);
@@ -3562,7 +3609,12 @@ textarea{min-height:92px;resize:vertical}
       } else if(l.isTwoTide && l.seamlessTurnAtB){
         reasons.push("🌊 <strong>Khớp giao triều (" + esc(l.ship.name) + "):</strong> Chạy xuôi " + l.segA.needWaterName + " ra <strong>" + esc(l.junctionName) + "</strong> vừa đúng đổi sang " + l.segB.needWaterName + " vào <strong>" + esc(shortPortName(l.port, l.ship)) + "</strong> — không cần dừng chờ.");
       }
-      if(l.forcedAgainstUrgent){
+      else if(l.isTwoTide && l.segA && l.segB && l.againstSegOnly === "B"){
+        reasons.push("🧭 <strong>Tuyến 2 đoạn (" + esc(l.ship.name) + "):</strong> Đoạn <strong>[A→B] " + esc(l.segA.fromLabel) + " → " + esc(l.segA.toLabel) + " (" + l.segA.dist + "km)</strong> chạy <strong>thuận nước</strong> (~" + l.segA.fuelPerKm.toFixed(2).replace(".",",") + " L/km), chỉ <strong>ngược đoạn [B→C] → " + esc(l.segB.toLabel) + " (" + l.segB.againstDist + "km</strong>, ~" + l.segB.fuelPerKm.toFixed(2).replace(".",",") + " L/km)" + (l.forcedAgainstUrgent ? " do tàu lịch gấp." : "."));
+      } else if(l.isTwoTide && l.segA && l.segB && l.againstSegOnly === "A"){
+        reasons.push("🧭 <strong>Tuyến 2 đoạn (" + esc(l.ship.name) + "):</strong> Ngược đoạn <strong>[A→B] → " + esc(l.segA.toLabel) + " (" + l.segA.againstDist + "km)</strong>, còn đoạn <strong>[B→C] → " + esc(l.segB.toLabel) + " (" + l.segB.dist + "km) thuận nước</strong>.");
+      }
+      if(l.forcedAgainstUrgent && l.againstSegOnly !== "B"){
         reasons.push("🚨 <strong>Ngoại lệ tàu gấp (" + esc(l.ship.name) + "):</strong> Lịch gấp / sắp rời → bỏ qua đậu chờ, chấp nhận chạy ngược nước " + l.againstDist + "km để kịp giờ.");
       }
     });
@@ -3689,16 +3741,16 @@ textarea{min-height:92px;resize:vertical}
         markers.push({ m: Math.round((rl.waitStartMin + rl.departMin) / 2), kind: "wait", label: "⚓", color: "#f59e0b" });
       }
       if(rl.isTwoTide && rl.segA && rl.segB){
-        var raType = (rl.segA.dominantState === "against" || rl.segA.dominantState === "strong_against") ? "run_against" : "run_fav";
+        var raType = (rl.segA.dominantState === "against" || rl.segA.dominantState === "strong_against" || rl.segA.dominantState === "light_against") ? "run_against" : "run_fav";
         segs.push({ s: rl.segA.departMin, e: rl.segA.arriveMin, type: raType, label: "↩️ [A→B] Ra " + rl.segA.toLabel + " (" + rl.segA.avgSpeed + "km/h)" });
         if(rl.midWait && rl.midWait.waitMin >= 15){
           segs.push({ s: rl.midWait.startMin, e: rl.midWait.endMin, type: "wait", label: "⚓ Đậu chờ " + rl.junctionName.split("/")[0].trim() + " (" + fmtDur(rl.midWait.waitMin) + ")" });
           markers.push({ m: Math.round((rl.midWait.startMin + rl.midWait.endMin) / 2), kind: "wait", label: "⚓", color: "#f59e0b" });
         }
-        var rbType = (rl.segB.dominantState === "against" || rl.segB.dominantState === "strong_against") ? "run_against" : "run_fav";
+        var rbType = (rl.segB.dominantState === "against" || rl.segB.dominantState === "strong_against" || rl.segB.dominantState === "light_against") ? "run_against" : "run_fav";
         segs.push({ s: rl.segB.departMin, e: rl.segB.arriveMin, type: rbType, label: (rl.isStandby ? "⚓ [B→C] Xuôi về K16 (" : "↩️ [B→C] Về Bến ĐN (") + rl.segB.avgSpeed + "km/h)" });
       } else {
-        var rRetType = (rl.dominantState === "against" || rl.dominantState === "strong_against") ? "run_against" : "run_fav";
+        var rRetType = (rl.dominantState === "against" || rl.dominantState === "strong_against" || rl.dominantState === "light_against") ? "run_against" : "run_fav";
         segs.push({ s: rl.departMin, e: rl.arriveMin, type: rRetType, label: (rl.isStandby ? "⚓ Xuôi nước về K16 đậu chờ (" : "↩️ Quay về Bến ĐN (") + rl.avgSpeed + "km/h)" });
       }
     }
@@ -4216,23 +4268,32 @@ textarea{min-height:92px;resize:vertical}
           anHtml += '<div class="tl-step"><span class="tl-dot"></span>';
           anHtml += '<div class="tl-time"><span>🔄 ' + l.departStr + '</span><span>Cùng cảng</span></div>';
           anHtml += '<div class="tl-desc">Cùng khu vực <strong>' + esc(shortPortName(l.port, l.ship)) + '</strong> — dịch chuyển cập mạn tàu kế bên</div></div>';
-        } else if(l.isTwoTide && l.midWait && l.midWait.waitMin >= 15){
-          anHtml += '<div class="tl-step abc"><span class="tl-dot"></span>';
+        } else if(l.isTwoTide && l.segA && l.segB){
+          var segACls = (l.segA.dominantState === "against" || l.segA.dominantState === "strong_against" || l.segA.dominantState === "light_against") ? "warn" : "abc";
+          var segBCls = (l.segB.dominantState === "against" || l.segB.dominantState === "strong_against" || l.segB.dominantState === "light_against") ? "warn" : "abc";
+
+          anHtml += '<div class="tl-step ' + segACls + '"><span class="tl-dot"></span>';
           anHtml += '<div class="tl-time"><span>🚢 ' + l.segA.departStr + ' → ' + l.segA.arriveStr + ' • [A→B]</span><span>Chạy ' + fmtDur(l.segA.runMin) + '</span></div>';
           anHtml += '<div class="tl-desc">Đi <strong>' + esc(l.segA.fromLabel) + ' → ' + esc(l.segA.toLabel) + '</strong> (' + l.segA.dist + ' km • ' + l.segA.avgSpeed + ' km/h)</div>';
           anHtml += '<div class="tl-sub">🌊 ' + esc(l.segA.tideLabel) + ' • ' + l.segA.fuelPerKm.toFixed(2).replace('.',',') + 'L/km • Dầu ~' + l.segA.fuelRun.toFixed(1) + 'L</div></div>';
 
-          anHtml += '<div class="tl-step wait"><span class="tl-dot"></span>';
-          anHtml += '<div class="tl-time"><span>⚓ ' + l.midWait.startStr + ' → ' + l.midWait.endStr + ' • [Đậu điểm B]</span><span>Chờ ' + fmtDur(l.midWait.waitMin) + '</span></div>';
-          anHtml += '<div class="tl-desc"><strong>Đậu chờ tại ' + esc(l.junctionName) + '</strong> đợi chuyển ' + esc(l.segB.needWaterName) + '</div>';
-          anHtml += '<div class="tl-sub">' + esc(l.midWait.reason) + '</div></div>';
+          if(l.midWait && l.midWait.waitMin >= 15){
+            anHtml += '<div class="tl-step wait"><span class="tl-dot"></span>';
+            anHtml += '<div class="tl-time"><span>⚓ ' + l.midWait.startStr + ' → ' + l.midWait.endStr + ' • [Đậu điểm B]</span><span>Chờ ' + fmtDur(l.midWait.waitMin) + '</span></div>';
+            anHtml += '<div class="tl-desc"><strong>Đậu chờ tại ' + esc(l.junctionName) + '</strong> đợi chuyển ' + esc(l.segB.needWaterName) + '</div>';
+            anHtml += '<div class="tl-sub">' + esc(l.midWait.reason) + '</div></div>';
+          }
 
-          anHtml += '<div class="tl-step abc"><span class="tl-dot"></span>';
+          anHtml += '<div class="tl-step ' + segBCls + '"><span class="tl-dot"></span>';
           anHtml += '<div class="tl-time"><span>🚢 ' + l.segB.departStr + ' → ' + l.segB.arriveStr + ' • [B→C]</span><span>Chạy ' + fmtDur(l.segB.runMin) + '</span></div>';
           anHtml += '<div class="tl-desc">Đi <strong>' + esc(l.segB.fromLabel) + ' → ' + esc(l.segB.toLabel) + '</strong> (' + l.segB.dist + ' km • ' + l.segB.avgSpeed + ' km/h)</div>';
-          anHtml += '<div class="tl-sub">🌊 ' + esc(l.segB.tideLabel) + ' • ' + l.segB.fuelPerKm.toFixed(2).replace('.',',') + 'L/km • Dầu ~' + l.segB.fuelRun.toFixed(1) + 'L</div></div>';
+          anHtml += '<div class="tl-sub">🌊 ' + esc(l.segB.tideLabel) + ' • ' + l.segB.fuelPerKm.toFixed(2).replace('.',',') + 'L/km • Dầu ~' + l.segB.fuelRun.toFixed(1) + 'L</div>';
+          if(l.forcedAgainstUrgent && segBCls === "warn"){
+            anHtml += '<div class="tl-sub" style="color:#fca5a5">🚨 Tàu lịch gấp / sắp rời → chỉ chạy ngược đoạn [B→C] này để kịp giờ</div>';
+          }
+          anHtml += '</div>';
         } else {
-          var moveCls = l.againstDist >= 2.5 ? " warn" : "";
+          var moveCls = (l.dominantState === "against" || l.dominantState === "strong_against" || l.dominantState === "light_against") ? " warn" : "";
           anHtml += '<div class="tl-step' + moveCls + '"><span class="tl-dot"></span>';
           anHtml += '<div class="tl-time"><span>🚢 ' + l.departStr + ' → ' + l.arriveStr + '</span><span>Chạy ' + fmtDur(l.runMin) + '</span></div>';
           anHtml += '<div class="tl-desc">Đi <strong>' + esc(shortPortName(l.fromPort)) + ' → ' + esc(shortPortName(l.port, l.ship)) + '</strong> (' + l.dist + ' km • ' + l.avgSpeed + ' km/h)</div>';
@@ -4267,18 +4328,23 @@ textarea{min-height:92px;resize:vertical}
           anHtml += '<div class="tl-desc"><strong>' + (rlD.isStandby ? 'Chờ con nước xuôi về Cảng Rau Quả (K16)' : 'Dừng đậu chờ con nước về bến') + '</strong></div>';
           anHtml += '<div class="tl-sub">' + esc(rlD.waitReason) + '</div></div>';
         }
-        if(rlD.isTwoTide && rlD.midWait && rlD.midWait.waitMin >= 15){
-          anHtml += '<div class="tl-step abc"><span class="tl-dot"></span>';
+        if(rlD.isTwoTide && rlD.segA && rlD.segB){
+          var rSegACls = (rlD.segA.dominantState === "against" || rlD.segA.dominantState === "strong_against" || rlD.segA.dominantState === "light_against") ? "warn" : "abc";
+          var rSegBCls = (rlD.segB.dominantState === "against" || rlD.segB.dominantState === "strong_against" || rlD.segB.dominantState === "light_against") ? "warn" : "done";
+
+          anHtml += '<div class="tl-step ' + rSegACls + '"><span class="tl-dot"></span>';
           anHtml += '<div class="tl-time"><span>↩️ ' + rlD.segA.departStr + ' → ' + rlD.segA.arriveStr + ' • [A→B]</span><span>Chạy ' + fmtDur(rlD.segA.runMin) + '</span></div>';
           anHtml += '<div class="tl-desc">Ra <strong>' + esc(rlD.segA.toLabel) + '</strong> (' + rlD.segA.dist + ' km • ' + rlD.segA.avgSpeed + ' km/h)</div>';
           anHtml += '<div class="tl-sub">🌊 ' + esc(rlD.segA.tideLabel) + ' • ' + rlD.segA.fuelPerKm.toFixed(2).replace('.',',') + 'L/km • Dầu ~' + rlD.segA.fuelRun.toFixed(1) + 'L</div></div>';
 
-          anHtml += '<div class="tl-step wait"><span class="tl-dot"></span>';
-          anHtml += '<div class="tl-time"><span>⚓ ' + rlD.midWait.startStr + ' → ' + rlD.midWait.endStr + ' • [Đậu điểm B]</span><span>Chờ ' + fmtDur(rlD.midWait.waitMin) + '</span></div>';
-          anHtml += '<div class="tl-desc"><strong>Đậu chờ tại ' + esc(rlD.junctionName) + '</strong> đón ' + esc(rlD.segB.needWaterName) + ' về ' + dNameD + '</div>';
-          anHtml += '<div class="tl-sub">' + esc(rlD.midWait.reason) + '</div></div>';
+          if(rlD.midWait && rlD.midWait.waitMin >= 15){
+            anHtml += '<div class="tl-step wait"><span class="tl-dot"></span>';
+            anHtml += '<div class="tl-time"><span>⚓ ' + rlD.midWait.startStr + ' → ' + rlD.midWait.endStr + ' • [Đậu điểm B]</span><span>Chờ ' + fmtDur(rlD.midWait.waitMin) + '</span></div>';
+            anHtml += '<div class="tl-desc"><strong>Đậu chờ tại ' + esc(rlD.junctionName) + '</strong> đón ' + esc(rlD.segB.needWaterName) + ' về ' + dNameD + '</div>';
+            anHtml += '<div class="tl-sub">' + esc(rlD.midWait.reason) + '</div></div>';
+          }
 
-          anHtml += '<div class="tl-step done"><span class="tl-dot"></span>';
+          anHtml += '<div class="tl-step ' + rSegBCls + '"><span class="tl-dot"></span>';
           anHtml += '<div class="tl-time"><span>' + (rlD.isStandby ? '⚓ ' : '↩️ ') + rlD.segB.departStr + ' → ' + rlD.segB.arriveStr + ' • [B→C]</span><span>' + dActD + '</span></div>';
           anHtml += '<div class="tl-desc">Từ <strong>' + esc(rlD.segB.fromLabel) + '</strong> → <strong>' + dArrD + '</strong> (' + rlD.segB.dist + ' km • ' + rlD.segB.avgSpeed + ' km/h)</div>';
           anHtml += '<div class="tl-sub">🌊 ' + esc(rlD.segB.tideLabel) + ' • ' + rlD.segB.fuelPerKm.toFixed(2).replace('.',',') + 'L/km • Dầu ~' + rlD.segB.fuelRun.toFixed(1) + 'L</div></div>';
@@ -4367,9 +4433,15 @@ textarea{min-height:92px;resize:vertical}
       if(l.waitMin >= 15){
         gtHtml += '<div class="gt-wait">⚓ ' + esc(l.waitReason) + ' (' + l.waitStartStr + ' → ' + l.waitEndStr + ')</div>';
       }
-      if(l.isTwoTide && l.midWait && l.midWait.waitMin >= 15){
-        gtHtml += '<div class="gt-abc">🧭 <strong>Đi 2 con nước (A→B→C):</strong> ' +
-          esc(l.segA.fromLabel) + ' (' + l.segA.departStr + ') → đậu <strong>' + esc(l.junctionName) + '</strong> (' + l.midWait.startStr + '→' + l.midWait.endStr + ', chờ ' + fmtDur(l.midWait.waitMin) + ') → ' + esc(l.segB.toLabel) + ' (cập ' + l.arriveStr + ')</div>';
+      if(l.isTwoTide && l.segA && l.segB){
+        if(l.midWait && l.midWait.waitMin >= 15){
+          gtHtml += '<div class="gt-abc">🧭 <strong>Đi 2 con nước (A→B→C):</strong> ' +
+            esc(l.segA.fromLabel) + ' (' + l.segA.departStr + ') → đậu <strong>' + esc(l.junctionName) + '</strong> (' + l.midWait.startStr + '→' + l.midWait.endStr + ', chờ ' + fmtDur(l.midWait.waitMin) + ') → ' + esc(l.segB.toLabel) + ' (cập ' + l.arriveStr + ')</div>';
+        } else if(l.againstSegOnly === "B" || l.againstSegOnly === "A"){
+          var aTag = l.againstSegOnly === "A" ? ("⚠️ ngược " + l.segA.againstDist + "km, " + l.segA.fuelPerKm.toFixed(2).replace(".",",") + "L/km") : ("✅ thuận " + l.segA.dist + "km, " + l.segA.fuelPerKm.toFixed(2).replace(".",",") + "L/km");
+          var bTag = l.againstSegOnly === "B" ? ("⚠️ ngược " + l.segB.againstDist + "km, " + l.segB.fuelPerKm.toFixed(2).replace(".",",") + "L/km") : ("✅ thuận " + l.segB.dist + "km, " + l.segB.fuelPerKm.toFixed(2).replace(".",",") + "L/km");
+          gtHtml += '<div class="gt-abc">🧭 <strong>Chia 2 đoạn qua ' + esc(l.junctionName.split("/")[0].trim()) + ':</strong> [A→B] ' + aTag + ' → [B→C] ' + bTag + '</div>';
+        }
       }
       if(l.forcedStrongAgainst){
         gtHtml += '<div class="gt-strong">🚨 <strong>Tàu gấp xuyên ròng mạnh (' + l.strongAgainstDist + 'km):</strong> Kéo ~' + l.avgThrottle.toFixed(1).replace(".",",") + ' phần ga, tốc độ ' + l.speedPct + '% (' + l.avgSpeed + ' km/h), ăn dầu ~' + l.fuelPerKm.toFixed(2).replace(".",",") + ' L/km (×' + l.fuelMult.toFixed(1).replace(".",",") + ').</div>';

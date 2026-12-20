@@ -1,5 +1,5 @@
 {
-  "version": "5.0.0",
-  "build": 500,
-  "notes": "Khóa đề xuất giờ đẹp & gợi ý dời giờ luôn bám sát thời gian thực tế (không bao giờ đề xuất giờ quá khứ như 03:30 khi đã 08:30); nâng cấp lõi tính dầu đi Gò Gia / Thiềng Liềng: nội suy đúng trạm triều dọc từng đoạn sông 1,5km (ĐN → SG → HP → Thiềng Liềng → Cần Giờ), ngược nhẹ (−2..−13 cm/h) luôn tính là ngược nước với hệ số riêng và cộng hệ số cửa sông (+8% xuôi / +12% ngược) tránh hụt dầu."
+  "version": "5.1.0",
+  "build": 510,
+  "notes": "Nâng cấp logic điều độ AI & đồng bộ hiển thị 2 đoạn A→B→C với biểu đồ: luôn tách riêng đoạn [A→B] thuận nước (VD: Bến ĐN → Mũi Đèn Đỏ, chấm xanh) và [B→C] ngược nước (Mũi Đèn Đỏ → K17, chấm đỏ); sửa lỗi nhận nhầm ghi chú 'Sáng mai cấp sớm' thành tàu gấp hôm nay ép chạy ngược nước; ưu tiên chờ tại bến hơn neo giữa sông khi cắt được chờ tại ngã ba."
 }
