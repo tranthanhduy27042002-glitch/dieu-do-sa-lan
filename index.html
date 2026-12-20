@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AI Điều Độ & Báo Giá Sà Lan v5.3.0</title>
+<title>AI Điều Độ & Báo Giá Sà Lan v5.4.0</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
@@ -553,6 +553,101 @@ textarea{min-height:92px;resize:vertical}
   border-radius:7px;padding:5px 8px;font-size:11.5px;color:#fde68a;margin-top:6px;line-height:1.45;
 }
 
+
+.ai-subtabs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  background:#091122;border:1px solid var(--border);border-radius:11px;
+  padding:3px;margin-bottom:11px;width:100%;
+}
+.ai-subtab-btn{
+  background:transparent;border:none;border-radius:8px;
+  padding:8px 6px;font-size:12.5px;font-weight:700;color:var(--muted);
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:background .15s,color .15s;
+}
+.ai-subtab-btn.active{
+  background:linear-gradient(135deg,#0284c7,#7c3aed);color:#fff;
+  box-shadow:0 2px 8px rgba(37,99,235,.28);
+}
+.ai-subpanel{display:none;width:100%;min-width:0}
+.ai-subpanel.active{display:block}
+.an-card{
+  background:#0a1326;border:1px solid rgba(56,189,248,.32);border-radius:12px;
+  padding:10px;margin-bottom:10px;
+}
+.an-top{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;
+}
+.an-title{font-size:12px;font-weight:800;color:#7dd3fc;letter-spacing:.2px}
+.an-kpi-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px;
+}
+.an-kpi{
+  background:#0d182e;border:1px solid rgba(36,52,84,.85);border-radius:9px;
+  padding:7px 9px;min-width:0;
+}
+.an-kpi-l{font-size:10.5px;color:var(--muted);font-weight:600}
+.an-kpi-v{font-size:13.5px;font-weight:800;color:#f8fafc;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-kpi-v.good{color:#34d399}
+.an-kpi-v.warn{color:#fbbf24}
+.an-kpi-v.bad{color:#f87171}
+.an-stops{
+  background:#070e1d;border:1px solid rgba(36,52,84,.75);border-radius:9px;
+  padding:6px 8px;margin-bottom:7px;
+}
+.an-stop-row{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:4px 0;border-bottom:1px dashed rgba(36,52,84,.55);font-size:12px;
+}
+.an-stop-row:last-child{border-bottom:none;padding-bottom:1px}
+.an-stop-row:first-child{padding-top:1px}
+.an-stop-name{min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e2e8f0}
+.an-stop-time{flex-shrink:0;font-weight:700;color:#7dd3fc;font-size:11.5px;white-space:nowrap}
+.an-notes{display:flex;flex-direction:column;gap:4px}
+.an-note-it{
+  font-size:11.5px;color:#cbd5e1;line-height:1.4;
+  padding-left:2px;overflow-wrap:anywhere;
+}
+.pareto-sec-lbl{
+  font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.35px;margin:2px 0 7px;
+}
+.pareto-stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:7px 0;
+}
+.ps-box{
+  background:#091122;border:1px solid rgba(36,52,84,.75);border-radius:7px;
+  padding:4px 5px;text-align:center;min-width:0;
+}
+.ps-l{font-size:9.5px;color:var(--muted);display:block}
+.ps-v{font-size:11.5px;font-weight:800;color:#e2e8f0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-v.good{color:#34d399}
+.ps-v.warn{color:#fbbf24}
+.ps-v.bad{color:#f87171}
+.ai-cfg-panel{
+  background:#0a1222;border:1px solid var(--border);border-radius:11px;
+  padding:10px 11px;font-size:12.5px;color:#dbeafe;
+}
+.ai-sched-panel{
+  background:#0a1222;border:1px solid var(--border);border-radius:11px;
+  padding:10px 11px;font-size:12.5px;color:#dbeafe;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.sc-clean-sub{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:5px;font-size:12px;color:#cbd5e1;
+}
+.sc-clean-pos{
+  min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sc-clean-pos.warn{color:#fcd34d}
+.sc-clean-date{
+  flex-shrink:0;font-size:11.5px;font-weight:700;color:#94a3b8;
+  background:#0a1222;border:1px solid var(--border);border-radius:6px;padding:2px 7px;
+  white-space:nowrap;
+}
+
 @media (max-width:390px){
   .app-header{padding:8px 8px;gap:4px}
   .brand{font-size:13px}
@@ -567,7 +662,7 @@ textarea{min-height:92px;resize:vertical}
 <body>
 
 <header class="app-header">
-  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.3.0</span></div>
+  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.4.0</span></div>
   <div class="header-pills">
     <div id="liveClock" class="clock-pill">--/-- • --:--</div>
     <div id="tideSyncBadge" class="status-pill">• v7.1.2</div>
@@ -604,9 +699,8 @@ textarea{min-height:92px;resize:vertical}
         <button type="button" class="btn btn-primary" data-action="parse-new">⚡ Tạo chuyến mới</button>
         <button type="button" class="btn btn-green" data-action="parse-append">➕ Ghép thêm tàu</button>
       </div>
-      <div class="btn-row">
+      <div style="margin-top:8px">
         <button type="button" class="btn btn-purple" data-action="ai-optimize">🤖 AI Tối ưu</button>
-        <button type="button" class="btn btn-indigo" data-action="ai-analyze-open">✨ Phân tích triều</button>
       </div>
       <div id="capacityBox" style="margin-top:12px">
         <div style="display:flex;justify-content:space-between;font-size:12px">
@@ -641,44 +735,48 @@ textarea{min-height:92px;resize:vertical}
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="aiDispatchCard">
       <div class="card-head">
-        <span class="card-title">3. AI Điều độ tối ưu (Hydro-Pareto)</span>
-        <span class="badge badge-purple">AI v5.3.0</span>
+        <span class="card-title">3. AI Điều độ tối ưu</span>
+        <span class="badge badge-purple">AI v5.4.0</span>
       </div>
-      <div class="btn-row-3">
-        <button type="button" class="btn btn-purple btn-xs" data-action="ai-optimize">🤖 Chạy AI</button>
-        <button type="button" class="btn btn-ghost btn-xs" data-action="ai-analyze">📊 Chi tiết</button>
-        <button type="button" class="btn btn-ghost btn-xs" data-action="ai-toggle-cfg">⚙️ Cấu hình</button>
+      <div class="ai-subtabs" role="tablist">
+        <button type="button" class="ai-subtab-btn active" data-action="ai-subtab" data-sub="analysis">🧠 Phân tích</button>
+        <button type="button" class="ai-subtab-btn" data-action="ai-subtab" data-sub="schedule">📅 Lịch trình</button>
+        <button type="button" class="ai-subtab-btn" data-action="ai-subtab" data-sub="config">⚙️ Cấu hình</button>
       </div>
-      <div id="aiConfigBox" class="ai-panel-box">
-        <div style="font-weight:800;margin-bottom:6px;color:#c084fc">⚙️ Cấu hình thuật toán AI thủy triều</div>
-        <div class="field" style="margin-bottom:6px">
-          <label>Chiến lược ưu tiên</label>
-          <select id="aiGoalSelect">
-            <option value="balanced">Hợp lý tối đa (Không ngược nước + Kịp hẹn + Ít dầu)</option>
-            <option value="no_against">Chống ngược nước tuyệt đối (Ưu tiên 0 km ngược)</option>
-            <option value="fuel">Tiết kiệm dầu DO tuyệt đối</option>
-            <option value="time">Hoàn thành chuyến nhanh nhất</option>
-          </select>
-        </div>
-        <label class="chk-row"><input type="checkbox" id="aiRespectNotes"> Tôn trọng khung giờ hẹn (sáng sớm / chiều / tối / ETD)</label>
-        <label class="chk-row"><input type="checkbox" id="aiAutoTide"> Tính vận tốc & dầu theo dòng chảy cm/h (GitHub v7.1.2)</label>
-        <label class="chk-row"><input type="checkbox" id="aiSmartWait"> Ròng mạnh ưu tiên neo đậu • chia chặng A→B→C chờ đổi nước (trừ tàu gấp/sắp rời)</label>
-        <label class="chk-row"><input type="checkbox" id="aiIncludeReturn"> Quay về Bến ĐN cuối chuyến (tắt = khi còn nước về Cảng Rau Quả K16 đậu chờ, luôn đi xuôi nước)</label>
-        <button type="button" class="btn btn-purple btn-xs" style="margin-top:6px" data-action="ai-save-cfg">✓ Lưu & Chạy lại AI</button>
-      </div>
-      <div id="aiAdvisorBox"></div>
-      <div id="aiAnalysisBox" class="ai-panel-box"></div>
-      <div id="paretoList"></div>
-    </div>
 
-    <div class="card">
-      <div class="card-head">
-        <span class="card-title">4. Lộ trình từng chặng & Lệnh Zalo</span>
-        <button type="button" class="btn btn-purple btn-sm" data-action="copy-zalo">📋 Copy Zalo</button>
+      <!-- Sub-tab 1: Phân tích -->
+      <div id="aiSubPanel-analysis" class="ai-subpanel active">
+        <div id="aiAdvisorBox"></div>
+        <div id="paretoList"></div>
       </div>
-      <div id="groundTruthList"></div>
+
+      <!-- Sub-tab 2: Lịch trình -->
+      <div id="aiSubPanel-schedule" class="ai-subpanel">
+        <div id="aiAnalysisBox" class="ai-sched-panel"></div>
+      </div>
+
+      <!-- Sub-tab 3: Cấu hình -->
+      <div id="aiSubPanel-config" class="ai-subpanel">
+        <div id="aiConfigBox" class="ai-cfg-panel">
+          <div style="font-weight:800;margin-bottom:8px;color:#c084fc">⚙️ Cấu hình thuật toán AI thủy triều</div>
+          <div class="field" style="margin-bottom:6px">
+            <label>Chiến lược ưu tiên</label>
+            <select id="aiGoalSelect">
+              <option value="balanced">Hợp lý tối đa (Không ngược nước + Kịp hẹn + Ít dầu)</option>
+              <option value="no_against">Chống ngược nước tuyệt đối (Ưu tiên 0 km ngược)</option>
+              <option value="fuel">Tiết kiệm dầu DO tuyệt đối</option>
+              <option value="time">Hoàn thành chuyến nhanh nhất</option>
+            </select>
+          </div>
+          <label class="chk-row"><input type="checkbox" id="aiRespectNotes"> Tôn trọng khung giờ hẹn (sáng sớm / chiều / tối / ETD)</label>
+          <label class="chk-row"><input type="checkbox" id="aiAutoTide"> Tính vận tốc & dầu theo dòng chảy cm/h (GitHub v7.1.2)</label>
+          <label class="chk-row"><input type="checkbox" id="aiSmartWait"> Ròng mạnh ưu tiên neo đậu • chia chặng A→B→C chờ đổi nước (trừ tàu gấp/sắp rời)</label>
+          <label class="chk-row"><input type="checkbox" id="aiIncludeReturn"> Quay về Bến ĐN cuối chuyến (tắt = khi còn nước về Cảng Rau Quả K16 đậu chờ, luôn đi xuôi nước)</label>
+          <button type="button" class="btn btn-purple btn-xs" style="margin-top:8px" data-action="ai-save-cfg">✓ Lưu & Phân tích lại</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -874,10 +972,10 @@ textarea{min-height:92px;resize:vertical}
       <button type="button" class="acc-head" data-action="toggle-acc" data-acc="ota">
         <div class="acc-title-wrap">
           <span class="acc-title">☁️ GitHub Thủy Triều & OTA</span>
-          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.3.0</span>
+          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.4.0</span>
         </div>
         <div class="acc-right">
-          <span class="badge badge-green">v5.3.0</span>
+          <span class="badge badge-green">v5.4.0</span>
           <span class="acc-arrow">▾</span>
         </div>
       </button>
@@ -928,8 +1026,8 @@ textarea{min-height:92px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "5.3.0";
-  var APP_BUILD = 530;
+  var APP_VERSION = "5.4.0";
+  var APP_BUILD = 540;
   var STORAGE_KEY = "barge_ai_v380_state";
   var TIDE_CACHE_KEY = "barge_ai_v380_tide_cache";
 
@@ -1052,8 +1150,7 @@ textarea{min-height:92px;resize:vertical}
     depDate: "",
     depTime: "06:00",
     selectedPlanIdx: 0,
-    showAnalysis: false,
-    showAiConfig: false,
+    aiSubTab: "analysis",
     lastParsedInput: "",
     expandedShipId: "",
     expandedQuoteShipId: "",
@@ -3771,6 +3868,7 @@ textarea{min-height:92px;resize:vertical}
     var depMin = parseInt(depParts[0],10)*60 + parseInt(depParts[1],10);
     cachedPlans = buildParetoPlans(active, state.depDate, depMin, true);
     state.selectedPlanIdx = 0;
+    state.aiSubTab = "analysis";
     saveState();
     renderAI();
     renderQuote();
@@ -3989,111 +4087,93 @@ textarea{min-height:92px;resize:vertical}
     var sim = selPlan.sim;
     var cmp = cachedComparison;
     var syncedToday = hasSyncedTideFor(state.depDate);
-
-    var punctuality = sim.legs.map(function(l, idx){
-      var icon = l.statusType === "bad" ? "🚨" : (l.statusType === "warn" ? "⚠️" : (l.statusType === "wait" ? "⚓" : "✅"));
-      return icon + " <strong>#" + (idx+1) + " " + esc(l.ship.name) + "</strong> (cập " + l.arriveStr + ", bơm " + fmtDur(l.pumpMin) + ")";
-    }).join(" → ");
-
-    var reasons = [];
-    if(sim.depPhase){
-      var dpIcon = sim.depPhase.isStartOfTide ? "🚀" : (sim.depPhase.isStrongNow ? "🌊" : "⏱️");
-      var strongPct = sim.totalKm > 0 ? Math.round(((sim.strongFavKm || 0) / sim.totalKm) * 100) : 0;
-      var effDepLbl = sim.effectiveDepStr || state.depTime;
-      reasons.push(dpIcon + " <strong>Nhịp rời bến (" + effDepLbl + "):</strong> " + esc(sim.depPhase.label) + (strongPct > 0 ? (" • Chạy nước mạnh: <strong>" + (sim.strongFavKm||0) + " km (" + strongPct + "%)</strong>") : "") + (sim.preDepDelayMin >= 15 ? (" • Đã tự lùi " + fmtDur(sim.preDepDelayMin) + " từ " + state.depTime + " ngay tại bến.") : "."));
-    }
-    if((sim.dateInversionCount || 0) > 0 || (sim.tooEarlyFutureCount || 0) > 0){
-      reasons.push("⚠️ <strong>Lưu ý thứ tự ngày cấp (Top 2 tham khảo):</strong> Phương án này cấp tàu ngày sau trước để ghép con nước — cần kiểm tra chắc chắn tàu đã vào cầu/phao kẻo phải chờ.");
-    }
-    sim.legs.forEach(function(l){
-      if(l.isTwoTide && l.midWait && l.midWait.waitMin >= 15){
-        reasons.push("⚓ <strong>Đi 2 con nước A→B→C (" + esc(l.ship.name) + "):</strong> Xuôi " + l.segA.needWaterName + " ra <strong>" + esc(l.junctionName) + "</strong>, đậu chờ " + fmtDur(l.midWait.waitMin) + " (" + l.midWait.startStr + "→" + l.midWait.endStr + ") rồi theo " + l.segB.needWaterName + " vào <strong>" + esc(shortPortName(l.port, l.ship)) + "</strong>.");
-      } else if(l.isTwoTide && l.seamlessTurnAtB){
-        reasons.push("🌊 <strong>Khớp giao triều (" + esc(l.ship.name) + "):</strong> Chạy xuôi " + l.segA.needWaterName + " ra <strong>" + esc(l.junctionName) + "</strong> vừa đúng đổi sang " + l.segB.needWaterName + " vào <strong>" + esc(shortPortName(l.port, l.ship)) + "</strong> — không cần dừng chờ.");
-      }
-      else if(l.isTwoTide && l.segA && l.segB && l.againstSegOnly === "B"){
-        reasons.push("🧭 <strong>Tuyến 2 đoạn (" + esc(l.ship.name) + "):</strong> Đoạn <strong>[A→B] " + esc(l.segA.fromLabel) + " → " + esc(l.segA.toLabel) + " (" + l.segA.dist + "km)</strong> chạy <strong>thuận nước</strong> (~" + l.segA.fuelPerKm.toFixed(2).replace(".",",") + " L/km), chỉ <strong>ngược đoạn [B→C] → " + esc(l.segB.toLabel) + " (" + l.segB.againstDist + "km</strong>, ~" + l.segB.fuelPerKm.toFixed(2).replace(".",",") + " L/km)" + (l.forcedAgainstUrgent ? " do tàu lịch gấp." : "."));
-      } else if(l.isTwoTide && l.segA && l.segB && l.againstSegOnly === "A"){
-        reasons.push("🧭 <strong>Tuyến 2 đoạn (" + esc(l.ship.name) + "):</strong> Ngược đoạn <strong>[A→B] → " + esc(l.segA.toLabel) + " (" + l.segA.againstDist + "km)</strong>, còn đoạn <strong>[B→C] → " + esc(l.segB.toLabel) + " (" + l.segB.dist + "km) thuận nước</strong>.");
-      }
-      if(l.boostUsed && l.boostReason){
-        reasons.push("⚡ <strong>Cao ga đuổi con nước (" + esc(l.ship.name) + "):</strong> " + esc(l.boostReason) + ".");
-      }
-      if(l.forcedAgainstUrgent && l.againstSegOnly !== "B"){
-        reasons.push("🚨 <strong>Ngoại lệ tàu gấp (" + esc(l.ship.name) + "):</strong> Lịch gấp / sắp rời → bỏ qua đậu chờ, chấp nhận chạy ngược nước " + l.againstDist + "km để kịp giờ.");
-      }
-    });
-    if(sim.refills && sim.refills.length){
-      sim.refills.forEach(function(rf){
-        var modeTxt = rf.isEarlyRefill
-          ? "Tranh thủ về bến sớm (dư " + rf.tankLeftBefore + "m³) để đón con nước lớn"
-          : "Vượt sức chứa hầm (" + sim.totalVol + "/" + (state.config.cap||330) + " m³) → tách Chuyến " + rf.tripBefore + " & Chuyến " + rf.tripAfter;
-        reasons.push("🔄 <strong>" + modeTxt + ":</strong> Về Bến ĐN lúc <strong>" + rf.arriveDockStr + "</strong> (" + esc(rf.floodNote) + ") → <strong>" + esc(rf.waterLabel) + "</strong> (" + rf.arriveDockStr + "→" + rf.refillEndStr + ").");
-      });
-      if(sim.wellDecisionReason){
-        reasons.push((sim.waterSource === "well" ? "⚡ <strong>Nguồn nước gấp:</strong> " : "🚰 <strong>Nguồn nước ưu tiên:</strong> ") + esc(sim.wellDecisionReason) + ".");
-      }
-    }
-    if(sim.returnLeg && sim.returnLeg.isStandby){
-      var rlA = sim.returnLeg;
-      if(rlA.atDestAlready){
-        reasons.push("⚓ <strong>Còn dư " + rlA.tankRemaining + " m³ → đậu chờ tại Cảng Rau Quả (K16):</strong> Đang ở ngay K16 nên neo chờ đơn tiếp theo (0 km, 0 L dầu).");
-      } else {
-        reasons.push("⚓ <strong>Còn dư " + rlA.tankRemaining + " m³ → về Cảng Rau Quả (K16) đậu chờ:</strong> Mặc định chạy <strong>100% xuôi nước</strong> (0 km ngược • " + rlA.dist + " km" + (rlA.waitMin >= 15 ? (" • chờ nước " + fmtDur(rlA.waitMin)) : "") + (rlA.midWait && rlA.midWait.waitMin >= 15 ? (" • đậu " + esc(rlA.junctionName.split("/")[0].trim()) + " " + fmtDur(rlA.midWait.waitMin)) : "") + ") → cập K16 lúc <strong>" + rlA.arriveStr + "</strong>.");
-      }
-    } else if(sim.returnLeg && sim.returnLeg.forcedHomeEmpty){
-      reasons.push("🚰 <strong>Hầm đã hết nước (0 m³):</strong> Tuy đã tắt tick về bến khi còn nước nhưng hầm đã rỗng nên tự động tính chặng quay về <strong>Bến nước Đồng Nai</strong>.");
-    } else if(sim.returnLeg && !sim.returnLeg.skipped && sim.returnLeg.isTwoTide && sim.returnLeg.midWait && sim.returnLeg.midWait.waitMin >= 15){
-      var rm = sim.returnLeg.midWait;
-      reasons.push("↩️ <strong>Chặng về Bến ĐN (2 con nước):</strong> Ra <strong>" + esc(sim.returnLeg.junctionName) + "</strong> theo Nước Ròng, đậu chờ " + fmtDur(rm.waitMin) + " (" + rm.startStr + "→" + rm.endStr + ") đón Nước Lớn đẩy về bến.");
-    }
-
-    var strategyText = "";
-    var fuelDiffFar = Math.round((cmp.bestFar.sim.totalFuel - cmp.bestAll.sim.totalFuel) * 10) / 10;
-    var fuelDiffDirect = Math.round((cmp.bestDirect.sim.totalFuel - cmp.bestAll.sim.totalFuel) * 10) / 10;
+    var effDepLbl = sim.effectiveDepStr || state.depTime;
+    var endLbl = sim.returnLeg ? sim.returnLeg.arriveStr : fmtClock(sim.endMin);
+    var endPrefix = (sim.returnLeg && sim.returnLeg.isStandby) ? "K16 " : "";
 
     var fp = Number(state.config.fuelPrice) || 20500;
-    var saveVndDirect = Math.round(fuelDiffDirect * fp);
-    var agThrTxt = (Number(state.config.againstThrottle) || 5);
+    var fuelDiffDirect = Math.round((cmp.bestDirect.sim.totalFuel - sim.totalFuel) * 10) / 10;
+    var saveNote = (fuelDiffDirect >= 0.5 && sim.againstKm <= 0.5)
+      ? (" • lợi " + fuelDiffDirect.toFixed(1).replace(".",",") + "L")
+      : "";
+
+    var agCls = sim.againstKm <= 0.5 ? "good" : (sim.strongAgainstKm >= 0.8 ? "bad" : "warn");
+    var agTxt = sim.againstKm <= 0.5 ? "0 km (Thuận)" : (sim.againstKm + " km" + (sim.strongAgainstKm >= 0.8 ? " (Ròng mạnh)" : ""));
+    var timeSub = sim.totalWaitMin >= 15 ? (" • chờ " + fmtDur(sim.totalWaitMin)) : "";
+
+    var html = '<div class="an-card">';
+    html += '<div class="an-top">';
+    html += '<span class="an-title">🧠 Tổng quan phương án (' + vnDateShort(state.depDate) + ')</span>';
+    html += syncedToday ? '<span class="badge badge-green">Triều GitHub ✓</span>' : '<span class="badge badge-amber">Triều offline</span>';
+    html += '</div>';
+
+    // 4 KPI gọn mắt
+    html += '<div class="an-kpi-grid">';
+    html += '<div class="an-kpi"><div class="an-kpi-l">🕒 Giờ chạy</div><div class="an-kpi-v">' + effDepLbl + ' → ' + endPrefix + endLbl + '</div></div>';
+    html += '<div class="an-kpi"><div class="an-kpi-l">⛽ Dầu DO dự kiến</div><div class="an-kpi-v">' + sim.totalFuel + ' L' + (saveNote ? '<span style="font-size:10.5px;color:#34d399;font-weight:700">' + saveNote + '</span>' : '') + '</div></div>';
+    html += '<div class="an-kpi"><div class="an-kpi-l">🌊 Ngược nước</div><div class="an-kpi-v ' + agCls + '">' + agTxt + '</div></div>';
+    html += '<div class="an-kpi"><div class="an-kpi-l">🛣️ Quãng đường • Thời gian</div><div class="an-kpi-v">' + sim.totalKm + ' km • ' + fmtDur(sim.totalMin) + '</div></div>';
+    html += '</div>';
+
+    // Danh sách thứ tự tàu gọn 1 dòng / tàu
+    html += '<div class="an-stops">';
+    sim.legs.forEach(function(l, idx){
+      var ico = l.statusType === "bad" ? "🚨" : (l.statusType === "warn" ? "⚠️" : (l.statusType === "wait" ? "⚓" : "✅"));
+      html += '<div class="an-stop-row">';
+      html += '<span class="an-stop-name">' + ico + ' <strong>#' + (idx+1) + ' ' + esc(l.ship.name) + '</strong> <span style="color:var(--muted)">• ' + esc(shortPortName(l.port, l.ship)) + '</span></span>';
+      html += '<span class="an-stop-time">' + l.arriveStr + ' (' + fmtDur(l.pumpMin) + ')</span>';
+      html += '</div>';
+    });
+    html += '</div>';
+
+    // Tối đa 2-3 ghi chú cô đọng, dễ đọc
+    var notes = [];
+    if(sim.depPhase){
+      var dpIco = sim.depPhase.isStartOfTide ? "🚀" : (sim.depPhase.isStrongNow ? "🌊" : "⏱️");
+      var strongPct = sim.totalKm > 0 ? Math.round(((sim.strongFavKm || 0) / sim.totalKm) * 100) : 0;
+      notes.push(dpIco + " <strong>Rời bến " + effDepLbl + ":</strong> " + esc(sim.depPhase.label) + (strongPct > 0 ? (" • Nước mạnh " + strongPct + "%") : "") + timeSub);
+    }
     if(sim.lateCount > 0){
-      strategyText = "🚨 <strong>Không kịp " + sim.lateCount + " tàu</strong> ở giờ rời " + state.depTime + " (trễ " + fmtDur(sim.totalLateMin) + "). Nên bấm <strong>✨ Tìm giờ đẹp</strong> để dời giờ sớm hơn.";
-    } else if(sim.strongAgainstKm >= 0.8 && sim.urgentOverrideCount === 0){
-      strategyText = "⚓ <strong>Có " + sim.strongAgainstKm + " km ròng mạnh!</strong> Nên ưu tiên neo đậu chờ giảm dòng — chạy cố phải kéo ~" + (agThrTxt + 0.6).toFixed(1).replace(".",",") + " phần ga, rất tốn dầu.";
-    } else if(sim.againstKm <= 0.5){
-      strategyText = "✅ <strong>Đạt chuẩn 0 km ngược nước!</strong> Toàn chuyến đi xuôi/êm (" + sim.totalFuel + "L dầu" +
-        (fuelDiffDirect >= 0.5 ? (", tiết kiệm <strong>~" + fuelDiffDirect.toFixed(1).replace(".",",") + "L / " + fmtK(saveVndDirect) + "</strong> so với chạy thẳng ngược " + agThrTxt + " phần ga") : "") + ").";
-    } else if(cmp.bestAll.sig === cmp.bestFar.sig){
-      strategyText = "🌊 <strong>Khuyên dùng: Bơm tàu xa (" + esc(cmp.farthestName) + " — " + esc(cmp.farthestPort) + ") trước</strong> để tận dụng nước ròng ra xa rồi đón nước lớn quay về (" + sim.totalFuel + "L dầu).";
-    } else {
-      strategyText = "✅ <strong>Tuyến #1 hợp lý nhất</strong> (phương án bơm xa trước " +
-        (cmp.bestFar.sim.lateCount > 0 ? ("bị trễ " + cmp.bestFar.sim.lateCount + " tàu") : (fuelDiffFar > 0.5 ? ("tốn thêm +" + fuelDiffFar + "L dầu") : "ngược nước nhiều hơn")) + ").";
+      notes.push("🚨 <strong>Trễ " + sim.lateCount + " tàu (" + fmtDur(sim.totalLateMin) + "):</strong> Nên dời giờ rời sớm hơn.");
+    }
+    if((sim.dateInversionCount || 0) > 0 || (sim.tooEarlyFutureCount || 0) > 0){
+      notes.push("⚠️ <strong>Top 2 tham khảo:</strong> Cấp tàu ngày sau trước để ghép triều — kiểm tra tàu đã vào chưa.");
+    }
+    if((sim.boostCount || 0) > 0){
+      notes.push("⚡ <strong>Cao ga đuổi con nước:</strong> Áp dụng ở " + sim.boostCount + " chặng để bắt kịp nhịp triều kế tiếp.");
+    }
+    if(sim.refills && sim.refills.length){
+      notes.push("🚰 <strong>Chia " + (sim.refills.length + 1) + " chuyến:</strong> Về Bến ĐN lấy " + esc(sim.refills[0].waterLabel) + ".");
+    }
+    if(sim.returnLeg && sim.returnLeg.isStandby){
+      notes.push("⚓ <strong>Còn " + sim.returnLeg.tankRemaining + " m³:</strong> Xuôi nước về Cảng Rau Quả (K16) đậu chờ (cập " + sim.returnLeg.arriveStr + ").");
+    } else if(sim.returnLeg && sim.returnLeg.forcedHomeEmpty){
+      notes.push("↩️ <strong>Hết nước (0 m³):</strong> Tự động tính chặng quay về Bến Đồng Nai.");
     }
 
-    var html = '<div class="advisor-box">';
-    html += '<div class="advisor-title"><span>🧠 Suy diễn AI & Chiến lược con nước (' + vnDateShort(state.depDate) + ')</span>';
-    html += syncedToday ? '<span class="badge badge-green">Triều GitHub ✓</span>' : '<span class="badge badge-amber">Triều ước lượng</span>';
-    html += '</div>';
-    html += '<div class="advisor-row"><strong>Tiến độ:</strong> ' + punctuality + '</div>';
-    reasons.forEach(function(r){
-      html += '<div class="advisor-row">' + r + '</div>';
-    });
-    html += '<div class="advisor-row">' + strategyText + '</div>';
+    if(notes.length){
+      html += '<div class="an-notes">';
+      notes.slice(0, 3).forEach(function(n){
+        html += '<div class="an-note-it">' + n + '</div>';
+      });
+      html += '</div>';
+    }
+
     if(cmp.betterDep){
       var bd = cmp.betterDep;
-      var agMsg = bd.againstKm <= 0.5 ? "0 km ngược nước" : ("chỉ còn " + bd.againstKm + " km ngược");
-      var wMsg = bd.waitCutMin >= 60 ? (" • giảm " + fmtDur(bd.waitCutMin) + " chờ") : "";
+      var agMsg = bd.againstKm <= 0.5 ? "0 km ngược" : ("còn " + bd.againstKm + " km ngược");
       var dateLabel = bd.shiftedDay ? (" (" + vnDateShort(bd.dateIso) + ")") : "";
       html += '<button type="button" class="adv-suggest-btn" data-action="apply-suggested-dep" data-date="' + esc(bd.dateIso || state.depDate) + '" data-time="' + bd.timeStr + '">';
       if(bd.isSameDayFix){
-        html += '🌊 Hôm nay (' + vnDateShort(bd.dateIso) + ') vẫn còn nước ròng → Bấm cấp ngay hôm nay lúc ' + bd.timeStr + ' (' + agMsg + ')';
+        html += '🌊 Hôm nay (' + vnDateShort(bd.dateIso) + ') còn nước ròng → Cấp ngay lúc ' + bd.timeStr + ' (' + agMsg + ')';
       } else if(bd.isNoEbbRoll){
-        html += '🌙 Hôm nay hết nước ròng → Bấm chuyển sang đầu ròng ngày mai ' + bd.timeStr + dateLabel + ' (' + agMsg + ')';
+        html += '🌙 Hôm nay hết nước ròng → Sang đầu ròng ngày mai ' + bd.timeStr + dateLabel + ' (' + agMsg + ')';
       } else if(bd.isPastFix){
-        html += '🕒 Giờ rời ' + state.depTime + ' đã qua (hiện tại ' + bd.nowStr + ') → Bấm dời sang ' + bd.timeStr + dateLabel + ' (' + agMsg + ')';
+        html += '🕒 Giờ ' + state.depTime + ' đã qua → Dời sang ' + bd.timeStr + dateLabel + ' (' + agMsg + ')';
       } else if(bd.isDockWaitFix){
-        html += '🚀 Bấm đặt thẳng giờ rời ' + bd.timeStr + dateLabel + ' (khỏi nằm chờ ở bến • ' + agMsg + ')';
+        html += '🚀 Đặt thẳng giờ rời ' + bd.timeStr + dateLabel + ' (' + agMsg + ')';
       } else {
-        html += '✨ Bấm dời giờ rời sang ' + bd.timeStr + dateLabel + ' → ' + agMsg + wMsg + (bd.savedFuel >= 0.5 ? (' • lợi ' + bd.savedFuel + 'L dầu') : '');
+        html += '✨ Dời giờ rời sang ' + bd.timeStr + dateLabel + ' → ' + agMsg + (bd.savedFuel >= 0.5 ? (' • lợi ' + bd.savedFuel + 'L') : '');
       }
       html += '</button>';
     }
@@ -4564,6 +4644,17 @@ textarea{min-height:92px;resize:vertical}
     vp.addEventListener("mouseleave", function(){ mouseDown = false; });
   }
 
+  function syncAiSubTabsUI(){
+    var sub = state.aiSubTab || "analysis";
+    document.querySelectorAll(".ai-subtab-btn").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-sub") === sub);
+    });
+    ["analysis","schedule","config"].forEach(function(k){
+      var panel = document.getElementById("aiSubPanel-" + k);
+      if(panel) panel.classList.toggle("active", k === sub);
+    });
+  }
+
   function renderAI(){
     var activeShips = state.ships.filter(function(s){ return !s.done; });
     var totalVol = activeShips.reduce(function(a,b){ return a + (Number(b.vol)||0); }, 0);
@@ -4598,28 +4689,24 @@ textarea{min-height:92px;resize:vertical}
       else { depBadge.className = "badge"; depBadge.textContent = "⏸ Nước đứng " + depRate + "cm/h"; }
     }
 
-    var cfgBox = document.getElementById("aiConfigBox");
-    if(cfgBox){
-      cfgBox.classList.toggle("show", !!state.showAiConfig);
-      document.getElementById("aiGoalSelect").value = state.config.aiGoal || "balanced";
-      document.getElementById("aiRespectNotes").checked = state.config.aiRespectNotes !== false;
-      document.getElementById("aiAutoTide").checked = state.config.aiAutoTide !== false;
-      document.getElementById("aiSmartWait").checked = state.config.aiSmartWait !== false;
-      var incRetEl = document.getElementById("aiIncludeReturn");
-      if(incRetEl) incRetEl.checked = state.config.aiIncludeReturn !== false;
-    }
+    syncAiSubTabsUI();
+
+    document.getElementById("aiGoalSelect").value = state.config.aiGoal || "balanced";
+    document.getElementById("aiRespectNotes").checked = state.config.aiRespectNotes !== false;
+    document.getElementById("aiAutoTide").checked = state.config.aiAutoTide !== false;
+    document.getElementById("aiSmartWait").checked = state.config.aiSmartWait !== false;
+    var incRetEl = document.getElementById("aiIncludeReturn");
+    if(incRetEl) incRetEl.checked = state.config.aiIncludeReturn !== false;
 
     var pBox = document.getElementById("paretoList");
-    var gtBox = document.getElementById("groundTruthList");
     var anBox = document.getElementById("aiAnalysisBox");
 
     if(!activeShips.length){
       cachedPlans = [];
       cachedComparison = null;
       document.getElementById("aiAdvisorBox").innerHTML = "";
-      anBox.classList.remove("show");
-      pBox.innerHTML = '<div style="color:var(--muted);font-size:13px">Chưa có tàu cần cấp. Dán tin nhắn ở mục 1 rồi bấm "⚡ Tạo chuyến mới" hoặc "🤖 AI Tối ưu tối đa".</div>';
-      gtBox.innerHTML = '<div style="color:var(--muted);font-size:13px">Chưa có dữ liệu lộ trình.</div>';
+      pBox.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:6px 2px">Chưa có tàu cần cấp. Dán tin nhắn ở mục 1 rồi bấm "⚡ Tạo chuyến mới" hoặc "🤖 AI Tối ưu".</div>';
+      if(anBox) anBox.innerHTML = '<div style="color:var(--muted);font-size:13px">Chưa có lịch trình. Hãy nạp danh sách tàu để AI lập lịch chạy.</div>';
       return;
     }
 
@@ -4629,13 +4716,16 @@ textarea{min-height:92px;resize:vertical}
     var selPlan = getSelectedPlan();
     renderAdvisorCard(selPlan);
 
-    if(state.showAnalysis && selPlan){
+    // ===== SUB-TAB 2: LỊCH TRÌNH =====
+    if(anBox && selPlan){
       var simD = selPlan.sim;
       var warnPorts = activeShips.filter(function(s){ return s.portUnmatched || s.portId === "unknown"; });
-      var depStateTxt = depRate <= -8 ? ("Nước đang ròng " + depRate + " cm/h — thuận rời Bến ĐN") : (depRate >= 8 ? ("Nước đang lớn +" + depRate + " cm/h — ngược nhẹ lúc ra bến") : ("Nước đứng êm (" + depRate + " cm/h)"));
 
-      var anHtml = '<div class="tl-head"><strong>📊 Lịch trình chi tiết sà lan (' + vnDateShort(state.depDate) + ')</strong>';
-      anHtml += '<button type="button" class="btn btn-purple btn-sm" style="padding:4px 8px;font-size:11px" data-action="copy-detail-timeline">📋 Copy lịch</button></div>';
+      var anHtml = '<div class="tl-head"><strong>📅 Lịch trình sà lan (' + vnDateShort(state.depDate) + ')</strong>';
+      anHtml += '<div class="head-tools">';
+      anHtml += '<button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11px" data-action="copy-zalo">💬 Zalo</button>';
+      anHtml += '<button type="button" class="btn btn-purple btn-sm" style="padding:4px 8px;font-size:11px" data-action="copy-detail-timeline">📋 Copy lịch</button>';
+      anHtml += '</div></div>';
 
       anHtml += '<div id="tlTideChartHost">' + buildTimelineTideChartHtml(simD) + '</div>';
 
@@ -4665,7 +4755,7 @@ textarea{min-height:92px;resize:vertical}
           anHtml += '<div class="tl-step refill"><span class="tl-dot"></span>';
           anHtml += '<div class="tl-time"><span>🚰 ' + rf.arriveDockStr + ' → ' + rf.refillEndStr + ' • LẤY NƯỚC</span><span>' + fmtDur(rf.refillMin) + '</span></div>';
           anHtml += '<div class="tl-desc"><strong>Bơm ' + esc(rf.waterLabel) + '</strong> đầy hầm (cần ' + rf.refillToVol + ' m³ cho Chuyến ' + rf.tripAfter + ')</div>';
-          anHtml += '<div class="tl-sub">' + (rf.isEarlyRefill ? '💡 Tranh thủ về sớm đón con nước lớn rồi quay ra bơm tiếp' : '💡 Đã cạn/không đủ hầm cho tàu kế tiếp → nạp đầy rồi xuất phát Chuyến ' + rf.tripAfter) + '</div></div>';
+          anHtml += '<div class="tl-sub">' + (rf.isEarlyRefill ? '💡 Tranh thủ về sớm đón con nước lớn rồi quay ra bơm tiếp' : '💡 Nạp đầy rồi xuất phát Chuyến ' + rf.tripAfter) + '</div></div>';
         }
         var nextLegD = (idx + 1 < simD.legs.length) ? simD.legs[idx+1] : null;
         var nextDest = nextLegD
@@ -4724,13 +4814,13 @@ textarea{min-height:92px;resize:vertical}
 
         anHtml += '<div class="tl-step work"><span class="tl-dot"></span>';
         anHtml += '<div class="tl-time"><span>💧 ' + l.pumpStartStr + ' → ' + l.pumpEndStr + '</span><span>Bơm ' + fmtDur(l.pumpMin) + '</span></div>';
-        anHtml += '<div class="tl-desc">Bơm <strong>' + l.ship.vol + ' m³</strong> nước ngọt (công suất ' + state.config.pumpRate + ' m³/h)</div>';
+        anHtml += '<div class="tl-desc">Bơm <strong>' + l.ship.vol + ' m³</strong> nước ngọt (' + state.config.pumpRate + ' m³/h)</div>';
         if(l.ship.note) anHtml += '<div class="tl-sub">📝 ' + esc(l.ship.note) + '</div>';
         anHtml += '</div>';
 
         anHtml += '<div class="tl-step done"><span class="tl-dot"></span>';
         anHtml += '<div class="tl-time"><span>🔓 ' + l.pumpEndStr + ' → ' + l.doneStr + '</span><span>Tháo dây ' + l.undockMin + 'p</span></div>';
-        anHtml += '<div class="tl-desc">Tháo dây, ký receipt xong lúc <strong>' + l.doneStr + '</strong> → đi tiếp tới ' + nextDest + '</div></div>';
+        anHtml += '<div class="tl-desc">Xong lúc <strong>' + l.doneStr + '</strong> → đi tiếp tới ' + nextDest + '</div></div>';
       });
 
       var rlD = simD.returnLeg;
@@ -4778,142 +4868,49 @@ textarea{min-height:92px;resize:vertical}
       anHtml += '</div>';
 
       anHtml += '<div class="tl-summary">';
-      anHtml += '<span class="sc-pill">⏱️ Chạy ' + fmtDur(simD.totalRunMin) + ' • Bơm ' + fmtDur(simD.totalPumpMin) + ' • Dây ' + fmtDur(simD.totalRopeMin) + (simD.totalWaitMin ? (' • Chờ ' + fmtDur(simD.totalWaitMin)) : '') + '</span>';
-      anHtml += '<span class="sc-pill ' + (simD.againstKm <= 0.5 ? 'good' : 'warn') + '">🌊 Thuận/Êm: ' + (Math.round((simD.totalKm - simD.againstKm)*10)/10) + 'km • Ngược: ' + simD.againstKm + 'km</span>';
-      anHtml += '<span class="sc-pill">⛽ Dầu: ' + simD.fuelRun + 'L chạy + ' + simD.fuelPump + 'L bơm = <strong>' + simD.totalFuel + 'L</strong></span>';
+      anHtml += '<span class="sc-pill">⏱️ Chạy ' + fmtDur(simD.totalRunMin) + ' • Bơm ' + fmtDur(simD.totalPumpMin) + (simD.totalWaitMin ? (' • Chờ ' + fmtDur(simD.totalWaitMin)) : '') + '</span>';
+      anHtml += '<span class="sc-pill ' + (simD.againstKm <= 0.5 ? 'good' : 'warn') + '">🌊 Thuận: ' + (Math.round((simD.totalKm - simD.againstKm)*10)/10) + 'km • Ngược: ' + simD.againstKm + 'km</span>';
+      anHtml += '<span class="sc-pill">⛽ Dầu: <strong>' + simD.totalFuel + 'L</strong> (' + simD.fuelRun + 'L chạy + ' + simD.fuelPump + 'L bơm)</span>';
       anHtml += '</div>';
 
-      if(rawPct > 100) anHtml += '<div class="gt-abc">🔄 <strong>Đơn vượt sức chở (' + totalVol + '/' + cap + ' m³):</strong> AI đã tự chia ' + (simD.refillCount + 1) + ' chuyến &amp; bố trí về bến lấy ' + (simD.waterSource === "well" ? "Nước giếng (" + (state.config.wellWaterHours||3) + "g)" : "Nước máy (" + (state.config.tapWaterHours||5) + "g)") + '.</div>';
+      if(rawPct > 100) anHtml += '<div class="gt-abc">🔄 <strong>Đơn vượt sức chở (' + totalVol + '/' + cap + ' m³):</strong> AI tự chia ' + (simD.refillCount + 1) + ' chuyến &amp; về bến lấy ' + (simD.waterSource === "well" ? "Nước giếng (" + (state.config.wellWaterHours||3) + "g)" : "Nước máy (" + (state.config.tapWaterHours||5) + "g)") + '.</div>';
       if(warnPorts.length) anHtml += '<div class="q-warn-box">⚠️ Chưa rõ cảng: ' + warnPorts.map(function(s){ return esc(s.name); }).join(", ") + '.</div>';
 
       anBox.innerHTML = anHtml;
-      anBox.classList.add("show");
       bindTimelineChartGestures();
-    } else {
-      anBox.classList.remove("show");
     }
 
-    var html = "";
+    // ===== SUB-TAB 1: DANH SÁCH PHƯƠNG ÁN PARETO GỌN GÀNG =====
+    var html = '<div class="pareto-sec-lbl">So sánh ' + cachedPlans.length + ' phương án tối ưu</div>';
     cachedPlans.forEach(function(pl, pIdx){
       var sim = pl.sim;
       var isSel = pIdx === state.selectedPlanIdx;
       var routeStr = sim.legs.map(function(l, idx){
-        return "#" + (idx+1) + " " + esc(l.ship.name) + " (" + l.ship.vol + "m³, " + esc(shortPortName(l.port, l.ship)) + " • " + l.arriveStr + ")";
+        return "<strong>#" + (idx+1) + "</strong> " + esc(l.ship.name) + " <span style=\"color:var(--muted)\">(" + esc(shortPortName(l.port, l.ship)) + " • " + l.arriveStr + ")</span>";
       }).join(" → ");
 
+      var agStatCls = sim.againstKm <= 0.5 ? "good" : (sim.againstKm <= 4 ? "warn" : "bad");
       html += '<div class="pareto-card ' + (pl.best ? 'best ' : '') + (isSel ? 'selected' : '') + '">';
-      html += '<div class="pareto-head"><div style="font-weight:800">' + pl.title + '</div>';
-      html += isSel ? '<span class="badge badge-green">✓ Đang áp dụng</span>' : '<span class="badge">Top ' + (pIdx+1) + '</span>';
+      html += '<div class="pareto-head"><div style="font-weight:800;font-size:13px">' + pl.title + '</div>';
+      html += isSel ? '<span class="badge badge-green">✓ Đang chọn</span>' : '<span class="badge">Top ' + (pIdx+1) + '</span>';
       html += '</div>';
-      html += '<div style="font-size:13px;margin-bottom:8px;color:#e2e8f0">' + routeStr + '</div>';
-      html += '<div class="chip-wrap">';
-      html += '<span class="meta-pill">🕒 ' + (sim.effectiveDepStr || state.depTime) + ' → ' + (sim.returnLeg && sim.returnLeg.isStandby ? 'Đậu K16 ' : 'Về ') + sim.returnLeg.arriveStr + '</span>';
-      html += '<span class="meta-pill">🛣️ ' + sim.totalKm + ' km</span>';
-      html += '<span class="meta-pill">⛽ ' + sim.totalFuel + ' L</span>';
-      html += '<span class="meta-pill">⏱️ ' + fmtDur(sim.totalMin) + '</span>';
-      html += '<span class="meta-pill ' + (sim.againstKm <= 0.5 ? 'good' : (sim.againstKm <= 4 ? 'warn' : 'bad')) + '">🌊 ' + (sim.againstKm <= 0.5 ? '0km ngược' : ('Ngược ' + sim.againstKm + 'km')) + '</span>';
-      if(sim.lateCount > 0) html += '<span class="meta-pill bad">🚨 Trễ ' + sim.lateCount + ' tàu</span>';
-      else html += '<span class="meta-pill good">✅ Kịp đủ ' + sim.legs.length + ' tàu</span>';
-      if(sim.refillCount > 0) html += '<span class="meta-pill good">🚰 ' + (sim.waterSource === "well" ? ("Giếng " + (state.config.wellWaterHours||3) + "g") : ("Nước máy " + (state.config.tapWaterHours||5) + "g")) + '</span>';
-      if((sim.boostCount || 0) > 0) html += '<span class="meta-pill good">⚡ Cao ga (' + sim.boostCount + ')</span>';
-      if((sim.dateInversionCount || 0) > 0) html += '<span class="meta-pill warn">⚠️ Ngày sau trước</span>';
-      if(sim.totalWaitMin >= 15) html += '<span class="meta-pill warn">⚓ Chờ ' + fmtDur(sim.totalWaitMin) + '</span>';
+      html += '<div style="font-size:12.5px;color:#e2e8f0;line-height:1.45">' + routeStr + '</div>';
+
+      html += '<div class="pareto-stats">';
+      html += '<div class="ps-box"><span class="ps-l">Quãng đường</span><span class="ps-v">' + sim.totalKm + ' km</span></div>';
+      html += '<div class="ps-box"><span class="ps-l">Dầu DO</span><span class="ps-v">' + sim.totalFuel + ' L</span></div>';
+      html += '<div class="ps-box"><span class="ps-l">Thời gian</span><span class="ps-v">' + fmtDur(sim.totalMin) + '</span></div>';
+      html += '<div class="ps-box"><span class="ps-l">Ngược nước</span><span class="ps-v ' + agStatCls + '">' + (sim.againstKm <= 0.5 ? '0 km' : (sim.againstKm + ' km')) + '</span></div>';
       html += '</div>';
+
       html += '<div class="pareto-advice">💡 ' + esc(pl.advice) + '</div>';
       html += '<div class="pareto-actions">';
-      html += '<button type="button" class="btn ' + (isSel ? 'btn-green' : 'btn-primary') + ' btn-xs" data-action="apply-plan" data-idx="' + pIdx + '">' + (isSel ? '✅ Đang dùng' : '🤖 Áp dụng') + '</button>';
+      html += '<button type="button" class="btn ' + (isSel ? 'btn-green' : 'btn-primary') + ' btn-xs" data-action="apply-plan" data-idx="' + pIdx + '">' + (isSel ? '✅ Đang dùng' : '🤖 Chọn') + '</button>';
       html += '<button type="button" class="btn btn-ghost btn-xs" data-action="quote-plan" data-idx="' + pIdx + '">💰 Báo giá</button>';
-      html += '<button type="button" class="btn btn-ghost btn-xs" data-action="copy-plan" data-idx="' + pIdx + '">📋 Copy</button>';
+      html += '<button type="button" class="btn btn-ghost btn-xs" data-action="copy-plan" data-idx="' + pIdx + '">💬 Zalo</button>';
       html += '</div></div>';
     });
     pBox.innerHTML = html;
-
-    // Mục 4: Lộ trình chi tiết từng chặng (vận tốc, thời gian chạy, thời gian bơm, đậu chờ, kịp/trễ + chặng về bến)
-    var gtHtml = "";
-    selPlan.sim.legs.forEach(function(l, idx){
-      if(l.refillBefore){
-        var rf = l.refillBefore;
-        gtHtml += '<div class="gt-item refill-card">';
-        gtHtml += '<div class="gt-top"><span>🚰 Về Bến Đồng Nai Lấy Nước (Chuyến ' + rf.tripBefore + ' → ' + rf.tripAfter + ')</span><span style="color:#5eead4">' + fmtDur(rf.refillMin) + '</span></div>';
-        gtHtml += '<div class="gt-sub"><span>Từ ' + esc(shortPortName(rf.fromPort)) + ' → Bến ĐN</span><span>Về ' + rf.departStr + '→' + rf.arriveDockStr + ' • Xong nước <strong>' + rf.refillEndStr + '</strong></span></div>';
-        if(rf.waitMin >= 15) gtHtml += '<div class="gt-wait">⚓ ' + esc(rf.waitReason) + ' (' + rf.waitStartStr + ' → ' + rf.waitEndStr + ')</div>';
-        gtHtml += '<div class="gt-metrics">';
-        gtHtml += '<span class="gt-tag good">🚰 ' + esc(rf.waterLabel) + '</span>';
-        gtHtml += '<span class="gt-tag">🛣️ ' + rf.dist + ' km • ' + rf.avgSpeed + ' km/h (' + fmtDur(rf.runMin) + ') • ~' + rf.fuelRun + 'L</span>';
-        gtHtml += '<span class="gt-tag ' + (rf.floodStatus === "good" ? "good" : "warn") + '">🌊 ' + esc(rf.floodNote) + '</span>';
-        gtHtml += '</div></div>';
-      }
-      var tideCls = (l.dominantState === "fav" || l.dominantState === "strong_fav") ? "good" : ((l.dominantState === "against" || l.dominantState === "strong_against" || l.dominantState === "light_against") ? "warn" : "");
-      var stCls = l.statusType === "bad" ? "bad" : (l.statusType === "warn" || l.statusType === "wait" ? "warn" : "good");
-      gtHtml += '<div class="gt-item">';
-      gtHtml += '<div class="gt-top"><span>#' + (idx+1) + ' ' + esc(l.ship.name) + (l.ship.urgent ? ' 🚨' : '') + '</span><span style="color:var(--accent)">' + l.ship.vol + ' m³</span></div>';
-      gtHtml += '<div class="gt-sub"><span>📍 ' + esc(shortPortName(l.port, l.ship)) + '</span><span>Rời ' + l.departStr + ' → Cập <strong>' + l.arriveStr + '</strong> • Xong <strong>' + l.doneStr + '</strong></span></div>';
-      if(l.waitMin >= 15){
-        gtHtml += '<div class="gt-wait">⚓ ' + esc(l.waitReason) + ' (' + l.waitStartStr + ' → ' + l.waitEndStr + ')</div>';
-      }
-      if(l.isTwoTide && l.segA && l.segB){
-        if(l.midWait && l.midWait.waitMin >= 15){
-          gtHtml += '<div class="gt-abc">🧭 <strong>Đi 2 con nước (A→B→C):</strong> ' +
-            esc(l.segA.fromLabel) + ' (' + l.segA.departStr + ') → đậu <strong>' + esc(l.junctionName) + '</strong> (' + l.midWait.startStr + '→' + l.midWait.endStr + ', chờ ' + fmtDur(l.midWait.waitMin) + ') → ' + esc(l.segB.toLabel) + ' (cập ' + l.arriveStr + ')</div>';
-        } else if(l.againstSegOnly === "B" || l.againstSegOnly === "A"){
-          var aTag = l.againstSegOnly === "A" ? ("⚠️ ngược " + l.segA.againstDist + "km, " + l.segA.fuelPerKm.toFixed(2).replace(".",",") + "L/km") : ("✅ thuận " + l.segA.dist + "km, " + l.segA.fuelPerKm.toFixed(2).replace(".",",") + "L/km");
-          var bTag = l.againstSegOnly === "B" ? ("⚠️ ngược " + l.segB.againstDist + "km, " + l.segB.fuelPerKm.toFixed(2).replace(".",",") + "L/km") : ("✅ thuận " + l.segB.dist + "km, " + l.segB.fuelPerKm.toFixed(2).replace(".",",") + "L/km");
-          gtHtml += '<div class="gt-abc">🧭 <strong>Chia 2 đoạn qua ' + esc(l.junctionName.split("/")[0].trim()) + ':</strong> [A→B] ' + aTag + ' → [B→C] ' + bTag + '</div>';
-        }
-      }
-      if(l.boostUsed && l.boostReason){
-        gtHtml += '<div class="gt-boost">⚡ <strong>Cao ga đuổi con nước:</strong> ' + esc(l.boostReason) + '</div>';
-      }
-      if(l.tooEarlyRisk){
-        gtHtml += '<div class="gt-date-warn">⚠️ <strong>Rủi ro tàu chưa vào:</strong> Lịch cấp ngày ' + vnDateShort(l.ship.date) + ' nhưng cập từ ' + l.arriveStr + ' — nên xác nhận tàu đã cập cầu/phao.</div>';
-      }
-      if(l.forcedStrongAgainst){
-        gtHtml += '<div class="gt-strong">🚨 <strong>Tàu gấp xuyên ròng mạnh (' + l.strongAgainstDist + 'km):</strong> Kéo ~' + l.avgThrottle.toFixed(1).replace(".",",") + ' phần ga, tốc độ ' + l.speedPct + '% (' + l.avgSpeed + ' km/h), ăn dầu ~' + l.fuelPerKm.toFixed(2).replace(".",",") + ' L/km (×' + l.fuelMult.toFixed(1).replace(".",",") + ').</div>';
-      } else if(l.forcedAgainstUrgent){
-        gtHtml += '<div class="gt-urgent-run">🚨 <strong>Tàu lịch gấp / sắp rời:</strong> Bỏ qua đậu chờ, chạy ngược ' + l.againstDist + 'km (~' + l.avgThrottle.toFixed(1).replace(".",",") + ' ga, ×' + l.fuelMult.toFixed(1).replace(".",",") + ' dầu) để kịp giờ.</div>';
-      } else if(l.strongAgainstDist >= 0.8){
-        gtHtml += '<div class="gt-strong">⚓ <strong>Khuyến nghị neo đậu lại:</strong> Có ' + l.strongAgainstDist + 'km gặp ròng mạnh (≤ -' + (state.config.strongCurrentCmH||30) + ' cm/h) — chạy cố tốn ~' + l.fuelPerKm.toFixed(2).replace(".",",") + ' L/km.</div>';
-      }
-      gtHtml += '<div class="gt-metrics">';
-      if(l.dist > 0){
-        gtHtml += '<span class="gt-tag">🛣️ ' + l.dist + ' km • ' + l.avgSpeed + ' km/h (' + l.speedPct + '%) • ' + fmtDur(l.runMin) + '</span>';
-        gtHtml += '<span class="gt-tag ' + (l.fuelMult >= 2.0 ? 'bad' : (l.fuelMult >= 1.3 ? 'warn' : 'good')) + '">⛽ ~' + l.avgThrottle.toFixed(1).replace(".",",") + ' ga • ' + l.fuelPerKm.toFixed(2).replace(".",",") + ' L/km (×' + l.fuelMult.toFixed(1).replace(".",",") + ')</span>';
-      }
-      gtHtml += '<span class="gt-tag">💧 Bơm ' + fmtDur(l.pumpMin) + ' (+' + (l.dockMin + l.undockMin) + 'p dây)</span>';
-      gtHtml += '<span class="gt-tag ' + tideCls + '">🌊 ' + esc(l.tideLabel) + '</span>';
-      gtHtml += '<span class="gt-tag ' + stCls + '">' + esc(l.statusText) + '</span>';
-      gtHtml += '</div>';
-      if(l.ship.note) gtHtml += '<div class="gt-note">📝 ' + esc(l.ship.note) + '</div>';
-      gtHtml += '</div>';
-    });
-
-    var rl = selPlan.sim.returnLeg;
-    if(rl && !rl.skipped && rl.dist > 0){
-      var rCls = (rl.dominantState === "fav" || rl.dominantState === "strong_fav") ? "good" : ((rl.dominantState === "against" || rl.dominantState === "strong_against" || rl.dominantState === "light_against") ? "warn" : "");
-      var gTitle = rl.isStandby ? ('⚓ Về Cảng Rau Quả (K16) đậu chờ • Còn ' + rl.tankRemaining + ' m³') : '↩️ Quay về Bến nước Đồng Nai';
-      var gBadge = rl.isStandby ? ('Cập K16 ' + rl.arriveStr) : ('Về bến ' + rl.arriveStr);
-      var gDestShort = rl.isStandby ? 'Cảng Rau Quả (K16)' : 'Bến ĐN';
-      gtHtml += '<div class="gt-item return-leg">';
-      gtHtml += '<div class="gt-top"><span>' + gTitle + '</span><span style="color:var(--green)">' + gBadge + '</span></div>';
-      gtHtml += '<div class="gt-sub"><span>Từ ' + esc(shortPortName(rl.fromPort)) + ' → ' + gDestShort + '</span><span>Rời ' + rl.departStr + ' → Cập <strong>' + rl.arriveStr + '</strong></span></div>';
-      if(rl.waitMin >= 15){
-        gtHtml += '<div class="gt-wait">⚓ ' + esc(rl.waitReason) + ' (' + rl.waitStartStr + ' → ' + rl.waitEndStr + ')</div>';
-      }
-      if(rl.isTwoTide && rl.midWait && rl.midWait.waitMin >= 15){
-        gtHtml += '<div class="gt-abc">🧭 <strong>Về 2 con nước xuôi (A→B→C):</strong> Ra <strong>' + esc(rl.junctionName) + '</strong> (' + rl.segA.departStr + '→' + rl.segA.arriveStr + ') → đậu chờ ' + fmtDur(rl.midWait.waitMin) + ' (' + rl.midWait.startStr + '→' + rl.midWait.endStr + ') → theo ' + esc(rl.segB.needWaterName) + ' về ' + gDestShort + ' (' + rl.arriveStr + ')</div>';
-      }
-      gtHtml += '<div class="gt-metrics">';
-      gtHtml += '<span class="gt-tag">🛣️ ' + rl.dist + ' km • ' + rl.avgSpeed + ' km/h (' + fmtDur(rl.runMin) + ')</span>';
-      gtHtml += '<span class="gt-tag ' + rCls + '">🌊 ' + esc(rl.tideLabel) + '</span>';
-      gtHtml += '<span class="gt-tag ' + (rl.fuelMult >= 2.0 ? 'bad' : (rl.fuelMult >= 1.3 ? 'warn' : 'good')) + '">⛽ ~' + rl.avgThrottle.toFixed(1).replace(".",",") + ' ga • ' + rl.fuelPerKm.toFixed(2).replace(".",",") + ' L/km (~' + rl.fuelRun + ' L)</span>';
-      if(rl.isStandby) gtHtml += '<span class="gt-tag good">✅ 100% xuôi nước</span>';
-      gtHtml += '</div></div>';
-    } else if(rl && rl.isStandby && rl.atDestAlready){
-      gtHtml += '<div class="gt-item return-leg">';
-      gtHtml += '<div class="gt-top"><span>⚓ Đậu chờ tại Cảng Rau Quả (K16)</span><span style="color:var(--green)">Còn ' + rl.tankRemaining + ' m³</span></div>';
-      gtHtml += '<div class="gt-sub"><span>Đang ở ngay Cảng Rau Quả (K16)</span><span>Đậu chờ từ <strong>' + rl.arriveStr + '</strong> (0 km • 0 L)</span></div></div>';
-    }
-    gtBox.innerHTML = gtHtml;
   }
 
   function getZoneInfo(km){
@@ -5002,8 +4999,6 @@ textarea{min-height:92px;resize:vertical}
     var html = "";
     state.ships.forEach(function(s, idx){
       var port = getPort(s.portId, s.portRaw);
-      var zone = getZoneInfo(port.km);
-      var q = ensureShipQuote(s);
       var isWarn = s.portUnmatched || s.portId === "unknown";
       var isExp = state.expandedShipId === s.id;
       var tp = s.timePref || "";
@@ -5014,16 +5009,10 @@ textarea{min-height:92px;resize:vertical}
       html += '<span class="badge" style="flex-shrink:0">' + s.vol + ' m³</span>';
       html += '</div>';
 
-      html += '<div class="sc-meta">';
-      html += '<span class="sc-pill ' + (isWarn ? 'warn' : '') + '">📍 ' + esc(shortPortName(port, s)) + ' • ' + port.km + 'km</span>';
-      html += '<span class="sc-pill">' + zone.icon + ' ' + zone.label + '</span>';
-      html += '<span class="sc-pill">' + (q.hasPortFee ? '🏢 Phí cảng' : '⚓ Phao') + '</span>';
-      html += '<span class="sc-pill">🕒 ' + esc(timePrefShortLabel(tp, s.etd)) + ' • ' + vnDateShort(s.date || state.depDate) + '</span>';
+      html += '<div class="sc-clean-sub">';
+      html += '<span class="sc-clean-pos ' + (isWarn ? 'warn' : '') + '">📍 ' + esc(shortPortName(port, s)) + '</span>';
+      html += '<span class="sc-clean-date">📅 ' + vnDateShort(s.date || state.depDate) + '</span>';
       html += '</div>';
-
-      if(s.note && !isExp){
-        html += '<div class="sc-note">📝 ' + esc(s.note) + '</div>';
-      }
 
       html += '<div class="sc-actions">';
       html += '<button type="button" class="sc-btn ' + (isExp ? 'active-blue' : '') + '" data-action="toggle-expand-ship" data-idx="' + idx + '">' + (isExp ? '▲ Đóng' : '✏️ Sửa') + '</button>';
@@ -5956,29 +5945,16 @@ textarea{min-height:92px;resize:vertical}
       saveState(); renderAll(); showToast("🕒 Đã đặt giờ rời bến hiện tại: " + state.depTime + " (" + vnDateShort(state.depDate) + ")");
     }
     else if(act === "find-best-time") findOptimalDepartureTime();
-    else if(act === "ai-optimize") runAiOptimization();
-    else if(act === "ai-analyze-open"){
-      syncPendingInputIfNeeded();
-      if(!cachedPlans.length){
-        var actS = state.ships.filter(function(s){ return !s.done; });
-        if(!actS.length){ showToast("Chưa có tàu để phân tích"); return; }
-      }
-      state.showAnalysis = true;
-      renderAI();
-      var boxAn = document.getElementById("aiAnalysisBox");
-      if(boxAn && boxAn.scrollIntoView){
-        setTimeout(function(){ boxAn.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
-      }
+    else if(act === "ai-optimize"){
+      state.aiSubTab = "analysis";
+      runAiOptimization();
     }
-    else if(act === "ai-analyze"){
+    else if(act === "ai-subtab"){
+      var nextSub = actEl.getAttribute("data-sub") || "analysis";
       syncPendingInputIfNeeded();
-      if(!cachedPlans.length){ showToast("Chưa có tàu để phân tích"); return; }
-      state.showAnalysis = !state.showAnalysis;
-      renderAI();
-    }
-    else if(act === "ai-toggle-cfg"){
-      state.showAiConfig = !state.showAiConfig;
-      renderAI();
+      state.aiSubTab = nextSub;
+      syncAiSubTabsUI();
+      if(nextSub === "schedule") refreshTimelineTideChart();
     }
     else if(act === "ai-save-cfg"){
       state.config.aiGoal = document.getElementById("aiGoalSelect").value || "balanced";
@@ -5987,7 +5963,7 @@ textarea{min-height:92px;resize:vertical}
       state.config.aiSmartWait = !!document.getElementById("aiSmartWait").checked;
       var incRetEl2 = document.getElementById("aiIncludeReturn");
       state.config.aiIncludeReturn = incRetEl2 ? !!incRetEl2.checked : true;
-      state.showAiConfig = false;
+      state.aiSubTab = "analysis";
       lastParetoKey = "";
       saveState();
       runAiOptimization();

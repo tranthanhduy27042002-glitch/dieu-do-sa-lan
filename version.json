@@ -1,5 +1,5 @@
 {
-  "version": "5.3.0",
-  "build": 530,
-  "notes": "Khóa chuẩn 3 nguyên tắc điều độ thực chiến: (1) Đọc đúng ngày theo tiêu đề tin nhắn (Vụ 20/12 giữ đúng 20/12 kể cả khi ghi chú có chữ 'sáng mai/tối mai', không đẩy nhầm sang 21/12) và luôn cấp hết tàu ngày 20 trước tàu ngày 21; (2) Chỉ ưu tiên tuyệt đối cho tàu sắp rời, tàu hết nước hoặc có ETD gấp; (3) Nếu hôm nay có lịch cấp và vẫn còn con nước ròng thì bắt buộc đề xuất đi trong hôm nay, chỉ khi hôm nay đã hết nước ròng mới chuyển sang ngày mai."
+  "version": "5.4.0",
+  "build": 540,
+  "notes": "Tối ưu toàn diện giao diện chống rối mắt: (1) Chia mục 3 thành 3 tab nhỏ độc lập ngay trong tab AI (🧠 Phân tích | 📅 Lịch trình | ⚙️ Cấu hình) chuyển mượt không chèn hàng; (2) Thiết kế lại phần Phân tích gọn bằng lưới KPI 4 ô + danh sách thứ tự tàu 1 dòng/tàu; (3) Loại bỏ hoàn toàn Mục 4 (Lộ trình từng chặng & Lệnh Zalo) và nút Phân tích triều; (4) Tinh gọn danh sách Lịch Cấp chỉ còn 4 thông tin cốt lõi: Tên tàu + Vị trí + Số lượng + Ngày cấp."
 }
