@@ -1,5 +1,5 @@
 {
-  "version": "5.6.0",
-  "build": 560,
-  "notes": "Tối ưu hiển thị phương án & Lịch Cấp: (1) Rút ngắn tên cảng gọn gàng cho toàn bộ 62 điểm (VD: Cảng Phú Hữu, Cảng Cát Lái, Cảng SG Hiệp Phước...); (2) Hiển thị lộ trình các phương án theo từng dòng #1, #2, #3, #4...; (3) Đổi mốc qua ngày từ (+1n) sang ngày tháng thực tế như 00:39 (21/12); (4) Tab Lịch Cấp tự động sắp xếp theo thứ tự đi cấp với bố cục 4 dòng rõ ràng (Tên tàu / Khối lượng / Vị trí / Ngày cấp) và không dùng icon."
+  "version": "5.6.1",
+  "build": 561,
+  "notes": "Tối ưu mượt 60fps vuốt/chạm trên cả 2 biểu đồ thủy triều (di chuyển đường soi SVG trực tiếp không dựng lại DOM, hỗ trợ vuốt soi mượt từng phút, khóa trục ngang chống giật cuộn trang & trượt quán tính khi phóng to); mở rộng thanh soi chi tiết dưới biểu đồ Lịch trình xuống nhiều dòng hiển thị đầy đủ giờ, mực nước, tốc độ dòng, chặng đi từ đâu đến đâu, km, vận tốc, dầu DO và ghi chú không bị cắt chữ."
 }

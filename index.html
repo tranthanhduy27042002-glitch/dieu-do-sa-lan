@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AI Điều Độ & Báo Giá Sà Lan v5.6.0</title>
+<title>AI Điều Độ & Báo Giá Sà Lan v5.6.1</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
@@ -486,10 +486,32 @@ textarea{min-height:92px;resize:vertical}
 .tl-lg-it{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
 .tl-lg-dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
 .tl-inspect-bar{
-  color:#e2e8f0;font-size:10.5px;font-weight:600;
-  display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;
+  color:#e2e8f0;font-size:11.5px;line-height:1.45;
+  display:flex;flex-direction:column;gap:3px;width:100%;
+  background:#081224;border:1px solid rgba(56,189,248,.34);
+  border-radius:8px;padding:7px 8px;
 }
-.tl-inspect-bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-ins-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%;
+}
+.tl-ins-meta{
+  font-weight:800;color:#f8fafc;white-space:normal;overflow-wrap:anywhere;word-break:break-word;
+  flex:1 1 auto;min-width:0;
+}
+.tl-ins-act{
+  font-weight:700;color:#bae6fd;white-space:normal;overflow-wrap:anywhere;word-break:break-word;
+}
+.tl-ins-sub{
+  font-size:11px;color:#94a3b8;white-space:normal;overflow-wrap:anywhere;word-break:break-word;
+}
+.tl-chart-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  margin-top:5px;font-size:10.5px;color:var(--muted);line-height:1.38;min-height:16px;
+}
+.tide-chart-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  padding:5px 3px 0;font-size:11px;color:var(--muted);min-height:20px;line-height:1.4;
+}
 
 
 .tl-step.refill .tl-dot{background:#14b8a6;box-shadow:0 0 0 2px rgba(20,184,166,.35)}
@@ -791,7 +813,7 @@ textarea{min-height:92px;resize:vertical}
 <body>
 
 <header class="app-header">
-  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.6.0</span></div>
+  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.6.1</span></div>
   <div class="header-pills">
     <div id="liveClock" class="clock-pill">--/-- • --:--</div>
     <div id="tideSyncBadge" class="status-pill">• v7.1.2</div>
@@ -867,7 +889,7 @@ textarea{min-height:92px;resize:vertical}
     <div class="card" id="aiDispatchCard">
       <div class="card-head">
         <span class="card-title">3. AI Điều độ tối ưu</span>
-        <span class="badge badge-purple">AI v5.6.0</span>
+        <span class="badge badge-purple">AI v5.6.1</span>
       </div>
       <div class="ai-subtabs" role="tablist">
         <button type="button" class="ai-subtab-btn active" data-action="ai-subtab" data-sub="analysis">🧠 Phân tích</button>
@@ -1123,10 +1145,10 @@ textarea{min-height:92px;resize:vertical}
       <button type="button" class="acc-head" data-action="toggle-acc" data-acc="ota">
         <div class="acc-title-wrap">
           <span class="acc-title">☁️ GitHub Thủy Triều & OTA</span>
-          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.6.0</span>
+          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.6.1</span>
         </div>
         <div class="acc-right">
-          <span class="badge badge-green">v5.6.0</span>
+          <span class="badge badge-green">v5.6.1</span>
           <span class="acc-arrow">▾</span>
         </div>
       </button>
@@ -1177,8 +1199,8 @@ textarea{min-height:92px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "5.6.0";
-  var APP_BUILD = 560;
+  var APP_VERSION = "5.6.1";
+  var APP_BUILD = 561;
   var STORAGE_KEY = "barge_ai_v380_state";
   var TIDE_CACHE_KEY = "barge_ai_v380_tide_cache";
 
@@ -4361,7 +4383,9 @@ textarea{min-height:92px;resize:vertical}
     box.innerHTML = html;
   }
 
-  /* ===== BIỂU ĐỒ THỦY TRIỀU 24H THU PHÓNG & ĐÁNH DẤU CHẠY / DỪNG ===== */
+  /* ===== BIỂU ĐỒ THỦY TRIỀU 24H THU PHÓNG & ĐÁNH DẤU CHẠY / DỪNG (60FPS MƯỢT MÀ) ===== */
+  var tlChartMeta = null;
+
   function extractTimelineSegments(sim){
     var segs = [];
     var markers = [];
@@ -4374,56 +4398,126 @@ textarea{min-height:92px;resize:vertical}
       if(l.refillBefore){
         var rf = l.refillBefore;
         if(rf.waitMin >= 15){
-          segs.push({ s: rf.waitStartMin, e: rf.departMin, type: "wait", label: "⚓ Chờ nước về bến lấy nước (" + fmtDur(rf.waitMin) + ")" });
+          segs.push({
+            s: rf.waitStartMin, e: rf.departMin, type: "wait",
+            label: "⚓ Chờ con nước về Bến Đồng Nai lấy nước",
+            detail: rf.waitStartStr + " → " + rf.waitEndStr + " (chờ " + fmtDur(rf.waitMin) + ")",
+            sub: rf.waitReason || ""
+          });
         }
         var rfRunType = (rf.dominantState === "against" || rf.dominantState === "strong_against") ? "run_against" : "run_fav";
-        segs.push({ s: rf.departMin, e: rf.arriveDockMin, type: rfRunType, label: "↩️ Về Bến ĐN lấy nước (" + rf.avgSpeed + "km/h)" });
-        segs.push({ s: rf.arriveDockMin, e: rf.refillEndMin, type: "refill", label: "🚰 " + rf.waterLabel });
+        segs.push({
+          s: rf.departMin, e: rf.arriveDockMin, type: rfRunType,
+          label: "↩️ Về Bến Đồng Nai lấy nước (Chuyến " + rf.tripAfter + ")",
+          detail: rf.departStr + " → " + rf.arriveDockStr + " (" + fmtDur(rf.runMin) + ") • " + rf.dist + " km • " + rf.avgSpeed + " km/h • Dầu ~" + rf.fuelRun + "L",
+          sub: "🌊 " + (rf.floodNote || rf.tideLabel || "")
+        });
+        segs.push({
+          s: rf.arriveDockMin, e: rf.refillEndMin, type: "refill",
+          label: "🚰 Lấy nước tại Bến Đồng Nai: " + rf.waterLabel,
+          detail: rf.arriveDockStr + " → " + rf.refillEndStr + " (" + fmtDur(rf.refillMin) + ") • Bơm đầy " + rf.refillToVol + " m³ cho Chuyến " + rf.tripAfter,
+          sub: rf.isEarlyRefill ? "Tranh thủ về sớm đón con nước lớn rồi quay ra bơm tiếp" : "Nạp đầy hầm rồi xuất phát Chuyến " + rf.tripAfter
+        });
         markers.push({ m: Math.round((rf.arriveDockMin + rf.refillEndMin) / 2), kind: "refill", label: "🚰", color: "#14b8a6" });
       }
       if(l.waitMin >= 15){
         var wStart = l.departMin - l.waitMin;
-        segs.push({ s: wStart, e: l.departMin, type: "wait", label: "⚓ Đậu chờ điểm A (" + shortPortName(l.fromPort) + ")" });
+        segs.push({
+          s: wStart, e: l.departMin, type: "wait",
+          label: "⚓ Đậu chờ con nước tại " + shortPortName(l.fromPort),
+          detail: l.waitStartStr + " → " + l.waitEndStr + " (dừng " + fmtDur(l.waitMin) + ") • Tiếp theo: #" + (idx+1) + " " + l.ship.name,
+          sub: l.waitReason || ""
+        });
         markers.push({ m: Math.round((wStart + l.departMin) / 2), kind: "wait", label: "⚓", color: "#f59e0b" });
       }
       if(l.dist > 0){
         if(l.isTwoTide && l.segA && l.segB){
           var aType = (l.segA.dominantState === "against" || l.segA.dominantState === "strong_against" || l.segA.dominantState === "light_against") ? "run_against" : "run_fav";
-          segs.push({ s: l.segA.departMin, e: l.segA.arriveMin, type: aType, label: "🚢 [A→B] " + l.segA.fromLabel + " → " + l.segA.toLabel + " (" + l.segA.avgSpeed + "km/h)" });
+          segs.push({
+            s: l.segA.departMin, e: l.segA.arriveMin, type: aType,
+            label: "🚢 [A→B] " + l.segA.fromLabel + " → " + l.segA.toLabel + " (đi #" + (idx+1) + " " + l.ship.name + ")",
+            detail: l.segA.departStr + " → " + l.segA.arriveStr + " (" + fmtDur(l.segA.runMin) + ") • " + l.segA.dist + " km • " + l.segA.avgSpeed + " km/h • Dầu ~" + l.segA.fuelRun.toFixed(1) + "L",
+            sub: "🌊 " + l.segA.tideLabel
+          });
           if(l.midWait && l.midWait.waitMin >= 15){
-            segs.push({ s: l.midWait.startMin, e: l.midWait.endMin, type: "wait", label: "⚓ Đậu chờ " + l.junctionName.split("/")[0].trim() + " (" + fmtDur(l.midWait.waitMin) + ")" });
+            segs.push({
+              s: l.midWait.startMin, e: l.midWait.endMin, type: "wait",
+              label: "⚓ Đậu chờ đổi nước tại " + l.junctionName,
+              detail: l.midWait.startStr + " → " + l.midWait.endStr + " (chờ " + fmtDur(l.midWait.waitMin) + ") • Đợi " + l.segB.needWaterName + " vào " + shortPortName(l.port, l.ship),
+              sub: l.midWait.reason || ""
+            });
             markers.push({ m: Math.round((l.midWait.startMin + l.midWait.endMin) / 2), kind: "wait", label: "⚓", color: "#f59e0b" });
           }
           var bType = (l.segB.dominantState === "against" || l.segB.dominantState === "strong_against" || l.segB.dominantState === "light_against") ? "run_against" : "run_fav";
-          segs.push({ s: l.segB.departMin, e: l.segB.arriveMin, type: bType, label: "🚢 [B→C] " + l.segB.fromLabel + " → " + l.segB.toLabel + " (" + l.segB.avgSpeed + "km/h)" });
+          segs.push({
+            s: l.segB.departMin, e: l.segB.arriveMin, type: bType,
+            label: "🚢 [B→C] " + l.segB.fromLabel + " → " + l.segB.toLabel + " (#" + (idx+1) + " " + l.ship.name + ")",
+            detail: l.segB.departStr + " → " + l.segB.arriveStr + " (" + fmtDur(l.segB.runMin) + ") • " + l.segB.dist + " km • " + l.segB.avgSpeed + " km/h • Dầu ~" + l.segB.fuelRun.toFixed(1) + "L",
+            sub: "🌊 " + l.segB.tideLabel
+          });
         } else {
           var rType = (l.dominantState === "against" || l.dominantState === "strong_against" || l.dominantState === "light_against") ? "run_against" : "run_fav";
-          segs.push({ s: l.departMin, e: l.arriveMin, type: rType, label: "🚢 Chạy → " + shortPortName(l.port, l.ship) + " (" + l.avgSpeed + "km/h)" });
+          segs.push({
+            s: l.departMin, e: l.arriveMin, type: rType,
+            label: "🚢 Chạy " + shortPortName(l.fromPort) + " → " + shortPortName(l.port, l.ship) + " (#" + (idx+1) + " " + l.ship.name + ")",
+            detail: l.departStr + " → " + l.arriveStr + " (" + fmtDur(l.runMin) + ") • " + l.dist + " km • " + l.avgSpeed + " km/h • Dầu ~" + l.fuelRun + "L",
+            sub: "🌊 " + l.tideLabel
+          });
         }
       }
-      segs.push({ s: l.arriveMin, e: l.doneMin, type: "work", label: "💧 Bơm #" + (idx+1) + " " + l.ship.name + " (" + l.ship.vol + "m³)" });
+      segs.push({
+        s: l.arriveMin, e: l.doneMin, type: "work",
+        label: "💧 Cập & bơm #" + (idx+1) + " " + l.ship.name + " • " + shortPortName(l.port, l.ship),
+        detail: "Cập " + l.arriveStr + " → Xong " + l.doneStr + " • Bơm " + l.ship.vol + " m³ (" + fmtDur(l.pumpMin) + " + cột/tháo dây " + (l.dockMin + l.undockMin) + "p)",
+        sub: l.ship.note ? ("📝 " + l.ship.note) : ("Còn lại trong hầm sau bơm: " + l.tankAfter + " m³")
+      });
       markers.push({ m: l.arriveMin, kind: "ship", label: "#" + (idx+1), color: "#a855f7" });
     });
 
     var rl = sim.returnLeg;
-    var rlDestShort = (rl && rl.isStandby) ? "K16 đậu chờ" : "Bến ĐN";
+    var rlDestShort = (rl && rl.isStandby) ? "Cảng Rau Quả (K16)" : "Bến Đồng Nai";
     if(rl && !rl.skipped && rl.dist > 0){
       if(rl.waitMin >= 15){
-        segs.push({ s: rl.waitStartMin, e: rl.departMin, type: "wait", label: "⚓ Đậu chờ con nước xuôi về " + rlDestShort + " (" + fmtDur(rl.waitMin) + ")" });
+        segs.push({
+          s: rl.waitStartMin, e: rl.departMin, type: "wait",
+          label: "⚓ Đậu chờ con nước xuôi về " + rlDestShort,
+          detail: rl.waitStartStr + " → " + rl.waitEndStr + " (dừng " + fmtDur(rl.waitMin) + ")",
+          sub: rl.waitReason || ""
+        });
         markers.push({ m: Math.round((rl.waitStartMin + rl.departMin) / 2), kind: "wait", label: "⚓", color: "#f59e0b" });
       }
       if(rl.isTwoTide && rl.segA && rl.segB){
         var raType = (rl.segA.dominantState === "against" || rl.segA.dominantState === "strong_against" || rl.segA.dominantState === "light_against") ? "run_against" : "run_fav";
-        segs.push({ s: rl.segA.departMin, e: rl.segA.arriveMin, type: raType, label: "↩️ [A→B] Ra " + rl.segA.toLabel + " (" + rl.segA.avgSpeed + "km/h)" });
+        segs.push({
+          s: rl.segA.departMin, e: rl.segA.arriveMin, type: raType,
+          label: "↩️ [A→B] " + rl.segA.fromLabel + " → " + rl.segA.toLabel + " (về " + rlDestShort + ")",
+          detail: rl.segA.departStr + " → " + rl.segA.arriveStr + " (" + fmtDur(rl.segA.runMin) + ") • " + rl.segA.dist + " km • " + rl.segA.avgSpeed + " km/h • Dầu ~" + rl.segA.fuelRun.toFixed(1) + "L",
+          sub: "🌊 " + rl.segA.tideLabel
+        });
         if(rl.midWait && rl.midWait.waitMin >= 15){
-          segs.push({ s: rl.midWait.startMin, e: rl.midWait.endMin, type: "wait", label: "⚓ Đậu chờ " + rl.junctionName.split("/")[0].trim() + " (" + fmtDur(rl.midWait.waitMin) + ")" });
+          segs.push({
+            s: rl.midWait.startMin, e: rl.midWait.endMin, type: "wait",
+            label: "⚓ Đậu chờ đổi nước tại " + rl.junctionName,
+            detail: rl.midWait.startStr + " → " + rl.midWait.endStr + " (chờ " + fmtDur(rl.midWait.waitMin) + ") • Đợi " + rl.segB.needWaterName + " về " + rlDestShort,
+            sub: rl.midWait.reason || ""
+          });
           markers.push({ m: Math.round((rl.midWait.startMin + rl.midWait.endMin) / 2), kind: "wait", label: "⚓", color: "#f59e0b" });
         }
         var rbType = (rl.segB.dominantState === "against" || rl.segB.dominantState === "strong_against" || rl.segB.dominantState === "light_against") ? "run_against" : "run_fav";
-        segs.push({ s: rl.segB.departMin, e: rl.segB.arriveMin, type: rbType, label: (rl.isStandby ? "⚓ [B→C] Xuôi về K16 (" : "↩️ [B→C] Về Bến ĐN (") + rl.segB.avgSpeed + "km/h)" });
+        segs.push({
+          s: rl.segB.departMin, e: rl.segB.arriveMin, type: rbType,
+          label: (rl.isStandby ? "⚓ [B→C] Xuôi nước về " : "↩️ [B→C] Quay về ") + rlDestShort,
+          detail: rl.segB.departStr + " → " + rl.segB.arriveStr + " (" + fmtDur(rl.segB.runMin) + ") • " + rl.segB.dist + " km • " + rl.segB.avgSpeed + " km/h • Dầu ~" + rl.segB.fuelRun.toFixed(1) + "L",
+          sub: "🌊 " + rl.segB.tideLabel
+        });
       } else {
         var rRetType = (rl.dominantState === "against" || rl.dominantState === "strong_against" || rl.dominantState === "light_against") ? "run_against" : "run_fav";
-        segs.push({ s: rl.departMin, e: rl.arriveMin, type: rRetType, label: (rl.isStandby ? "⚓ Xuôi nước về K16 đậu chờ (" : "↩️ Quay về Bến ĐN (") + rl.avgSpeed + "km/h)" });
+        segs.push({
+          s: rl.departMin, e: rl.arriveMin, type: rRetType,
+          label: (rl.isStandby ? "⚓ Xuôi nước về " + rlDestShort + " đậu chờ (còn " + rl.tankRemaining + " m³)" : "↩️ Quay về " + rlDestShort),
+          detail: rl.departStr + " → " + rl.arriveStr + " (" + fmtDur(rl.runMin) + ") • " + rl.dist + " km • " + rl.avgSpeed + " km/h • Dầu ~" + rl.fuelRun + "L",
+          sub: "🌊 " + rl.tideLabel
+        });
       }
     }
 
@@ -4440,11 +4534,57 @@ textarea{min-height:92px;resize:vertical}
     return "#38bdf8";
   }
 
-  function findActivityAtMin(segs, m){
+  function findActivitySegAtMin(segs, m, sim){
     for(var i = 0; i < segs.length; i++){
-      if(m >= segs[i].s && m <= segs[i].e) return segs[i].label;
+      if(m >= segs[i].s && m <= segs[i].e) return segs[i];
     }
-    return "Chưa xuất phát / Đã về bến";
+    if(sim){
+      var effDep = (typeof sim.effectiveDepMin === "number") ? sim.effectiveDepMin : sim.depMin;
+      if(m < effDep){
+        return {
+          label: "🕒 Chưa xuất phát — Đang chờ rời Bến Đồng Nai",
+          detail: "Dự kiến xuất phát lúc " + (sim.effectiveDepStr || state.depTime) + " (còn " + fmtDur(effDep - m) + ")",
+          sub: ""
+        };
+      }
+      var rl = sim.returnLeg;
+      return {
+        label: (rl && rl.isStandby) ? "⚓ Đã hoàn thành — Đậu chờ tại Cảng Rau Quả (K16)" : "🏁 Đã hoàn thành chuyến — Về đến Bến Đồng Nai",
+        detail: "Hoàn thành lúc " + (rl ? rl.arriveStr : fmtClock(sim.endMin)) + " • Tổng " + sim.totalKm + " km • Dầu " + sim.totalFuel + "L",
+        sub: ""
+      };
+    }
+    return { label: "Chưa xuất phát / Đã về bến", detail: "", sub: "" };
+  }
+
+  function buildTlFootHtml(sim, segs, depDate){
+    if(tlChartView.inspectMin !== null){
+      var im = Math.round(tlChartView.inspectMin);
+      var iH = getTideLevel(depDate, im, "dongnai");
+      var iR = getTideRateCmH(depDate, im, "dongnai");
+      var rateTxt = iR >= 6 ? ("Lớn +" + iR + " cm/h") : (iR <= -6 ? ("Ròng " + iR + " cm/h") : ("Đứng " + (iR >= 0 ? "+" : "") + iR + " cm/h"));
+      var seg = findActivitySegAtMin(segs, im, sim);
+      var out = '<div class="tl-inspect-bar">';
+      out += '<div class="tl-ins-head">';
+      out += '<div class="tl-ins-meta">🕒 ' + fmtClock(im, depDate) + ' • Mực nước ' + iH.toFixed(2).replace(".",",") + 'm (' + rateTxt + ')</div>';
+      out += '<button type="button" class="tl-zbtn" style="padding:2px 7px;font-size:10.5px;flex-shrink:0" data-action="tl-chart-clear-inspect">✕</button>';
+      out += '</div>';
+      out += '<div class="tl-ins-act">' + esc(seg.label) + '</div>';
+      if(seg.detail) out += '<div class="tl-ins-sub">' + esc(seg.detail) + '</div>';
+      if(seg.sub) out += '<div class="tl-ins-sub">' + esc(seg.sub) + '</div>';
+      out += '</div>';
+      return out;
+    }
+    var hasAgainst = sim.againstKm > 0.5;
+    var hasWait = sim.totalWaitMin >= 15;
+    return '<div class="tl-legend">' +
+      '<span class="tl-lg-it"><i class="tl-lg-dot" style="background:#38bdf8"></i>Chạy</span>' +
+      (hasAgainst ? '<span class="tl-lg-it"><i class="tl-lg-dot" style="background:#ef4444"></i>Ngược</span>' : '') +
+      (hasWait ? '<span class="tl-lg-it"><i class="tl-lg-dot" style="background:#f59e0b"></i>Chờ</span>' : '') +
+      (sim.refillCount > 0 ? '<span class="tl-lg-it"><i class="tl-lg-dot" style="background:#14b8a6"></i>Lấy nước</span>' : '') +
+      '<span class="tl-lg-it"><i class="tl-lg-dot" style="background:#a855f7"></i>Bơm</span>' +
+      '</div>' +
+      '<span style="white-space:nowrap;flex-shrink:0">' + (tlChartView.zoom > 1.02 ? '↔ Kéo ngang • Chạm soi' : '👆 Vuốt soi • 🤏 Phóng to') + '</span>';
   }
 
   function clampTlChartView(maxDomain){
@@ -4493,6 +4633,13 @@ textarea{min-height:92px;resize:vertical}
 
     function xOf(m){ return padL + ((m - winStart) / winSpan) * plotW; }
     function yOf(h){ return plotBot - ((h - padMin) / spanH) * plotH; }
+
+    tlChartMeta = {
+      depDate: depDate, winStart: winStart, winSpan: winSpan, winEnd: winEnd,
+      padMin: padMin, spanH: spanH, padL: padL, padR: padR, plotW: plotW,
+      plotTop: plotTop, plotBot: plotBot, plotH: plotH, trackY: trackY, trackH: trackH,
+      segs: segs, sim: sim
+    };
 
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="width:100%;height:106px;display:block">';
 
@@ -4601,49 +4748,26 @@ textarea{min-height:92px;resize:vertical}
       }
     });
 
-    // 8. Đường soi chi tiết khi chạm vào biểu đồ
-    if(tlChartView.inspectMin !== null && tlChartView.inspectMin >= winStart && tlChartView.inspectMin <= winEnd){
-      var ix = xOf(tlChartView.inspectMin);
-      var ih = getTideLevelRaw(depDate, tlChartView.inspectMin, "dongnai");
-      var iy = yOf(ih);
-      svg += '<line x1="' + ix.toFixed(1) + '" y1="' + plotTop + '" x2="' + ix.toFixed(1) + '" y2="' + (trackY + trackH) + '" stroke="#f8fafc" stroke-width="1" stroke-dasharray="2 2"/>';
-      svg += '<circle cx="' + ix.toFixed(1) + '" cy="' + iy.toFixed(1) + '" r="3.6" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5"/>';
-    }
+    // 8. Lớp overlay đường soi cố định (cập nhật trực tiếp 60fps bằng setAttribute không cần dựng lại SVG!)
+    var showIns = (tlChartView.inspectMin !== null && tlChartView.inspectMin >= winStart && tlChartView.inspectMin <= winEnd);
+    var ix0 = showIns ? xOf(tlChartView.inspectMin) : padL;
+    var iy0 = showIns ? yOf(getTideLevelRaw(depDate, tlChartView.inspectMin, "dongnai")) : plotBot;
+    svg += '<g id="tlInsGroup" visibility="' + (showIns ? 'visible' : 'hidden') + '">';
+    svg += '<line id="tlInsLine" x1="' + ix0.toFixed(1) + '" y1="' + plotTop + '" x2="' + ix0.toFixed(1) + '" y2="' + (trackY + trackH) + '" stroke="#f8fafc" stroke-width="1.2" stroke-dasharray="2.5 2"/>';
+    svg += '<circle id="tlInsDot" cx="' + ix0.toFixed(1) + '" cy="' + iy0.toFixed(1) + '" r="3.8" fill="#f8fafc" stroke="#0284c7" stroke-width="1.6"/>';
+    svg += '</g>';
 
     svg += '</svg>';
 
     var retStr = sim.returnLeg ? sim.returnLeg.arriveStr : fmtClock(sim.endMin);
     var zLabel = tlChartView.zoom <= 1.02 ? "24h" : (tlChartView.zoom.toFixed(1).replace(/\.0$/,"") + "x");
 
-    var footHtml = "";
-    if(tlChartView.inspectMin !== null){
-      var im = Math.round(tlChartView.inspectMin);
-      var iH = getTideLevel(depDate, im, "dongnai");
-      var iR = getTideRateCmH(depDate, im, "dongnai");
-      var iAct = findActivityAtMin(segs, im);
-      footHtml = '<div class="tl-inspect-bar">' +
-        '<span>🕒 <strong>' + fmtClock(im) + '</strong> • ' + iH.toFixed(2).replace(".",",") + 'm (' + (iR >= 0 ? "+" : "") + iR + 'cm/h) • ' + esc(iAct) + '</span>' +
-        '<button type="button" class="tl-zbtn" style="padding:1px 5px;font-size:9.5px" data-action="tl-chart-clear-inspect">✕</button>' +
-        '</div>';
-    } else {
-      var hasAgainst = sim.againstKm > 0.5;
-      var hasWait = sim.totalWaitMin >= 15;
-      footHtml = '<div class="tl-legend">' +
-        '<span class="tl-lg-it"><i class="tl-lg-dot" style="background:#38bdf8"></i>Chạy</span>' +
-        (hasAgainst ? '<span class="tl-lg-it"><i class="tl-lg-dot" style="background:#ef4444"></i>Ngược</span>' : '') +
-        (hasWait ? '<span class="tl-lg-it"><i class="tl-lg-dot" style="background:#f59e0b"></i>Chờ</span>' : '') +
-        (sim.refillCount > 0 ? '<span class="tl-lg-it"><i class="tl-lg-dot" style="background:#14b8a6"></i>Lấy nước</span>' : '') +
-        '<span class="tl-lg-it"><i class="tl-lg-dot" style="background:#a855f7"></i>Bơm</span>' +
-        '</div>' +
-        '<span style="white-space:nowrap;flex-shrink:0">' + (tlChartView.zoom > 1.02 ? '↔ Kéo ngang' : '🤏 Thu phóng') + '</span>';
-    }
-
     return {
-      titleText: '🌊 Triều ĐN ' + vnDateShort(depDate) + ' • 🕒 ' + (sim.effectiveDepStr || state.depTime) + ' → ' + (sim.returnLeg && sim.returnLeg.isStandby ? '⚓ K16 ' : '🏁 ') + retStr,
+      titleText: '🌊 Triều ĐN ' + vnDateShort(depDate) + ' • ' + (sim.effectiveDepStr || state.depTime).replace(/ \(\d{2}\/\d{2}\)/,"") + ' → ' + retStr.replace(/ \(\d{2}\/\d{2}\)/,""),
       zLabel: zLabel,
       isZoomed: tlChartView.zoom > 1.02,
       svg: svg,
-      footHtml: footHtml
+      footHtml: buildTlFootHtml(sim, segs, depDate)
     };
   }
 
@@ -4662,6 +4786,40 @@ textarea{min-height:92px;resize:vertical}
       '<div class="tl-chart-viewport' + (p.isZoomed ? ' zoomed' : '') + '" id="tlChartViewport">' + p.svg + '</div>' +
       '<div class="tl-chart-foot" id="tlChartFoot">' + p.footHtml + '</div>' +
     '</div>';
+  }
+
+  var tlInspectRaf = false;
+  function updateTlInspectOverlayOnly(){
+    var m = tlChartMeta;
+    if(!m){ refreshTimelineTideChart(); return; }
+    var grp = document.getElementById("tlInsGroup");
+    var ln = document.getElementById("tlInsLine");
+    var dot = document.getElementById("tlInsDot");
+    var ft = document.getElementById("tlChartFoot");
+    if(!grp || !ln || !dot){ refreshTimelineTideChart(); return; }
+
+    var im = tlChartView.inspectMin;
+    if(im !== null && im >= m.winStart && im <= m.winEnd){
+      var ix = (m.padL + ((im - m.winStart) / m.winSpan) * m.plotW).toFixed(1);
+      var ih = getTideLevelRaw(m.depDate, im, "dongnai");
+      var iy = (m.plotBot - ((ih - m.padMin) / m.spanH) * m.plotH).toFixed(1);
+      ln.setAttribute("x1", ix);
+      ln.setAttribute("x2", ix);
+      dot.setAttribute("cx", ix);
+      dot.setAttribute("cy", iy);
+      grp.setAttribute("visibility", "visible");
+    } else {
+      grp.setAttribute("visibility", "hidden");
+    }
+    if(ft) ft.innerHTML = buildTlFootHtml(m.sim, m.segs, m.depDate);
+  }
+
+  function scheduleTlInspectUpdate(){
+    if(tlInspectRaf) return;
+    tlInspectRaf = true;
+    var run = function(){ tlInspectRaf = false; updateTlInspectOverlayOnly(); };
+    if(typeof requestAnimationFrame === "function") requestAnimationFrame(run);
+    else run();
   }
 
   var tlRafPending = false;
@@ -4713,10 +4871,16 @@ textarea{min-height:92px;resize:vertical}
     vp._bound = true;
 
     var mode = null;
+    var lockAxis = null;
     var startX = 0, startY = 0, startMin0 = 0;
+    var lastX = 0, lastT = 0, velMinPerMs = 0, inertiaId = 0;
     var pinchDist0 = 0, pinchZoom0 = 1, pinchMidMin = 720, pinchMidRatio = 0.5;
     var moved = false;
     var lastTapTime = 0;
+
+    function stopInertia(){
+      if(inertiaId){ cancelAnimationFrame(inertiaId); inertiaId = 0; }
+    }
 
     function clientXToRatio(cx){
       var rect = vp.getBoundingClientRect();
@@ -4729,12 +4893,18 @@ textarea{min-height:92px;resize:vertical}
     function inspectAtClientX(cx){
       var r = clientXToRatio(cx);
       var span = 1440 / (tlChartView.zoom || 1);
-      tlChartView.inspectMin = Math.max(0, Math.min(tlChartView.maxDomain, Math.round(tlChartView.startMin + r * span)));
-      refreshTimelineTideChart();
+      var nextM = Math.max(0, Math.min(tlChartView.maxDomain, Math.round(tlChartView.startMin + r * span)));
+      if(nextM !== tlChartView.inspectMin){
+        tlChartView.inspectMin = nextM;
+        scheduleTlInspectUpdate();
+      }
     }
 
     vp.addEventListener("touchstart", function(e){
+      stopInertia();
       moved = false;
+      lockAxis = null;
+      velMinPerMs = 0;
       if(e.touches.length === 2){
         mode = "pinch";
         var t0 = e.touches[0], t1 = e.touches[1];
@@ -4743,9 +4913,10 @@ textarea{min-height:92px;resize:vertical}
         pinchMidRatio = clientXToRatio((t0.clientX + t1.clientX) / 2);
         pinchMidMin = tlChartView.startMin + pinchMidRatio * (1440 / pinchZoom0);
       } else if(e.touches.length === 1){
-        mode = "pan";
-        startX = e.touches[0].clientX;
+        mode = (tlChartView.zoom > 1.02) ? "pan" : "scrub";
+        startX = lastX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
+        lastT = Date.now();
         startMin0 = tlChartView.startMin;
       }
     }, { passive: true });
@@ -4762,23 +4933,38 @@ textarea{min-height:92px;resize:vertical}
         tlChartView.startMin = pinchMidMin - pinchMidRatio * nextSpan;
         clampTlChartView(tlChartView.maxDomain);
         refreshTimelineTideChart();
-      } else if(mode === "pan" && e.touches.length === 1){
-        var dx = e.touches[0].clientX - startX;
-        var dy = e.touches[0].clientY - startY;
-        if(Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
-        if(tlChartView.zoom > 1.02 && Math.abs(dx) > Math.abs(dy)){
+      } else if((mode === "pan" || mode === "scrub") && e.touches.length === 1){
+        var cx = e.touches[0].clientX;
+        var cy = e.touches[0].clientY;
+        var dx = cx - startX;
+        var dy = cy - startY;
+        if(Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+        if(!lockAxis && (Math.abs(dx) >= 4 || Math.abs(dy) >= 4)){
+          lockAxis = (Math.abs(dx) >= Math.abs(dy) * 0.75) ? "h" : "v";
+        }
+        if(lockAxis === "h"){
           e.preventDefault();
-          var rect = vp.getBoundingClientRect();
-          var span = 1440 / tlChartView.zoom;
-          tlChartView.startMin = startMin0 - (dx / Math.max(1, rect.width)) * span;
-          clampTlChartView(tlChartView.maxDomain);
-          refreshTimelineTideChart();
+          if(mode === "scrub"){
+            inspectAtClientX(cx);
+          } else {
+            var nowT = Date.now();
+            var dt = Math.max(1, nowT - lastT);
+            var rect = vp.getBoundingClientRect();
+            var span = 1440 / tlChartView.zoom;
+            var dMinStep = -((cx - lastX) / Math.max(1, rect.width)) * span;
+            velMinPerMs = dMinStep / dt;
+            lastX = cx;
+            lastT = nowT;
+            tlChartView.startMin = startMin0 - (dx / Math.max(1, rect.width)) * span;
+            clampTlChartView(tlChartView.maxDomain);
+            refreshTimelineTideChart();
+          }
         }
       }
     }, { passive: false });
 
     vp.addEventListener("touchend", function(e){
-      if(mode === "pan" && !moved && e.changedTouches.length === 1){
+      if((mode === "pan" || mode === "scrub") && !moved && e.changedTouches.length === 1){
         var nowT = Date.now();
         var cx = e.changedTouches[0].clientX;
         if(nowT - lastTapTime < 280){
@@ -4789,8 +4975,28 @@ textarea{min-height:92px;resize:vertical}
           lastTapTime = nowT;
           inspectAtClientX(cx);
         }
+      } else if(mode === "pan" && lockAxis === "h" && Math.abs(velMinPerMs) > 0.08 && typeof requestAnimationFrame === "function"){
+        // Trượt quán tính nhẹ nhàng sau khi thả tay ở chế độ phóng to
+        var v = Math.max(-1.8, Math.min(1.8, velMinPerMs));
+        var prevTs = Date.now();
+        var stepInertia = function(){
+          var nowTs = Date.now();
+          var dtm = Math.min(32, Math.max(4, nowTs - prevTs));
+          prevTs = nowTs;
+          var oldStart = tlChartView.startMin;
+          tlChartView.startMin += v * dtm;
+          clampTlChartView(tlChartView.maxDomain);
+          v *= 0.90;
+          if(Math.abs(v) > 0.03 && Math.abs(tlChartView.startMin - oldStart) > 0.15){
+            refreshTimelineTideChart();
+            inertiaId = requestAnimationFrame(stepInertia);
+          } else {
+            inertiaId = 0;
+          }
+        };
+        inertiaId = requestAnimationFrame(stepInertia);
       }
-      if(e.touches.length === 0) mode = null;
+      if(e.touches.length === 0){ mode = null; lockAxis = null; }
     }, { passive: true });
 
     vp.addEventListener("wheel", function(e){
@@ -4802,19 +5008,23 @@ textarea{min-height:92px;resize:vertical}
 
     var mouseDown = false, mStartX = 0, mStartMin = 0, mMoved = false;
     vp.addEventListener("mousedown", function(e){
+      stopInertia();
       mouseDown = true; mMoved = false;
       mStartX = e.clientX; mStartMin = tlChartView.startMin;
+      if(tlChartView.zoom <= 1.02) inspectAtClientX(e.clientX);
     });
     vp.addEventListener("mousemove", function(e){
       if(!mouseDown) return;
       var dx = e.clientX - mStartX;
-      if(Math.abs(dx) > 4) mMoved = true;
+      if(Math.abs(dx) > 3) mMoved = true;
       if(tlChartView.zoom > 1.02){
         var rect = vp.getBoundingClientRect();
         var span = 1440 / tlChartView.zoom;
         tlChartView.startMin = mStartMin - (dx / Math.max(1, rect.width)) * span;
         clampTlChartView(tlChartView.maxDomain);
         refreshTimelineTideChart();
+      } else {
+        inspectAtClientX(e.clientX);
       }
     });
     vp.addEventListener("mouseup", function(e){
@@ -5720,6 +5930,105 @@ textarea{min-height:92px;resize:vertical}
     return lines.join("\n");
   }
 
+  var mainTideMeta = null;
+  var mainTideRaf = false;
+
+  function updateMainTideInspectOverlay(){
+    var m = mainTideMeta;
+    if(!m){ renderTide(); return; }
+    var inspecting = (state.tideInspectMin !== null && state.tideInspectMin !== undefined);
+    var defaultRefMin = m.isToday ? m.nowMin : (m.viewDate === state.depDate ? (parseHHMM(state.depTime) || 360) : 360);
+    var refMin = inspecting ? state.tideInspectMin : defaultRefMin;
+    var refStr = pad(Math.floor(refMin / 60)) + ":" + pad(refMin % 60);
+
+    var curH = getTideLevel(m.viewDate, refMin, m.station);
+    var curRate = getTideRateCmH(m.viewDate, refMin, m.station);
+    var stateCls = curRate >= 6 ? "rise" : (curRate <= -6 ? "ebb" : "");
+    var stateTxt = curRate >= 6 ? ("▲ Đang lớn +" + curRate + " cm/h") : (curRate <= -6 ? ("▼ Đang ròng " + curRate + " cm/h") : ("⏸ Nước đứng (" + curRate + " cm/h)"));
+
+    var lblEl = document.getElementById("tideNowLabel");
+    if(lblEl) lblEl.textContent = inspecting
+      ? "Đang soi biểu đồ"
+      : (m.isToday ? "Mực nước hiện tại" : (m.viewDate === state.depDate ? "Lúc rời bến" : ("Ngày " + vnDateShort(m.viewDate))));
+    var nowClkEl = document.getElementById("tideNowClock");
+    if(nowClkEl) nowClkEl.textContent = refStr;
+    var valEl = document.getElementById("tideNowVal");
+    if(valEl) valEl.textContent = curH.toFixed(2).replace(".",",") + " m";
+    var nowStEl = document.getElementById("tideNowState");
+    if(nowStEl){ nowStEl.textContent = stateTxt; nowStEl.className = "kpi-sub " + stateCls; }
+
+    var ex = m.ex || [];
+    var nextEx = null, nextExIdx = -1;
+    for(var i = 0; i < ex.length; i++){
+      if(ex[i].m >= refMin){ nextEx = ex[i]; nextExIdx = i; break; }
+    }
+    var nextLblEl = document.getElementById("tideNextLabel");
+    if(nextLblEl) nextLblEl.textContent = inspecting ? ("Sau " + refStr) : "Mốc cực trị kế tiếp";
+    var nextValEl = document.getElementById("tideNextVal");
+    var nextSubEl = document.getElementById("tideNextSub");
+    if(nextValEl && nextSubEl){
+      if(nextEx){
+        var diff = nextEx.m - refMin;
+        nextValEl.textContent = nextEx.h.toFixed(2).replace(".",",") + " m";
+        nextValEl.style.color = nextEx.type === "high" ? "#38bdf8" : "#fbbf24";
+        nextSubEl.textContent = (nextEx.type==="high"?"▲ NL ":"▼ NR ") + pad(Math.floor(nextEx.m/60)) + ":" + pad(nextEx.m%60) + (diff > 0 ? (" • còn " + fmtDur(diff)) : " • đúng đỉnh/đáy");
+      } else {
+        nextValEl.textContent = "--";
+        nextValEl.style.color = "#94a3b8";
+        nextSubEl.textContent = "Đã qua mốc cuối ngày";
+      }
+      nextSubEl.className = "kpi-sub";
+    }
+
+    // Di chuyển trực tiếp đường soi SVG (ZERO dựng lại DOM / ZERO vẽ lại 62 cảng!)
+    var grp = document.getElementById("mainInsGroup");
+    var ln = document.getElementById("mainInsLine");
+    var dot = document.getElementById("mainInsDot");
+    var txt = document.getElementById("mainInsTxt");
+    if(grp && ln && dot && txt){
+      if(inspecting){
+        var insX = m.padL + (refMin / 1440) * m.plotW;
+        var insY = m.plotBot - ((getTideLevelRaw(m.viewDate, refMin, m.station) - m.padMin) / m.spanH) * m.plotH;
+        var insAnc = insX < m.padL + 24 ? "start" : (insX > m.W - m.padR - 24 ? "end" : "middle");
+        var xStr = insX.toFixed(1), yStr = insY.toFixed(1);
+        ln.setAttribute("x1", xStr);
+        ln.setAttribute("x2", xStr);
+        dot.setAttribute("cx", xStr);
+        dot.setAttribute("cy", yStr);
+        txt.setAttribute("x", xStr);
+        txt.setAttribute("text-anchor", insAnc);
+        txt.textContent = refStr;
+        grp.setAttribute("visibility", "visible");
+      } else {
+        grp.setAttribute("visibility", "hidden");
+      }
+    }
+
+    var footEl = document.getElementById("tideChartFoot");
+    if(footEl){
+      if(inspecting){
+        footEl.innerHTML = '<span>🎯 <strong>' + refStr + '</strong> • ' + curH.toFixed(2).replace(".",",") + 'm • ' + stateTxt + '</span>' +
+          '<button type="button" class="tl-zbtn" data-action="tide-clear-inspect">' + (m.isToday ? '↺ Giờ thực' : '✕ Bỏ soi') + '</button>';
+      } else {
+        footEl.innerHTML = '<span>👆 Vuốt / chạm biểu đồ để soi mực nước mượt mà</span>' +
+          '<span style="color:#7dd3fc;font-weight:700">' + (m.isToday ? '● Trực tiếp' : vnDateShort(m.viewDate)) + '</span>';
+      }
+    }
+
+    var exCards = document.querySelectorAll("#tideExtremaList .ext-item");
+    for(var j = 0; j < exCards.length; j++){
+      exCards[j].classList.toggle("next-up", j === nextExIdx);
+    }
+  }
+
+  function scheduleMainTideInspect(){
+    if(mainTideRaf) return;
+    mainTideRaf = true;
+    var run = function(){ mainTideRaf = false; updateMainTideInspectOverlay(); };
+    if(typeof requestAnimationFrame === "function") requestAnimationFrame(run);
+    else run();
+  }
+
   function bindMainTideChartGestures(){
     var vp = document.getElementById("tideChartBox");
     if(!vp || vp._bound) return;
@@ -5731,50 +6040,70 @@ textarea{min-height:92px;resize:vertical}
       var padLPct = 28 / 340, padRPct = 10 / 340;
       var raw = (cx - rect.left) / rect.width;
       var ratio = Math.max(0, Math.min(1, (raw - padLPct) / Math.max(0.1, 1 - padLPct - padRPct)));
-      return Math.round((ratio * 1440) / 5) * 5;
+      return Math.max(0, Math.min(1439, Math.round(ratio * 1440)));
     }
 
-    var dragging = false, startX = 0, startY = 0;
+    var dragging = false, lockAxis = null, startX = 0, startY = 0, moved = false, lastTapT = 0;
+
     vp.addEventListener("touchstart", function(e){
       if(e.touches.length !== 1) return;
       dragging = true;
+      lockAxis = null;
+      moved = false;
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
     }, { passive: true });
 
     vp.addEventListener("touchmove", function(e){
       if(!dragging || e.touches.length !== 1) return;
-      var dx = Math.abs(e.touches[0].clientX - startX);
-      var dy = Math.abs(e.touches[0].clientY - startY);
-      if(dx > dy && dx > 6){
+      var cx = e.touches[0].clientX;
+      var cy = e.touches[0].clientY;
+      var dx = cx - startX;
+      var dy = cy - startY;
+      if(Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+      if(!lockAxis && (Math.abs(dx) >= 4 || Math.abs(dy) >= 4)){
+        lockAxis = (Math.abs(dx) >= Math.abs(dy) * 0.75) ? "h" : "v";
+      }
+      if(lockAxis === "h"){
         e.preventDefault();
-        state.tideInspectMin = clientXToMin(e.touches[0].clientX);
-        renderTide();
+        var nextMin = clientXToMin(cx);
+        if(nextMin !== state.tideInspectMin){
+          state.tideInspectMin = nextMin;
+          scheduleMainTideInspect();
+        }
       }
     }, { passive: false });
 
     vp.addEventListener("touchend", function(e){
-      if(dragging && e.changedTouches.length === 1){
-        var dx = Math.abs(e.changedTouches[0].clientX - startX);
-        var dy = Math.abs(e.changedTouches[0].clientY - startY);
-        if(dx <= 8 && dy <= 8){
+      if(dragging && !moved && e.changedTouches.length === 1){
+        var nowT = Date.now();
+        if(nowT - lastTapT < 280){
+          lastTapT = 0;
+          state.tideInspectMin = null;
+          scheduleMainTideInspect();
+        } else {
+          lastTapT = nowT;
           state.tideInspectMin = clientXToMin(e.changedTouches[0].clientX);
-          renderTide();
+          scheduleMainTideInspect();
         }
       }
       dragging = false;
+      lockAxis = null;
     }, { passive: true });
 
     var mDown = false;
     vp.addEventListener("mousedown", function(e){
       mDown = true;
       state.tideInspectMin = clientXToMin(e.clientX);
-      renderTide();
+      scheduleMainTideInspect();
     });
     vp.addEventListener("mousemove", function(e){
       if(!mDown) return;
-      state.tideInspectMin = clientXToMin(e.clientX);
-      renderTide();
+      var nextMin = clientXToMin(e.clientX);
+      if(nextMin !== state.tideInspectMin){
+        state.tideInspectMin = nextMin;
+        scheduleMainTideInspect();
+      }
     });
     vp.addEventListener("mouseup", function(){ mDown = false; });
     vp.addEventListener("mouseleave", function(){ mDown = false; });
@@ -5823,50 +6152,9 @@ textarea{min-height:92px;resize:vertical}
     });
     document.getElementById("stationTabs").innerHTML = tabsHtml;
 
-    // 3. Mốc tham chiếu: ưu tiên điểm đang chạm soi -> giờ thực (nếu Hôm nay) -> giờ đi (nếu trùng depDate) -> 06:00
-    var inspecting = (state.tideInspectMin !== null && state.tideInspectMin !== undefined);
-    var defaultRefMin = isToday ? nowMin : (viewDate === state.depDate ? (parseHHMM(state.depTime) || 360) : 360);
-    var refMin = inspecting ? state.tideInspectMin : defaultRefMin;
-    var refStr = pad(Math.floor(refMin/60)) + ":" + pad(refMin%60);
-
-    var curH = getTideLevel(viewDate, refMin, state.station);
-    var curRate = getTideRateCmH(viewDate, refMin, state.station);
-    var stateCls = curRate >= 6 ? "rise" : (curRate <= -6 ? "ebb" : "");
-    var stateTxt = curRate >= 6 ? ("▲ Đang lớn +" + curRate + " cm/h") : (curRate <= -6 ? ("▼ Đang ròng " + curRate + " cm/h") : ("⏸ Nước đứng (" + curRate + " cm/h)"));
-
-    document.getElementById("tideNowLabel").textContent = inspecting
-      ? "Đang soi biểu đồ"
-      : (isToday ? "Mực nước hiện tại" : (viewDate === state.depDate ? "Lúc rời bến" : ("Ngày " + vnDateShort(viewDate))));
-    var nowClkEl = document.getElementById("tideNowClock");
-    if(nowClkEl) nowClkEl.textContent = refStr;
-    document.getElementById("tideNowVal").textContent = curH.toFixed(2).replace(".",",") + " m";
-    var nowStEl = document.getElementById("tideNowState");
-    nowStEl.textContent = stateTxt;
-    nowStEl.className = "kpi-sub " + stateCls;
-
     var ex = getDayExtrema(viewDate, state.station);
-    var nextEx = null, nextExIdx = -1;
-    for(var i=0;i<ex.length;i++){
-      if(ex[i].m >= refMin){ nextEx = ex[i]; nextExIdx = i; break; }
-    }
-    var nextLblEl = document.getElementById("tideNextLabel");
-    if(nextLblEl) nextLblEl.textContent = inspecting ? ("Sau " + refStr) : "Mốc cực trị kế tiếp";
-    var nextValEl = document.getElementById("tideNextVal");
-    var nextSubEl = document.getElementById("tideNextSub");
-    if(nextEx){
-      var diff = nextEx.m - refMin;
-      nextValEl.textContent = nextEx.h.toFixed(2).replace(".",",") + " m";
-      nextValEl.style.color = nextEx.type === "high" ? "#38bdf8" : "#fbbf24";
-      nextSubEl.textContent = (nextEx.type==="high"?"▲ NL ":"▼ NR ") + pad(Math.floor(nextEx.m/60)) + ":" + pad(nextEx.m%60) + (diff > 0 ? (" • còn " + fmtDur(diff)) : " • đúng đỉnh/đáy");
-      nextSubEl.className = "kpi-sub";
-    } else {
-      nextValEl.textContent = "--";
-      nextValEl.style.color = "#94a3b8";
-      nextSubEl.textContent = "Đã qua mốc cuối ngày";
-      nextSubEl.className = "kpi-sub";
-    }
 
-    // 4. Biểu đồ 24h mượt (mỗi 15 phút) CÓ ĐẦY ĐỦ MỐC GIỜ 0h..24h, lưới, cực trị trên đường cong & chạm soi
+    // 3. Biểu đồ 24h mượt (mỗi 15 phút) + lớp overlay soi cố định (cập nhật 60fps không dựng lại SVG!)
     var pts = [], minH = 99, maxH = -99;
     for(var m = 0; m <= 1440; m += 15){
       var v = getTideLevelRaw(viewDate, m, state.station);
@@ -5884,6 +6172,12 @@ textarea{min-height:92px;resize:vertical}
     var plotH = plotBot - plotTop;
     function xOf(mm){ return padL + (mm / 1440) * plotW; }
     function yOf(hh){ return plotBot - ((hh - padMin) / spanH) * plotH; }
+
+    mainTideMeta = {
+      viewDate: viewDate, isToday: isToday, nowMin: nowMin, station: state.station,
+      padMin: padMin, spanH: spanH, W: W, padL: padL, padR: padR,
+      plotW: plotW, plotTop: plotTop, plotBot: plotBot, plotH: plotH, ex: ex
+    };
 
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="width:100%;height:164px;display:block">';
     svg += '<defs><linearGradient id="tideAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
@@ -5937,39 +6231,28 @@ textarea{min-height:92px;resize:vertical}
       svg += '<text x="' + liveX.toFixed(1) + '" y="' + (plotTop - 4) + '" text-anchor="' + liveAnc + '" fill="#f87171" font-size="8.5" font-weight="800">' + liveTxt + '</text>';
     }
 
-    // Vạch trắng khi người dùng chạm soi giờ cụ thể
-    if(inspecting){
-      var insX = xOf(refMin);
-      var insY = yOf(getTideLevelRaw(viewDate, refMin, state.station));
-      var insAnc = insX < padL + 24 ? "start" : (insX > W - padR - 24 ? "end" : "middle");
-      svg += '<line x1="' + insX.toFixed(1) + '" y1="' + plotTop + '" x2="' + insX.toFixed(1) + '" y2="' + plotBot + '" stroke="#f8fafc" stroke-width="1.2" stroke-dasharray="2 2"/>';
-      svg += '<circle cx="' + insX.toFixed(1) + '" cy="' + insY.toFixed(1) + '" r="4" fill="#f8fafc" stroke="#0284c7" stroke-width="1.6"/>';
-      svg += '<text x="' + insX.toFixed(1) + '" y="' + (plotTop - 4) + '" text-anchor="' + insAnc + '" fill="#f8fafc" font-size="8.5" font-weight="800">' + refStr + '</text>';
-    }
+    // Lớp overlay soi (luôn tồn tại để kéo mượt 60fps bằng setAttribute)
+    svg += '<g id="mainInsGroup" visibility="hidden">';
+    svg += '<line id="mainInsLine" x1="' + padL + '" y1="' + plotTop + '" x2="' + padL + '" y2="' + plotBot + '" stroke="#f8fafc" stroke-width="1.3" stroke-dasharray="2.5 2"/>';
+    svg += '<circle id="mainInsDot" cx="' + padL + '" cy="' + plotBot + '" r="4.2" fill="#f8fafc" stroke="#0284c7" stroke-width="1.6"/>';
+    svg += '<text id="mainInsTxt" x="' + padL + '" y="' + (plotTop - 4) + '" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-weight="800">--:--</text>';
+    svg += '</g>';
 
     svg += '</svg>';
     document.getElementById("tideChartBox").innerHTML = svg;
     bindMainTideChartGestures();
 
-    var footEl = document.getElementById("tideChartFoot");
-    if(footEl){
-      if(inspecting){
-        footEl.innerHTML = '<span>🎯 <strong>' + refStr + '</strong> • ' + curH.toFixed(2).replace(".",",") + 'm • ' + stateTxt + '</span>' +
-          '<button type="button" class="tl-zbtn" data-action="tide-clear-inspect">' + (isToday ? '↺ Giờ thực' : '✕ Bỏ soi') + '</button>';
-      } else {
-        footEl.innerHTML = '<span>👆 Chạm/kéo lên biểu đồ để soi mực nước theo từng giờ</span>' +
-          '<span style="color:#7dd3fc;font-weight:700">' + (isToday ? '● Trực tiếp' : vnDateShort(viewDate)) + '</span>';
-      }
-    }
-
-    // 5. Lưới 4 mốc cực trị (chạm để soi ngay trên biểu đồ, đánh dấu mốc kế tiếp)
+    // 4. Lưới 4 mốc cực trị (chạm để soi ngay trên biểu đồ, đánh dấu mốc kế tiếp)
     var exHtml = "";
-    ex.forEach(function(item, eIdx){
+    ex.forEach(function(item){
       var tStr = pad(Math.floor(item.m/60)) + ":" + pad(item.m%60);
-      var cls = "ext-item" + (item.type === "low" ? " is-low" : "") + (eIdx === nextExIdx ? " next-up" : "");
+      var cls = "ext-item" + (item.type === "low" ? " is-low" : "");
       exHtml += '<div class="' + cls + '" data-action="tide-inspect-min" data-min="' + item.m + '"><span>' + (item.type==="high"?"▲ NL ":"▼ NR ") + '<strong>' + tStr + '</strong></span><strong style="color:' + (item.type==="high"?"#38bdf8":"#fbbf24") + '">' + item.h.toFixed(2).replace(".",",") + 'm</strong></div>';
     });
     document.getElementById("tideExtremaList").innerHTML = exHtml;
+
+    // 5. Cập nhật KPI, đường soi & chân biểu đồ
+    updateMainTideInspectOverlay();
 
     // 6. Dòng trạng thái dữ liệu gọn ở cuối thẻ
     var cnt = Object.keys(tideData.days || {}).length;
@@ -5979,7 +6262,7 @@ textarea{min-height:92px;resize:vertical}
       ? ('<span>✓ GitHub v7.1.2 (' + cnt + ' ngày)</span><span>Cập nhật ' + esc(updShort || tideData.updated_at || "") + '</span>')
       : ('<span style="color:#fbbf24">⚠️ Ngày ' + vnDateShort(viewDate) + ' chưa có trên GitHub (ước lượng offline)</span>');
 
-    // 7. Danh bạ 50 điểm
+    // 7. Danh bạ điểm
     var cntP = 0, cntB = 0, cntA = 0;
     PORTS.forEach(function(p){ if(p.kind==="port") cntP++; else if(p.kind==="buoy") cntB++; else if(p.kind==="anchor") cntA++; });
     document.getElementById("portDirTitle").textContent = "Danh bạ 8 nhánh sông — " + PORTS.length + " điểm";
@@ -6390,12 +6673,12 @@ textarea{min-height:92px;resize:vertical}
       var mins = parseInt(actEl.getAttribute("data-min"), 10);
       if(!isNaN(mins)){
         state.tideInspectMin = mins;
-        renderTide();
+        updateMainTideInspectOverlay();
       }
     }
     else if(act === "tide-clear-inspect"){
       state.tideInspectMin = null;
-      renderTide();
+      updateMainTideInspectOverlay();
     }
     else if(act === "sync-tide") syncTideFromGitHub(false);
     else if(act === "check-ota") checkOTA(false);
@@ -6478,7 +6761,7 @@ textarea{min-height:92px;resize:vertical}
     }
     else if(act === "tl-chart-clear-inspect"){
       tlChartView.inspectMin = null;
-      refreshTimelineTideChart();
+      updateTlInspectOverlayOnly();
     }
     else if(act === "apply-suggested-dep"){
       var newTime = actEl.getAttribute("data-time");
