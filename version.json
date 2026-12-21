@@ -1,5 +1,5 @@
 {
-  "version": "5.6.3",
-  "build": 563,
-  "notes": "Định vị lại Cảng Lotus / Bông Sen (13.6 km, Nhánh Sài Gòn) bao gồm đủ 3 cầu cảng K16, K17, K18 (đồng vị trí 0 km giữa 3 cầu, hỗ trợ nhận diện cả Lotus/Loutus/Bông Sen + K16/K17/K18); tách riêng Cảng Rau Quả (Vegetexco) không còn gắn nhầm K16; đồng thời tích hợp trọn bộ sửa lỗi nhận diện tên tàu dạng gạch ngang (VIET THUAN 11-07) và ngày cấp chuẩn."
+  "version": "5.6.5",
+  "build": 565,
+  "notes": "Sửa mặc định phí cảng: chỉ tự động áp phí cảng 900.000₫ cho K1–K10 (Khánh Hội – Nhà Rồng), K12, K13, Cảng Sài Gòn Hiệp Phước và 550.000₫ cho toàn bộ Cảng Lotus (Bông Sen, K16, K17, K18). Tất cả các cảng khác, phao và khu neo mặc định không thêm phí cảng (0₫), xóa ô định mức 500k khỏi Cài Đặt và tự bỏ tick phí cảng cũ khi tải lại dữ liệu."
 }
