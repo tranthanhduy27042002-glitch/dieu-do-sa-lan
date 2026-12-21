@@ -1,5 +1,5 @@
 {
-  "version": "5.6.2",
-  "build": 562,
-  "notes": "Sửa lỗi nhận diện tên tàu có số hiệu dạng gạch ngang (VD: VIET THUAN 11-07, VIET THUAN 21-01, DONG BAC 09-02) bị cắt mất đuôi và bị hiểu nhầm thành ngày cấp (11/07); đồng thời giữ chính xác ngày tiêu đề (22/12) và tự xử lý chuyển năm dương lịch."
+  "version": "5.6.3",
+  "build": 563,
+  "notes": "Định vị lại Cảng Lotus / Bông Sen (13.6 km, Nhánh Sài Gòn) bao gồm đủ 3 cầu cảng K16, K17, K18 (đồng vị trí 0 km giữa 3 cầu, hỗ trợ nhận diện cả Lotus/Loutus/Bông Sen + K16/K17/K18); tách riêng Cảng Rau Quả (Vegetexco) không còn gắn nhầm K16; đồng thời tích hợp trọn bộ sửa lỗi nhận diện tên tàu dạng gạch ngang (VIET THUAN 11-07) và ngày cấp chuẩn."
 }

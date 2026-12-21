@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AI Điều Độ & Báo Giá Sà Lan v5.6.1</title>
+<title>AI Điều Độ & Báo Giá Sà Lan v5.6.3</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
@@ -813,7 +813,7 @@ textarea{min-height:92px;resize:vertical}
 <body>
 
 <header class="app-header">
-  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.6.1</span></div>
+  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.6.3</span></div>
   <div class="header-pills">
     <div id="liveClock" class="clock-pill">--/-- • --:--</div>
     <div id="tideSyncBadge" class="status-pill">• v7.1.2</div>
@@ -889,7 +889,7 @@ textarea{min-height:92px;resize:vertical}
     <div class="card" id="aiDispatchCard">
       <div class="card-head">
         <span class="card-title">3. AI Điều độ tối ưu</span>
-        <span class="badge badge-purple">AI v5.6.1</span>
+        <span class="badge badge-purple">AI v5.6.3</span>
       </div>
       <div class="ai-subtabs" role="tablist">
         <button type="button" class="ai-subtab-btn active" data-action="ai-subtab" data-sub="analysis">🧠 Phân tích</button>
@@ -924,7 +924,7 @@ textarea{min-height:92px;resize:vertical}
           <label class="chk-row"><input type="checkbox" id="aiRespectNotes"> Tôn trọng khung giờ hẹn (sáng sớm / chiều / tối / ETD)</label>
           <label class="chk-row"><input type="checkbox" id="aiAutoTide"> Tính vận tốc & dầu theo dòng chảy cm/h (GitHub v7.1.2)</label>
           <label class="chk-row"><input type="checkbox" id="aiSmartWait"> Ròng mạnh ưu tiên neo đậu • chia chặng A→B→C chờ đổi nước (trừ tàu gấp/sắp rời)</label>
-          <label class="chk-row"><input type="checkbox" id="aiIncludeReturn"> Quay về Bến ĐN cuối chuyến (tắt = khi còn nước về Cảng Rau Quả K16 đậu chờ, luôn đi xuôi nước)</label>
+          <label class="chk-row"><input type="checkbox" id="aiIncludeReturn"> Quay về Bến ĐN cuối chuyến (tắt = khi còn nước về Cảng Rau Quả đậu chờ, luôn đi xuôi nước)</label>
           <button type="button" class="btn btn-purple btn-xs" style="margin-top:8px" data-action="ai-save-cfg">✓ Lưu & Phân tích lại</button>
         </div>
       </div>
@@ -1022,8 +1022,8 @@ textarea{min-height:92px;resize:vertical}
 
     <div class="card">
       <div class="card-head">
-        <span id="portDirTitle" class="card-title">Danh bạ 8 nhánh sông — 62 điểm</span>
-        <span id="portDirBadge" class="badge">62 ĐIỂM</span>
+        <span id="portDirTitle" class="card-title">Danh bạ 8 nhánh sông — 64 điểm</span>
+        <span id="portDirBadge" class="badge">64 ĐIỂM</span>
       </div>
       <div id="dirFilterBar" class="dir-filters"></div>
       <div id="portDirectory"></div>
@@ -1145,10 +1145,10 @@ textarea{min-height:92px;resize:vertical}
       <button type="button" class="acc-head" data-action="toggle-acc" data-acc="ota">
         <div class="acc-title-wrap">
           <span class="acc-title">☁️ GitHub Thủy Triều & OTA</span>
-          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.6.1</span>
+          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.6.3</span>
         </div>
         <div class="acc-right">
-          <span class="badge badge-green">v5.6.1</span>
+          <span class="badge badge-green">v5.6.3</span>
           <span class="acc-arrow">▾</span>
         </div>
       </button>
@@ -1189,7 +1189,7 @@ textarea{min-height:92px;resize:vertical}
       <button type="button" class="btn btn-danger btn-sm" data-action="close-modal">✕ Đóng</button>
     </div>
     <div style="padding:10px 14px 0">
-      <input type="text" id="portSearch" placeholder="Tìm nhanh: p.tl9, t.liềng, btl6/8, p.sr, p.pl, k16...">
+      <input type="text" id="portSearch" placeholder="Tìm nhanh: lotus, k16, k17, k18, p.tl9, btl6/8, p.sr...">
       <div id="modalFilterBar" class="dir-filters" style="margin-top:7px;margin-bottom:0"></div>
     </div>
     <div id="portModalList" class="modal-body"></div>
@@ -1199,8 +1199,8 @@ textarea{min-height:92px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "5.6.1";
-  var APP_BUILD = 561;
+  var APP_VERSION = "5.6.3";
+  var APP_BUILD = 563;
   var STORAGE_KEY = "barge_ai_v380_state";
   var TIDE_CACHE_KEY = "barge_ai_v380_tide_cache";
 
@@ -1219,7 +1219,7 @@ textarea{min-height:92px;resize:vertical}
   var KM_MUI_DEN_DO = 10.5;
   var KM_BINH_KHANH = 18.2;
 
-  /* Danh bạ 62 điểm (Cảng, Phao, Khu neo) đã cộng +10% km thực tế theo luồng chính (không đi rạch tắt, không tuyến thượng lưu ĐN) */
+  /* Danh bạ 64 điểm (Cảng, Phao, Khu neo) đã cộng +10% km thực tế theo luồng chính (không đi rạch tắt, không tuyến thượng lưu ĐN) */
   var PORTS = [
     /* === 1. NHÁNH ĐỒNG NAI (6 điểm — hạ lưu từ Bến ĐN) === */
     { id:"ben_dn", short:"Bến Đồng Nai", kind:"dock", name:"Bến nước Đồng Nai (Bảo Minh Thịnh)", branch:"Đồng Nai", group:"DN", km:0.0, hasPortFee:false, station:"dongnai", kw:["ben dong nai","bao minh thinh","ben dn"] },
@@ -1229,19 +1229,21 @@ textarea{min-height:92px;resize:vertical}
     { id:"spitc", short:"Cảng SP-ITC", kind:"port", name:"Cảng SP-ITC (Phú Hữu)", branch:"Đồng Nai", group:"DN", km:7.5, hasPortFee:true, station:"dongnai", kw:["spitc","sp-itc","sp itc","itc"] },
     { id:"phu_huu", short:"Cảng Phú Hữu", kind:"port", name:"Cảng Phú Hữu / Tân Cảng Phú Hữu / XM Hà Tiên", branch:"Đồng Nai", group:"DN", km:8.1, hasPortFee:true, station:"dongnai", kw:["phu huu","tan cang phu huu","tcph","xi mang phu huu","xm phu huu","ha tien","xm ha tien"] },
 
-    /* === 2. NHÁNH SÀI GÒN (12 điểm — từ Mũi Đèn Đỏ ngược lên) === */
+    /* === 2. NHÁNH SÀI GÒN (15 điểm — từ Mũi Đèn Đỏ ngược lên) === */
     { id:"mui_den_do", short:"Mũi Đèn Đỏ", kind:"anchor", name:"Mũi Đèn Đỏ (điểm chờ giao triều)", branch:"Sài Gòn", group:"NB", km:10.5, hasPortFee:false, station:"saigon", kw:["mui den do","mdd"] },
     { id:"cau_phu_my", short:"Cảng Cầu Phú Mỹ", kind:"port", name:"Cảng Cầu Phú Mỹ / VICT (Tân Thuận Đông)", branch:"Sài Gòn", group:"SG", km:12.3, hasPortFee:true, station:"saigon", kw:["cau phu my","cang vict","vict","tan thuan dong"] },
     { id:"ben_nghe", short:"Cảng Bến Nghé", kind:"port", name:"Cảng Bến Nghé (Cầu K1–K4 / BN1–BN4)", branch:"Sài Gòn", group:"SG", km:13.2, hasPortFee:true, station:"saigon", kw:["ben nghe","cang ben nghe","bn1","bn2","bn3","bn4"] },
-    { id:"bong_sen", short:"Cảng Bông Sen", kind:"port", name:"Cảng Bông Sen (Lotus)", branch:"Sài Gòn", group:"SG", km:13.6, hasPortFee:true, station:"saigon", kw:["bong sen","lotus"] },
+    { id:"bong_sen", short:"Cảng Lotus (K16–K18)", kind:"port", name:"Cảng Lotus / Bông Sen (3 cầu K16, K17, K18)", branch:"Sài Gòn", group:"SG", km:13.6, hasPortFee:true, station:"saigon", kw:["bong sen","lotus","loutus"] },
+    { id:"k16", short:"Cảng Lotus (K16)", kind:"port", name:"Cảng Lotus – Cầu K16 (Bông Sen)", branch:"Sài Gòn", group:"SG", km:13.6, hasPortFee:true, station:"saigon", kw:["k16","k 16","lotus k16","loutus k16","bong sen k16"] },
+    { id:"k17", short:"Cảng Lotus (K17)", kind:"port", name:"Cảng Lotus – Cầu K17 (Bông Sen)", branch:"Sài Gòn", group:"SG", km:13.6, hasPortFee:true, station:"saigon", kw:["k17","k 17","lotus k17","loutus k17","bong sen k17"] },
+    { id:"k18", short:"Cảng Lotus (K18)", kind:"port", name:"Cảng Lotus – Cầu K18 (Bông Sen)", branch:"Sài Gòn", group:"SG", km:13.6, hasPortFee:true, station:"saigon", kw:["k18","k 18","lotus k18","loutus k18","bong sen k18"] },
     { id:"tan_thuan_1", short:"Cảng Tân Thuận 1", kind:"port", name:"Cảng Tân Thuận 1 (TT1)", branch:"Sài Gòn", group:"SG", km:14.0, hasPortFee:true, station:"saigon", kw:["tan thuan 1","tt1","tt 1"] },
     { id:"tan_thuan_2", short:"Cảng Tân Thuận 2", kind:"port", name:"Cảng Tân Thuận 2 (TT2)", branch:"Sài Gòn", group:"SG", km:14.3, hasPortFee:true, station:"saigon", kw:["tan thuan 2","tan thuan","tt2","tt 2"] },
     { id:"phao_sg", short:"Phao Sài Gòn", kind:"buoy", name:"Phao Sông Sài Gòn (P.SG / P.BN / P.TT)", branch:"Sài Gòn", group:"SG", km:15.0, hasPortFee:false, station:"saigon", kw:["phao ben nghe","phao tan thuan","phao sai gon","phao bong sen","phao sg","phao bn","phao tt","bn5","bn6"] },
     { id:"k12", short:"Cảng K12", kind:"port", name:"Cảng K12 (Bến Nghé – Sài Gòn)", branch:"Sài Gòn", group:"SG", km:15.6, hasPortFee:true, station:"saigon", kw:["k12","k 12","k12a","k12b","k12c"] },
     { id:"k13", short:"Cảng K13", kind:"port", name:"Cảng K13", branch:"Sài Gòn", group:"SG", km:16.1, hasPortFee:true, station:"saigon", kw:["k13","k 13"] },
     { id:"k15", short:"Cảng K15", kind:"port", name:"Cảng K15", branch:"Sài Gòn", group:"SG", km:16.6, hasPortFee:true, station:"saigon", kw:["k15","k 15"] },
-    { id:"k16", short:"Cảng Rau Quả (K16)", kind:"port", name:"Cảng Rau Quả (K16 / Vegetexco)", branch:"Sài Gòn", group:"SG", km:16.9, hasPortFee:true, station:"saigon", kw:["rau qua","cang rau qua","k16","k 16","vegetexco"] },
-    { id:"k17", short:"Cảng K17", kind:"port", name:"Cảng K17", branch:"Sài Gòn", group:"SG", km:17.2, hasPortFee:true, station:"saigon", kw:["k17","k 17","k18"] },
+    { id:"rau_qua", short:"Cảng Rau Quả", kind:"port", name:"Cảng Rau Quả (Vegetexco)", branch:"Sài Gòn", group:"SG", km:16.9, hasPortFee:true, station:"saigon", kw:["rau qua","cang rau qua","vegetexco"] },
     { id:"khanh_hoi", short:"Cảng Khánh Hội", kind:"port", name:"Cảng Khánh Hội – Nhà Rồng (K4–K10)", branch:"Sài Gòn", group:"SG", km:18.0, hasPortFee:true, station:"saigon", kw:["khanh hoi","nha rong","cang sai gon","k4","k5","k6","k7","k8","k9","k10","k11"] },
 
     /* === 3. NHÁNH NHÀ BÈ (11 điểm) === */
@@ -1782,6 +1784,8 @@ textarea{min-height:92px;resize:vertical}
       .replace(/\bt[\.\-\s]+lieng\b/g, "thieng lieng")
       .replace(/\b(?:thieng\s+lieng|tl)[\s\-]*0?([1-9]|1[01])(?![a-z0-9])/g, "tl$1")
       .replace(/\bc[\.\-]\s*/g, "cang ")
+      .replace(/\b(?:lotus|loutus|bong\s+sen)[\s\-\/,.]+k[\s\-]*1([678])\b/g, "lotus k1$1")
+      .replace(/\bk[\s\-]*1([678])[\s\-\/,.]+(?:lotus|loutus|bong\s+sen)\b/g, "lotus k1$1")
       .replace(/\b(sr|pl|hl|dt|pm|nb|bp|bvp|lt|pk|cl|gg|cg)[\-](\d+)\b/g, "$1$2")
       .replace(/\s+/g, " ")
       .trim();
@@ -1804,11 +1808,59 @@ textarea{min-height:92px;resize:vertical}
     return bestId !== "unknown" ? { id: bestId, matched: true } : { id: "unknown", matched: false };
   }
 
+  function resolveParsedYear(mm, rawYear){
+    var nowD = new Date();
+    var yearNow = nowD.getFullYear();
+    if(rawYear){
+      return rawYear.length === 2 ? (2000 + parseInt(rawYear, 10)) : parseInt(rawYear, 10);
+    }
+    var curMonth = nowD.getMonth() + 1;
+    // Nếu đang cuối năm (tháng 11–12) mà lịch ghi tháng 1–2 thì tự cộng sang năm mới
+    if(curMonth >= 11 && mm <= 2) return yearNow + 1;
+    return yearNow;
+  }
+
+  /* Đọc ngày an toàn: KHÔNG bao giờ nhầm số hiệu tàu dạng 11-07, 21-01 hoặc phao BTL6/8 thành ngày tháng! */
+  function extractSafeDateFromText(text, allowLooseDash){
+    if(!text) return null;
+    // 1. Có từ khóa ngày/lịch/cấp đi kèm (VD: "ngày 22-12", "lịch 22/12", "cấp 23.12")
+    var mKw = text.match(/(?:^|[\s,;(])(?:ng[àa]y|l[ịi]ch|v[ụu]|c[ấa]p)\s*(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?(?=$|[\s,:;.)])/i);
+    if(mKw){
+      var dk = parseInt(mKw[1], 10), mk = parseInt(mKw[2], 10);
+      if(dk >= 1 && dk <= 31 && mk >= 1 && mk <= 12){
+        return resolveParsedYear(mk, mKw[3]) + "-" + pad(mk) + "-" + pad(dk);
+      }
+    }
+    // 2. Có đủ năm 4 chữ số (VD: 22-12-2026, 22/12/2026)
+    var mFull = text.match(/(?:^|[\s,;(])(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})(?=$|[\s,:;.)])/);
+    if(mFull){
+      var df = parseInt(mFull[1], 10), mf = parseInt(mFull[2], 10);
+      if(df >= 1 && df <= 31 && mf >= 1 && mf <= 12){
+        return parseInt(mFull[3], 10) + "-" + pad(mf) + "-" + pad(df);
+      }
+    }
+    // 3. Dạng dd/mm hoặc dd.mm đứng độc lập (không dính sau chữ cái như BTL6/8, K12/15)
+    var sepRe = allowLooseDash
+      ? /(?:^|[\s,;(])(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?(?=$|[\s,:;.)])/
+      : /(?:^|[\s,;(])(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?(?=$|[\s,:;.)])/;
+    var mStd = text.match(sepRe);
+    if(mStd){
+      var ds = parseInt(mStd[1], 10), ms = parseInt(mStd[2], 10);
+      if(ds >= 1 && ds <= 31 && ms >= 1 && ms <= 12){
+        return resolveParsedYear(ms, mStd[3]) + "-" + pad(ms) + "-" + pad(ds);
+      }
+    }
+    return null;
+  }
+
   function cleanShipNameStrict(raw){
-    var s = (raw || "").replace(/\b\d{1,2}[\/.-]\d{1,2}(?:[\/.-]\d{2,4})?\b/g, " ");
+    var s = (raw || "").trim();
     s = s.replace(/^[\s#\-\*\•\+▶👉>]+/, "");
-    s = s.replace(/^\d{1,2}[\.\)\-:]\s*/, "");
+    // Chỉ bỏ ngày tháng khi đứng ở ĐẦU dòng (dạng 22/12 hoặc ngày 22/12), KHÔNG xóa số hiệu tàu có dấu gạch ngang như 11-07!
+    s = s.replace(/^(?:ng[àa]y\s+)?\d{1,2}[\/.]\d{1,2}(?:[\/.]\d{2,4})?\s*[:\-–]?\s*/i, "");
+    s = s.replace(/^\d{1,2}[\.\)\-:]\s+/, "");
     s = s.replace(/^(?:t[àa]u\s*[:\-–]?|m\/?v\s+|m\/?t\s+)\s*/i, "");
+    s = s.replace(/\s+(?:ng[àa]y\s+)?\d{1,2}[\/.]\d{1,2}(?:[\/.]\d{2,4})?\s*$/i, "");
     s = s.replace(/[\-–,:;.\s]+$/, "").replace(/\s+/g, " ").trim();
     return s;
   }
@@ -1867,7 +1919,17 @@ textarea{min-height:92px;resize:vertical}
     var vol = Math.round(parseFloat(vm[1].replace(",", ".")));
     if(isNaN(vol) || vol < 5 || vol > 500) return null;
 
-    var cleanLine = line.replace(/^[\s#\-\*\•\+▶👉>]+/, "").replace(/^\d{1,2}[\.\)\-:]\s*/, "").trim();
+    var cleanLine = line.replace(/^[\s#\-\*\•\+▶👉>]+/, "").replace(/^\d{1,2}[\.\)\-:]\s+/, "").trim();
+    var prefixDateMatch = cleanLine.match(/^(?:ng[àa]y\s+)?(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?\s*[:\-–]?\s+/i);
+    var inlineShipDate = null;
+    if(prefixDateMatch){
+      var pd = parseInt(prefixDateMatch[1], 10), pm0 = parseInt(prefixDateMatch[2], 10);
+      if(pd >= 1 && pd <= 31 && pm0 >= 1 && pm0 <= 12){
+        inlineShipDate = resolveParsedYear(pm0, prefixDateMatch[3]) + "-" + pad(pm0) + "-" + pad(pd);
+        cleanLine = cleanLine.slice(prefixDateMatch[0].length).trim();
+      }
+    }
+
     var name = "", portRaw = "", note = "";
 
     var parenRe = /\(([^)]+)\)/g;
@@ -1891,7 +1953,15 @@ textarea{min-height:92px;resize:vertical}
       if(volPos === -1) volPos = cleanLine.search(volDashRegex);
       var leftPart = cleanLine.slice(0, volPos).replace(/[\s\-–|\/]+$/, "").trim();
       var rightPart = cleanLine.slice(volPos + vm[0].length).trim();
-      var segs = leftPart.split(/\s*[-–|]\s*|\s+\/\s+/).map(function(p){ return p.trim(); }).filter(Boolean);
+      // Ưu tiên tách bằng gạch ngang có khoảng trắng " - " / " – " / "|" để KHÔNG làm gãy số hiệu tàu như "VIET THUAN 11-07" hoặc "SP-ITC"
+      var segs = leftPart.split(/\s+[-–]\s+|\s*[–|]\s*|\s+\/\s+/).map(function(p){ return p.trim(); }).filter(Boolean);
+      if(segs.length === 1 && leftPart.indexOf("-") !== -1){
+        // Dự phòng cho trường hợp viết dính không khoảng trắng (VD: "TAU ABC-K12"), chỉ tách dấu "-" không nằm giữa 2 chữ số
+        var safeParts = leftPart.replace(/(\d)-(\d)/g, "$1\u0001$2").split("-").map(function(p){ return p.replace(/\u0001/g, "-").trim(); }).filter(Boolean);
+        if(safeParts.length >= 2 && detectPortMatch(safeParts.slice(1).join(" ")).matched){
+          segs = safeParts;
+        }
+      }
       name = cleanShipNameStrict(segs[0] || "");
       portRaw = segs.slice(1).join(" - ").trim();
       note = rightPart.replace(/^[\s\-–,:;.]+/, "").trim();
@@ -1910,10 +1980,13 @@ textarea{min-height:92px;resize:vertical}
 
     if(!name || name.length < 2 || /^\d+$/.test(name)) return null;
 
+    var noteDate = extractSafeDateFromText(note, false);
+    if(noteDate) inlineShipDate = noteDate;
+
     var cues = parseTimeCues(note);
-    var shipDate = curDate;
-    // Chỉ dịch sang ngày mai theo từ "sáng mai/tối mai" khi tin nhắn KHÔNG có tiêu đề ngày (VD: không ghi "20/12")!
-    if(!hasExplicitDate && cues.isTomorrow && curDate === isoDate(new Date())){
+    var shipDate = inlineShipDate || curDate;
+    // Chỉ dịch sang ngày mai theo từ "sáng mai/tối mai" khi tin nhắn KHÔNG có tiêu đề ngày (VD: không ghi "22/12")!
+    if(!hasExplicitDate && !inlineShipDate && cues.isTomorrow && curDate === isoDate(new Date())){
       shipDate = shiftIsoDate(curDate, 1);
     }
 
@@ -1942,7 +2015,6 @@ textarea{min-height:92px;resize:vertical}
 
     var lines = txt.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean);
     var curDate = state.depDate || isoDate(new Date());
-    var yearNow = new Date().getFullYear();
     var detectedHeaderDate = "";
     var hasExplicitDate = false;
     var parsed = [];
@@ -1956,36 +2028,35 @@ textarea{min-height:92px;resize:vertical}
       if(dOnly){
         var dd = parseInt(dOnly[1],10), mm = parseInt(dOnly[2],10);
         if(dd>=1 && dd<=31 && mm>=1 && mm<=12){
-          var yy = dOnly[3] ? (dOnly[3].length===2 ? 2000+parseInt(dOnly[3],10) : parseInt(dOnly[3],10)) : yearNow;
-          curDate = yy + "-" + pad(mm) + "-" + pad(dd);
+          curDate = resolveParsedYear(mm, dOnly[3]) + "-" + pad(mm) + "-" + pad(dd);
           hasExplicitDate = true;
           if(!detectedHeaderDate || curDate < detectedHeaderDate) detectedHeaderDate = curDate;
         }
         continue;
       }
 
-      var dm = line.match(/\b(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b/);
-      if(dm){
-        var d2 = parseInt(dm[1],10), mo2 = parseInt(dm[2],10);
-        if(d2>=1 && d2<=31 && mo2>=1 && mo2<=12){
-          var y2 = dm[3] ? (dm[3].length===2 ? 2000+parseInt(dm[3],10) : parseInt(dm[3],10)) : yearNow;
-          curDate = y2 + "-" + pad(mo2) + "-" + pad(d2);
-          hasExplicitDate = true;
-          if(!detectedHeaderDate || curDate < detectedHeaderDate) detectedHeaderDate = curDate;
-        }
-      }
-
+      // Thử đọc như một dòng tàu TRƯỚC; chỉ quét ngày tiêu đề nếu KHÔNG phải dòng tàu (tránh đọc nhầm số hiệu tàu dạng 11-07!)
       var ship = extractShipFromLine(line, curDate, i, hasExplicitDate);
       if(ship){
         parsed.push(ship);
-      } else if(parsed.length > 0 && !/^[\*\-•+]/.test(line)){
-        var prev = parsed[parsed.length - 1];
-        prev.note = prev.note ? (prev.note + " " + line) : line;
-        var cues = parseTimeCues(prev.note);
-        if(cues.etd && !prev.etd) prev.etd = cues.etd;
-        if(cues.timePref && !prev.timePref) prev.timePref = cues.timePref;
-        if(cues.urgent) prev.urgent = true;
-        if(!hasExplicitDate && cues.isTomorrow && prev.date === isoDate(new Date())) prev.date = shiftIsoDate(prev.date, 1);
+        if(ship.date && (!detectedHeaderDate || ship.date < detectedHeaderDate)){
+          if(hasExplicitDate || ship.date !== curDate) detectedHeaderDate = ship.date;
+        }
+      } else {
+        var hdrDate = extractSafeDateFromText(line, false);
+        if(hdrDate){
+          curDate = hdrDate;
+          hasExplicitDate = true;
+          if(!detectedHeaderDate || curDate < detectedHeaderDate) detectedHeaderDate = curDate;
+        } else if(parsed.length > 0 && !/^[\*\-•+]/.test(line)){
+          var prev = parsed[parsed.length - 1];
+          prev.note = prev.note ? (prev.note + " " + line) : line;
+          var cues = parseTimeCues(prev.note);
+          if(cues.etd && !prev.etd) prev.etd = cues.etd;
+          if(cues.timePref && !prev.timePref) prev.timePref = cues.timePref;
+          if(cues.urgent) prev.urgent = true;
+          if(!hasExplicitDate && cues.isTomorrow && prev.date === isoDate(new Date())) prev.date = shiftIsoDate(prev.date, 1);
+        }
       }
     }
 
@@ -2722,7 +2793,7 @@ textarea{min-height:92px;resize:vertical}
     };
   }
 
-  /* Lập chặng đi 100% XUÔI NƯỚC (tuyệt đối không đi ngược) — dùng khi quay về Cảng Rau Quả (K16) đậu chờ */
+  /* Lập chặng đi 100% XUÔI NƯỚC (tuyệt đối không đi ngược) — dùng khi quay về Cảng Rau Quả đậu chờ */
   function planStrictlyFavorableLeg(fromPort, toPort, depDate, curMin){
     var cfg = state.config;
     var baseFuelKm = Math.max(0.1, Number(cfg.runFuel) || 0.83);
@@ -2788,7 +2859,7 @@ textarea{min-height:92px;resize:vertical}
       };
     }
 
-    // 2 con nước ngược chiều (VD: từ Đồng Nai -> Mũi Đèn Đỏ [Nước Ròng] -> Cảng Rau Quả K16 [Nước Lớn])
+    // 2 con nước ngược chiều (VD: từ Đồng Nai -> Mũi Đèn Đỏ [Nước Ròng] -> Cảng Rau Quả [Nước Lớn])
     var bestPair = null;
     for(var wA = 0; wA <= 720; wA += 15){
       var rA = simulateSingleSegment(segs[0], depDate, curMin + wA);
@@ -3340,14 +3411,14 @@ textarea{min-height:92px;resize:vertical}
 
     // Chặng cuối chuyến:
     // - Bật tick -> quay về Bến nước Đồng Nai
-    // - Tắt tick & CÒN NƯỚC (tank > 0) -> mặc định về Cảng Rau Quả (K16) đậu chờ (LUÔN ĐI XUÔI NƯỚC, 0 km ngược)
+    // - Tắt tick & CÒN NƯỚC (tank > 0) -> mặc định về Cảng Rau Quả đậu chờ (LUÔN ĐI XUÔI NƯỚC, 0 km ngược)
     // - Tắt tick & HẾT NƯỚC (tank <= 0) -> vẫn quay về Bến nước Đồng Nai lấy nước mới
     var returnLegObj;
     var endMin = curMin;
-    var standbyPort = getPort("k16");
+    var standbyPort = getPort("rau_qua");
     var goStandbyK16 = (!includeReturn && tank > 0);
     var returnDestPort = goStandbyK16 ? standbyPort : PORTS[0];
-    var returnDestLabel = goStandbyK16 ? "Cảng Rau Quả (K16)" : "Bến nước Đồng Nai";
+    var returnDestLabel = goStandbyK16 ? "Cảng Rau Quả" : "Bến nước Đồng Nai";
     var forcedHomeEmpty = (!includeReturn && tank <= 0);
 
     if(curPort.id !== returnDestPort.id){
@@ -3435,7 +3506,7 @@ textarea{min-height:92px;resize:vertical}
         dist: 0, avgSpeed: cfg.speed, speedPct: 100, avgThrottle: cfg.favThrottle || 3,
         fuelPerKm: 0, fuelMult: 1, runMin: 0, fuelRun: 0,
         strongFavDist: 0, againstDist: 0, strongAgainstDist: 0, dominantState: "fav", avgSigned: 0,
-        tideLabel: goStandbyK16 ? ("Đang ở Cảng Rau Quả (K16) — đậu chờ tại chỗ (còn " + tank + " m³)") : "Đang ở Bến nước Đồng Nai",
+        tideLabel: goStandbyK16 ? ("Đang ở Cảng Rau Quả — đậu chờ tại chỗ (còn " + tank + " m³)") : "Đang ở Bến nước Đồng Nai",
         segNotes: [],
         isTwoTide: false, junctionName: "", segA: null, segB: null, midWait: null, midWaitMin: 0,
         seamlessTurnAtB: false, waitMin: 0, waitStartMin: curMin, departMin: curMin, arriveMin: curMin,
@@ -3701,7 +3772,7 @@ textarea{min-height:92px;resize:vertical}
     if(sim.totalWaitMin >= 15){
       parts.push("chờ dọc đường " + fmtDur(sim.totalWaitMin) + (sim.fuelSavedByWait >= 0.5 ? (" • lợi ~" + sim.fuelSavedByWait.toFixed(1).replace(".",",") + "L") : ""));
     }
-    if(sim.returnLeg && sim.returnLeg.isStandby) parts.push("còn " + sim.tankRemaining + "m³ → đậu chờ K16 (xuôi nước)");
+    if(sim.returnLeg && sim.returnLeg.isStandby) parts.push("còn " + sim.tankRemaining + "m³ → đậu chờ Rau Quả (xuôi nước)");
     if(kind === "far" && !(sim.dateInversionCount > 0)) parts.push("ra xa trước đón nước lớn về");
     return parts.join(" • ") + ".";
   }
@@ -4152,7 +4223,7 @@ textarea{min-height:92px;resize:vertical}
       var nextLeg = (idx + 1 < sim.legs.length) ? sim.legs[idx+1] : null;
       var nextName = nextLeg
         ? (nextLeg.refillBefore ? "Bến nước Đồng Nai (lấy nước cho Chuyến " + nextLeg.refillBefore.tripAfter + ")" : ("tàu #" + (idx+2) + " " + nextLeg.ship.name + " (" + shortPortName(nextLeg.port, nextLeg.ship) + ")"))
-        : (sim.returnLeg && sim.returnLeg.isStandby ? "Cảng Rau Quả (K16) đậu chờ" : "Bến nước Đồng Nai");
+        : (sim.returnLeg && sim.returnLeg.isStandby ? "Cảng Rau Quả đậu chờ" : "Bến nước Đồng Nai");
       if(l.waitMin >= 15){
         lines.push("• " + l.waitStartStr + " → " + l.waitEndStr + " (" + fmtDur(l.waitMin) + ") — ⚓ Dừng đậu chờ tại " + shortPortName(l.fromPort) + ": " + l.waitReason);
       }
@@ -4173,8 +4244,8 @@ textarea{min-height:92px;resize:vertical}
     });
     var rl = sim.returnLeg;
     if(rl && !rl.skipped && rl.dist > 0){
-      var dLbl = rl.isStandby ? "Cảng Rau Quả (K16)" : "Bến ĐN";
-      var arrVerb = rl.isStandby ? ("Đậu chờ K16 lúc " + rl.arriveStr + " (còn " + rl.tankRemaining + "m³)") : ("Cập bến " + rl.arriveStr);
+      var dLbl = rl.isStandby ? "Cảng Rau Quả" : "Bến ĐN";
+      var arrVerb = rl.isStandby ? ("Đậu chờ Rau Quả lúc " + rl.arriveStr + " (còn " + rl.tankRemaining + "m³)") : ("Cập bến " + rl.arriveStr);
       if(rl.waitMin >= 15){
         lines.push("• " + rl.waitStartStr + " → " + rl.waitEndStr + " (" + fmtDur(rl.waitMin) + ") — ⚓ Dừng đậu chờ: " + rl.waitReason);
       }
@@ -4188,7 +4259,7 @@ textarea{min-height:92px;resize:vertical}
         lines.push("• " + rl.departStr + " → " + rl.arriveStr + " (" + fmtDur(rl.runMin) + ") — " + (rl.isStandby ? "⚓ Xuôi nước về " : "↩️ Quay về ") + dLbl + " (" + rl.dist + "km • " + rl.avgSpeed + "km/h [" + rl.speedPct + "%] • " + rl.fuelPerKm + "L/km • " + rl.tideLabel + ") → " + arrVerb);
       }
     } else if(rl && rl.isStandby && rl.atDestAlready){
-      lines.push("• " + rl.arriveStr + " — ⚓ Đậu chờ tại chỗ ở Cảng Rau Quả (K16) (còn " + rl.tankRemaining + "m³ nước)");
+      lines.push("• " + rl.arriveStr + " — ⚓ Đậu chờ tại chỗ ở Cảng Rau Quả (còn " + rl.tankRemaining + "m³ nước)");
     }
     lines.push("————————————");
     lines.push("Tổng: " + sim.totalVol + "m³ • " + sim.totalKm + "km (ngược: " + sim.againstKm + "km, ròng mạnh: " + sim.strongAgainstKm + "km) • Dầu: " + sim.totalFuel + "L • Thời gian: " + fmtDur(sim.totalMin));
@@ -4219,16 +4290,16 @@ textarea{min-height:92px;resize:vertical}
     });
     var rl = sim.returnLeg;
     if(rl && !rl.skipped && rl.dist > 0){
-      var zDest = rl.isStandby ? "Cảng Rau Quả (K16)" : "Bến ĐN";
+      var zDest = rl.isStandby ? "Cảng Rau Quả" : "Bến ĐN";
       if(rl.waitMin >= 15) lines.push("   ⏳ " + rl.waitReason + " (" + rl.waitStartStr + "→" + rl.waitEndStr + ")");
       if(rl.isTwoTide && rl.midWait && rl.midWait.waitMin >= 15){
         lines.push("   🌊 Về 2 con nước: " + rl.segA.fromLabel + " → đậu " + rl.junctionName + " (" + rl.midWait.startStr + "→" + rl.midWait.endStr + ") → " + zDest);
       }
-      lines.push((rl.isStandby ? "⚓ Xuôi nước về K16 đậu chờ (còn " + rl.tankRemaining + "m³): " : "↩️ Về Bến ĐN: ") + rl.dist + "km (" + rl.avgSpeed + "km/h, ~" + rl.avgThrottle.toFixed(1).replace(".",",") + " ga, " + fmtDur(rl.runMin) + ") • " + (rl.isStandby ? "Cập K16 " : "Cập bến ") + rl.arriveStr);
+      lines.push((rl.isStandby ? "⚓ Xuôi nước về Cảng Rau Quả đậu chờ (còn " + rl.tankRemaining + "m³): " : "↩️ Về Bến ĐN: ") + rl.dist + "km (" + rl.avgSpeed + "km/h, ~" + rl.avgThrottle.toFixed(1).replace(".",",") + " ga, " + fmtDur(rl.runMin) + ") • " + (rl.isStandby ? "Cập Rau Quả " : "Cập bến ") + rl.arriveStr);
     } else if(rl && rl.isStandby && rl.atDestAlready){
-      lines.push("⚓ Đậu chờ tại chỗ ở Cảng Rau Quả (K16) • Còn " + rl.tankRemaining + "m³");
+      lines.push("⚓ Đậu chờ tại chỗ ở Cảng Rau Quả • Còn " + rl.tankRemaining + "m³");
     }
-    lines.push("Tổng: " + sim.totalVol + "m³ • " + sim.totalKm + "km (ngược: " + sim.againstKm + "km) • Dầu: " + sim.totalFuel + "L • Thời gian: " + fmtDur(sim.totalMin) + (rl && rl.isStandby ? " (đậu chờ K16)" : ""));
+    lines.push("Tổng: " + sim.totalVol + "m³ • " + sim.totalKm + "km (ngược: " + sim.againstKm + "km) • Dầu: " + sim.totalFuel + "L • Thời gian: " + fmtDur(sim.totalMin) + (rl && rl.isStandby ? " (đậu chờ Rau Quả)" : ""));
     return lines.join("\n");
   }
 
@@ -4291,7 +4362,7 @@ textarea{min-height:92px;resize:vertical}
     var syncedToday = hasSyncedTideFor(state.depDate);
     var effDepLbl = sim.effectiveDepStr || state.depTime;
     var endLbl = sim.returnLeg ? sim.returnLeg.arriveStr : fmtClock(sim.endMin);
-    var endPrefix = (sim.returnLeg && sim.returnLeg.isStandby) ? "K16 " : "";
+    var endPrefix = (sim.returnLeg && sim.returnLeg.isStandby) ? "Rau Quả " : "";
 
     var fp = Number(state.config.fuelPrice) || 20500;
     var fuelDiffDirect = Math.round((cmp.bestDirect.sim.totalFuel - sim.totalFuel) * 10) / 10;
@@ -4348,7 +4419,7 @@ textarea{min-height:92px;resize:vertical}
       notes.push("🚰 <strong>Chia " + (sim.refills.length + 1) + " chuyến:</strong> Về Bến ĐN lấy " + esc(sim.refills[0].waterLabel) + ".");
     }
     if(sim.returnLeg && sim.returnLeg.isStandby){
-      notes.push("⚓ <strong>Còn " + sim.returnLeg.tankRemaining + " m³:</strong> Xuôi nước về Cảng Rau Quả (K16) đậu chờ (cập " + sim.returnLeg.arriveStr + ").");
+      notes.push("⚓ <strong>Còn " + sim.returnLeg.tankRemaining + " m³:</strong> Xuôi nước về Cảng Rau Quả đậu chờ (cập " + sim.returnLeg.arriveStr + ").");
     } else if(sim.returnLeg && sim.returnLeg.forcedHomeEmpty){
       notes.push("↩️ <strong>Hết nước (0 m³):</strong> Tự động tính chặng quay về Bến Đồng Nai.");
     }
@@ -4475,7 +4546,7 @@ textarea{min-height:92px;resize:vertical}
     });
 
     var rl = sim.returnLeg;
-    var rlDestShort = (rl && rl.isStandby) ? "Cảng Rau Quả (K16)" : "Bến Đồng Nai";
+    var rlDestShort = (rl && rl.isStandby) ? "Cảng Rau Quả" : "Bến Đồng Nai";
     if(rl && !rl.skipped && rl.dist > 0){
       if(rl.waitMin >= 15){
         segs.push({
@@ -4521,7 +4592,7 @@ textarea{min-height:92px;resize:vertical}
       }
     }
 
-    var endPrefix = (rl && rl.isStandby) ? "K16 " : "Về ";
+    var endPrefix = (rl && rl.isStandby) ? "Rau Quả " : "Về ";
     markers.push({ m: sim.endMin, kind: "end", label: endPrefix + (rl ? rl.arriveStr : fmtClock(sim.endMin)), color: "#34d399" });
     return { segs: segs, markers: markers };
   }
@@ -4549,7 +4620,7 @@ textarea{min-height:92px;resize:vertical}
       }
       var rl = sim.returnLeg;
       return {
-        label: (rl && rl.isStandby) ? "⚓ Đã hoàn thành — Đậu chờ tại Cảng Rau Quả (K16)" : "🏁 Đã hoàn thành chuyến — Về đến Bến Đồng Nai",
+        label: (rl && rl.isStandby) ? "⚓ Đã hoàn thành — Đậu chờ tại Cảng Rau Quả" : "🏁 Đã hoàn thành chuyến — Về đến Bến Đồng Nai",
         detail: "Hoàn thành lúc " + (rl ? rl.arriveStr : fmtClock(sim.endMin)) + " • Tổng " + sim.totalKm + " km • Dầu " + sim.totalFuel + "L",
         sub: ""
       };
@@ -5150,7 +5221,7 @@ textarea{min-height:92px;resize:vertical}
         var nextLegD = (idx + 1 < simD.legs.length) ? simD.legs[idx+1] : null;
         var nextDest = nextLegD
           ? (nextLegD.refillBefore ? ('<strong>Bến Đồng Nai lấy nước</strong> (Chuyến ' + nextLegD.refillBefore.tripAfter + ')') : ('tàu #' + (idx+2) + ' <strong>' + esc(nextLegD.ship.name) + '</strong> (' + esc(shortPortName(nextLegD.port, nextLegD.ship)) + ')'))
-          : (simD.returnLeg && simD.returnLeg.isStandby ? '<strong>Cảng Rau Quả (K16) đậu chờ</strong>' : '<strong>Bến nước Đồng Nai</strong>');
+          : (simD.returnLeg && simD.returnLeg.isStandby ? '<strong>Cảng Rau Quả đậu chờ</strong>' : '<strong>Bến nước Đồng Nai</strong>');
 
         if(l.waitMin >= 15){
           anHtml += '<div class="tl-step wait"><span class="tl-dot"></span>';
@@ -5215,13 +5286,13 @@ textarea{min-height:92px;resize:vertical}
 
       var rlD = simD.returnLeg;
       if(rlD && !rlD.skipped && rlD.dist > 0){
-        var dNameD = rlD.isStandby ? 'Cảng Rau Quả (K16)' : 'Bến nước Đồng Nai';
-        var dActD = rlD.isStandby ? ('Đậu K16 ' + fmtDur(rlD.runMin)) : ('Về bến ' + fmtDur(rlD.runMin));
-        var dArrD = rlD.isStandby ? ('⚓ Đậu chờ K16 ' + rlD.arriveStr + ' (còn ' + rlD.tankRemaining + 'm³)') : ('🏁 Cập Bến Đồng Nai ' + rlD.arriveStr);
+        var dNameD = rlD.isStandby ? 'Cảng Rau Quả' : 'Bến nước Đồng Nai';
+        var dActD = rlD.isStandby ? ('Đậu Rau Quả ' + fmtDur(rlD.runMin)) : ('Về bến ' + fmtDur(rlD.runMin));
+        var dArrD = rlD.isStandby ? ('⚓ Đậu chờ Rau Quả ' + rlD.arriveStr + ' (còn ' + rlD.tankRemaining + 'm³)') : ('🏁 Cập Bến Đồng Nai ' + rlD.arriveStr);
         if(rlD.waitMin >= 15){
           anHtml += '<div class="tl-step wait"><span class="tl-dot"></span>';
           anHtml += '<div class="tl-time"><span>⚓ ' + rlD.waitStartStr + ' → ' + rlD.waitEndStr + '</span><span>Dừng ' + fmtDur(rlD.waitMin) + '</span></div>';
-          anHtml += '<div class="tl-desc"><strong>' + (rlD.isStandby ? 'Chờ con nước xuôi về Cảng Rau Quả (K16)' : 'Dừng đậu chờ con nước về bến') + '</strong></div>';
+          anHtml += '<div class="tl-desc"><strong>' + (rlD.isStandby ? 'Chờ con nước xuôi về Cảng Rau Quả' : 'Dừng đậu chờ con nước về bến') + '</strong></div>';
           anHtml += '<div class="tl-sub">' + esc(rlD.waitReason) + '</div></div>';
         }
         if(rlD.isTwoTide && rlD.segA && rlD.segB){
@@ -5252,8 +5323,8 @@ textarea{min-height:92px;resize:vertical}
         }
       } else if(rlD && rlD.isStandby && rlD.atDestAlready){
         anHtml += '<div class="tl-step done"><span class="tl-dot"></span>';
-        anHtml += '<div class="tl-time"><span>⚓ ' + rlD.arriveStr + ' • ĐẬU CHỜ K16</span><span>0.0 km</span></div>';
-        anHtml += '<div class="tl-desc">Đang ở ngay <strong>Cảng Rau Quả (K16)</strong> — đậu chờ tại chỗ (còn <strong>' + rlD.tankRemaining + ' m³</strong> nước)</div></div>';
+        anHtml += '<div class="tl-time"><span>⚓ ' + rlD.arriveStr + ' • ĐẬU CHỜ RAU QUẢ</span><span>0.0 km</span></div>';
+        anHtml += '<div class="tl-desc">Đang ở ngay <strong>Cảng Rau Quả</strong> — đậu chờ tại chỗ (còn <strong>' + rlD.tankRemaining + ' m³</strong> nước)</div></div>';
       }
       anHtml += '</div>';
 
