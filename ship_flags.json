@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-12-21",
+  "notes": "Danh bạ quốc tịch tàu đồng bộ GitHub cho Điều Độ Sà Lan (vn = Tàu Việt Nam, foreign = Tàu nước ngoài). Có thể thêm tàu trực tiếp tại đây hoặc bấm 'Copy ship_flags.json' trong mục Cài Đặt của app để dán cập nhật.",
+  "vn_prefixes": [
+    "VIET THUAN",
+    "DONG BAC",
+    "HAI AN",
+    "TRUONG THANH",
+    "HOANG ANH",
+    "VIET HAI",
+    "THANH DAT",
+    "THANH CONG",
+    "PHUONG DONG",
+    "VINASHIP",
+    "VOSCO",
+    "NOSCO",
+    "BIEN DONG",
+    "VINALINES",
+    "TAN CANG",
+    "PETROLIMEX",
+    "SAI GON",
+    "HA LONG",
+    "HAI PHONG",
+    "NAM PHAT",
+    "PHUC THUAN",
+    "AN BINH",
+    "BINH MINH",
+    "QUOC BAO",
+    "HOA BINH",
+    "DAI DUONG",
+    "THAI BINH",
+    "THANG LONG",
+    "MINH KHANG",
+    "GIA BAO",
+    "PHU AN",
+    "TIN NGHIA",
+    "SONG THAO",
+    "VIET LONG",
+    "TIEN PHONG",
+    "HOANG GIA"
+  ],
+  "ships": {
+    "VIET THUAN 11-07": {
+      "flag": "vn",
+      "country": "VN"
+    }
+  }
+}

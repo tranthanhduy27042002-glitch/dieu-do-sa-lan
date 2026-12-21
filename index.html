@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AI Điều Độ & Báo Giá Sà Lan v5.6.5</title>
+<title>AI Điều Độ & Báo Giá Sà Lan v5.6.6</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
@@ -799,6 +799,40 @@ textarea{min-height:92px;resize:vertical}
   font-size:11.5px;color:var(--muted);margin-bottom:8px;
 }
 
+
+.flag-seg{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  background:#070e1d;border:1px solid var(--border);border-radius:9px;
+  padding:3px;margin-top:6px;width:100%;
+}
+.flag-btn{
+  background:transparent;border:1px solid transparent;border-radius:6px;
+  padding:5px 4px;font-size:11.5px;font-weight:700;color:var(--muted);
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.flag-btn.active-vn{background:rgba(16,185,129,.18);border-color:rgba(16,185,129,.55);color:#6ee7b7}
+.flag-btn.active-foreign{background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.55);color:#fcd34d}
+.flag-btn.active-unknown{background:rgba(148,163,184,.16);border-color:rgba(148,163,184,.45);color:#e2e8f0}
+.flag-meta-row{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:4px;font-size:11px;color:var(--muted);flex-wrap:wrap;
+}
+.flag-hint-btn{
+  background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.4);border-radius:999px;
+  padding:1px 7px;font-size:10.5px;font-weight:700;color:#7dd3fc;cursor:pointer;
+}
+.sch-flag-tag{
+  font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;border:1px solid transparent;
+}
+.sch-flag-tag.vn{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.42);color:#6ee7b7}
+.sch-flag-tag.foreign{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.48);color:#fcd34d}
+.sch-flag-tag.unknown{background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.35);color:#cbd5e1}
+.q-flag-warn{
+  background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.45);
+  border-radius:9px;padding:7px 9px;margin-bottom:9px;font-size:11.5px;color:#fde68a;line-height:1.4;
+}
+
 @media (max-width:390px){
   .app-header{padding:8px 8px;gap:4px}
   .brand{font-size:13px}
@@ -813,7 +847,7 @@ textarea{min-height:92px;resize:vertical}
 <body>
 
 <header class="app-header">
-  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.6.5</span></div>
+  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.6.6</span></div>
   <div class="header-pills">
     <div id="liveClock" class="clock-pill">--/-- • --:--</div>
     <div id="tideSyncBadge" class="status-pill">• v7.1.2</div>
@@ -889,7 +923,7 @@ textarea{min-height:92px;resize:vertical}
     <div class="card" id="aiDispatchCard">
       <div class="card-head">
         <span class="card-title">3. AI Điều độ tối ưu</span>
-        <span class="badge badge-purple">AI v5.6.5</span>
+        <span class="badge badge-purple">AI v5.6.6</span>
       </div>
       <div class="ai-subtabs" role="tablist">
         <button type="button" class="ai-subtab-btn active" data-action="ai-subtab" data-sub="analysis">🧠 Phân tích</button>
@@ -1074,6 +1108,7 @@ textarea{min-height:92px;resize:vertical}
           <div class="cfg-field"><label>🛂 Tiền Biên phòng (đ)</label><input type="number" id="cfgDefBorderFee" step="50000"></div>
           <div class="cfg-field"><label>📄 Đăng ký giấy tờ (đ)</label><input type="number" id="cfgDefPaperFee" step="50000"></div>
         </div>
+        <label class="chk-row" style="margin-top:9px;margin-bottom:2px"><input type="checkbox" id="cfgAutoBorderForeign"> 🛂 Tự động tick Biên phòng cho <strong>Tàu nước ngoài</strong> (không tự áp cho tàu VN / Chưa rõ)</label>
         <div class="cfg-note">💡 Chỉ tự động cộng phí cảng cho <strong>K1–K10, K12, K13, SG Hiệp Phước (900k)</strong> và <strong>toàn bộ Lotus K16–K18 (550k)</strong>. Các cảng khác, phao &amp; khu neo mặc định <strong>không thêm phí cảng (0đ)</strong>.</div>
       </div>
     </div>
@@ -1141,19 +1176,28 @@ textarea{min-height:92px;resize:vertical}
       </div>
     </div>
 
-    <!-- Nhóm 4: Đồng bộ GitHub & Cập nhật OTA (thu gọn mặc định) -->
-    <div class="acc-card" data-acc="ota">
+    <!-- Nhóm 4: Đồng bộ GitHub & Cập nhật OTA -->
+    <div class="acc-card open" data-acc="ota">
       <button type="button" class="acc-head" data-action="toggle-acc" data-acc="ota">
         <div class="acc-title-wrap">
-          <span class="acc-title">☁️ GitHub Thủy Triều & OTA</span>
-          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.6.5</span>
+          <span class="acc-title">☁️ GitHub Thủy Triều, Quốc Tịch Tàu &amp; OTA</span>
+          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.6.6</span>
         </div>
         <div class="acc-right">
-          <span class="badge badge-green">v5.6.5</span>
+          <span class="badge badge-green">v5.6.6</span>
           <span class="acc-arrow">▾</span>
         </div>
       </button>
       <div class="acc-body">
+        <div class="field">
+          <label>Link dữ liệu quốc tịch tàu GitHub (ship_flags.json / Lịch tàu JSON)</label>
+          <input type="text" id="cfgShipFlagsUrl" placeholder="./ship_flags.json hoặc link GitHub Raw">
+        </div>
+        <div class="btn-row" style="margin-top:0;margin-bottom:7px">
+          <button type="button" class="btn btn-green btn-xs" data-action="sync-ship-flags">🔄 Đồng bộ tàu GitHub</button>
+          <button type="button" class="btn btn-ghost btn-xs" data-action="export-ship-flags">📋 Copy ship_flags.json</button>
+        </div>
+        <div id="shipFlagsStatusText" style="font-size:11.5px;color:#93c5fd;margin-bottom:10px;line-height:1.4"></div>
         <div class="field">
           <label>Link tide_data.json (GitHub Raw)</label>
           <input type="text" id="cfgTideUrl">
@@ -1200,12 +1244,15 @@ textarea{min-height:92px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "5.6.5";
-  var APP_BUILD = 565;
+  var APP_VERSION = "5.6.6";
+  var APP_BUILD = 566;
   var STORAGE_KEY = "barge_ai_v380_state";
   var TIDE_CACHE_KEY = "barge_ai_v380_tide_cache";
+  var SHIP_FLAGS_CACHE_KEY = "barge_ai_v380_ship_flags_cache";
+  var SHIP_FLAGS_USER_KEY = "barge_ai_v380_ship_flags_user";
 
   var DEFAULT_TIDE_URL = "https://raw.githubusercontent.com/tranthanhduy27042002-glitch/lich.thuy.trieu/main/tide_data.json";
+  var DEFAULT_SHIP_FLAGS_URL = "./ship_flags.json";
   var DEFAULT_OTA_URL = "./version.json";
 
   var DEFAULT_STATIONS = {
@@ -1313,7 +1360,8 @@ textarea{min-height:92px;resize:vertical}
     priceNear: 50000, priceMid: 55000, priceFar: 65000, priceVeryFar: 80000,
     catDnFee: 100000, catTram6Fee: 200000, catTramSgFee: 200000, catTram1Fee: 200000, catTram5Fee: 200000,
     defPortFee: 0, portFeeSg: 900000, portFeeLotus: 550000, defBorderFee: 300000, defPaperFee: 200000,
-    tideUrl: DEFAULT_TIDE_URL, otaUrl: DEFAULT_OTA_URL,
+    tideUrl: DEFAULT_TIDE_URL, shipFlagsUrl: DEFAULT_SHIP_FLAGS_URL, otaUrl: DEFAULT_OTA_URL,
+    autoBorderForeign: true,
     aiGoal: "balanced", aiRespectNotes: true, aiAutoTide: true, aiSmartWait: true, aiIncludeReturn: true
   };
 
@@ -1361,6 +1409,24 @@ textarea{min-height:92px;resize:vertical}
     stations: DEFAULT_STATIONS,
     days: {}
   };
+
+  var DEFAULT_VN_PREFIXES = [
+    "VIET THUAN","DONG BAC","HAI AN","TRUONG THANH","HOANG ANH","VIET HAI",
+    "THANH DAT","THANH CONG","PHUONG DONG","VINASHIP","VOSCO","NOSCO",
+    "BIEN DONG","VINALINES","TAN CANG","PETROLIMEX","SAI GON","HA LONG",
+    "HAI PHONG","NAM PHAT","PHUC THUAN","AN BINH","BINH MINH","QUOC BAO",
+    "HOA BINH","DAI DUONG","THAI BINH","THANG LONG","MINH KHANG","GIA BAO",
+    "PHU AN","TIN NGHIA","SONG THAO","VIET LONG","TIEN PHONG","HOANG GIA"
+  ];
+
+  var shipFlagsData = {
+    updated_at: "Chưa đồng bộ",
+    ships: {},
+    imos: {},
+    vn_prefixes: DEFAULT_VN_PREFIXES.slice()
+  };
+
+  var userShipFlags = {};
 
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   function esc(str){
@@ -1781,6 +1847,344 @@ textarea{min-height:92px;resize:vertical}
       });
   }
 
+  /* ===== LÕI ĐỒNG BỘ QUỐC TỊCH TÀU TỪ GITHUB + BỘ NHỚ TỰ HỌC (CHỐNG NHẦM LẪN) ===== */
+  function normalizeShipFlagKey(name){
+    return stripAccent(name || "")
+      .replace(/^(?:t[àa]u\s*[:\-–]?|m\/?v\s+|m\/?t\s+)\s*/i, "")
+      .replace(/[^a-z0-9\-\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toUpperCase();
+  }
+
+  function classifyRawFlagValue(rawFlag, rawMmsi){
+    var mmsiStr = String(rawMmsi || "").replace(/\D/g, "");
+    var raw = stripAccent(String(rawFlag || "")).replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    if(raw){
+      if(/^(?:vn|vnm|viet nam|vietnam|noi dia|tau viet|viet)$/.test(raw) || raw.indexOf("viet nam") !== -1 || raw.indexOf("vietnam") !== -1){
+        return { flag: "vn", country: "VN" };
+      }
+      if(/^(?:foreign|ngoai|nuoc ngoai|quoc te|intl|international)$/.test(raw) || raw.indexOf("nuoc ngoai") !== -1 || raw.indexOf("tau ngoai") !== -1){
+        return { flag: "foreign", country: "" };
+      }
+      if(/^[a-z]{2,3}$/.test(raw) || raw.length >= 4){
+        return { flag: "foreign", country: raw.toUpperCase().slice(0, 12) };
+      }
+    }
+    if(mmsiStr.length === 9){
+      if(mmsiStr.slice(0, 3) === "574") return { flag: "vn", country: "VN" };
+      return { flag: "foreign", country: "MMSI:" + mmsiStr.slice(0, 3) };
+    }
+    return null;
+  }
+
+  function parseShipFlagsPayload(data){
+    var shipsMap = {};
+    var imosMap = {};
+    var prefixes = DEFAULT_VN_PREFIXES.slice();
+    var updatedAt = (data && (data.updated_at || data.updatedAt || data.date)) || vnDateShort(isoDate(new Date()));
+
+    function addEntry(rawName, rawFlag, country, imo, mmsi){
+      var cls = classifyRawFlagValue(rawFlag || country, mmsi);
+      if(!cls) return;
+      var rec = {
+        flag: cls.flag,
+        country: (country ? String(country).toUpperCase().slice(0, 12) : cls.country) || (cls.flag === "vn" ? "VN" : "")
+      };
+      var k = normalizeShipFlagKey(rawName);
+      if(k && k.length >= 2) shipsMap[k] = rec;
+      var imoClean = String(imo || "").replace(/\D/g, "");
+      if(imoClean.length === 7) imosMap[imoClean] = rec;
+    }
+
+    function ingestArray(arr){
+      if(!Array.isArray(arr)) return;
+      for(var i = 0; i < arr.length; i++){
+        var it = arr[i];
+        if(!it || typeof it !== "object") continue;
+        var nm = it.name || it.shipName || it.ship_name || it.vessel || it.vesselName || it.vessel_name || it.ten_tau || "";
+        var fl = it.flag || it.flagType || it.quoc_tich || it.quocTich || it.nationality || it.country || it.co_tau || (it.spec && (it.spec.flag || it.spec.quoc_tich || it.spec.nationality)) || (it.details && (it.details.flag || it.details.quoc_tich || it.details.nationality)) || "";
+        var ct = it.country || it.flag_code || it.countryCode || "";
+        var imo = it.imo || it.IMO || (it.spec && it.spec.imo) || (it.details && it.details.imo) || "";
+        var mmsi = it.mmsi || it.MMSI || (it.spec && it.spec.mmsi) || (it.details && it.details.mmsi) || "";
+        addEntry(nm, fl, ct, imo, mmsi);
+      }
+    }
+
+    if(Array.isArray(data)){
+      ingestArray(data);
+    } else if(data && typeof data === "object"){
+      if(Array.isArray(data.vn_prefixes) && data.vn_prefixes.length){
+        var seenP = {};
+        prefixes = [];
+        data.vn_prefixes.forEach(function(p){
+          var np = normalizeShipFlagKey(p);
+          if(np && !seenP[np]){ seenP[np] = true; prefixes.push(np); }
+        });
+      }
+      if(Array.isArray(data.ships)) ingestArray(data.ships);
+      else if(data.ships && typeof data.ships === "object"){
+        Object.keys(data.ships).forEach(function(k){
+          var v = data.ships[k];
+          if(typeof v === "string") addEntry(k, v, "", "", "");
+          else if(v && typeof v === "object") addEntry(v.name || k, v.flag || v.flagType || v.quoc_tich || v.nationality, v.country || "", v.imo || "", v.mmsi || "");
+        });
+      }
+      if(Array.isArray(data.vessels)) ingestArray(data.vessels);
+      if(Array.isArray(data.data)) ingestArray(data.data);
+      if(Array.isArray(data.arrivals)) ingestArray(data.arrivals);
+      if(Array.isArray(data.departures)) ingestArray(data.departures);
+      if(Array.isArray(data.movements)) ingestArray(data.movements);
+      if(data.imos && typeof data.imos === "object"){
+        Object.keys(data.imos).forEach(function(im){
+          var v = data.imos[im];
+          var cls = typeof v === "string" ? classifyRawFlagValue(v, "") : (v && classifyRawFlagValue(v.flag || v.country, v.mmsi));
+          if(cls){
+            var imC = String(im).replace(/\D/g, "");
+            if(imC.length === 7) imosMap[imC] = { flag: cls.flag, country: (v && v.country) || cls.country };
+          }
+        });
+      }
+    }
+
+    return {
+      updated_at: updatedAt,
+      ships: shipsMap,
+      imos: imosMap,
+      vn_prefixes: prefixes
+    };
+  }
+
+  function loadShipFlagsCache(){
+    try {
+      var raw = localStorage.getItem(SHIP_FLAGS_CACHE_KEY);
+      if(raw){
+        var parsed = JSON.parse(raw);
+        if(parsed && typeof parsed === "object"){
+          shipFlagsData = {
+            updated_at: parsed.updated_at || "Offline",
+            ships: parsed.ships || {},
+            imos: parsed.imos || {},
+            vn_prefixes: Array.isArray(parsed.vn_prefixes) && parsed.vn_prefixes.length ? parsed.vn_prefixes : DEFAULT_VN_PREFIXES.slice()
+          };
+        }
+      }
+    } catch(e){}
+    try {
+      var rawU = localStorage.getItem(SHIP_FLAGS_USER_KEY);
+      if(rawU){
+        var parsedU = JSON.parse(rawU);
+        if(parsedU && typeof parsedU === "object") userShipFlags = parsedU;
+      }
+    } catch(e){}
+  }
+
+  function saveUserShipFlags(){
+    try { localStorage.setItem(SHIP_FLAGS_USER_KEY, JSON.stringify(userShipFlags)); } catch(e){}
+  }
+
+  function detectFlagFromNoteText(note){
+    var n = stripAccent(note || "");
+    if(!n) return null;
+    if(/(?:tau\s*ngoai|nuoc\s*ngoai|quoc\s*te|foreign|xuat\s*canh|nhap\s*canh|co\s*(?:panama|singapore|liberia|marshall|hong\s*kong|trung\s*quoc|han\s*quoc|nhat\s*ban|malaysia|thai\s*lan|indonesia|cyprus|malta|belize|bahamas)|flag\s*(?:pan|sgp|lbr|mhl|hkg|chn|kor|jpn))/.test(n)){
+      return { flagType: "foreign", flagCountry: "" };
+    }
+    if(/(?:tau\s*viet|noi\s*dia|co\s*vn|co\s*viet\s*nam|flag\s*(?:vn|vnm))/.test(n)){
+      return { flagType: "vn", flagCountry: "VN" };
+    }
+    return null;
+  }
+
+  function guessFlagSoftFromName(rawName){
+    var raw = String(rawName || "").trim();
+    if(!raw) return "";
+    if(/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(raw)){
+      return "vn";
+    }
+    var key = normalizeShipFlagKey(raw);
+    var prefixes = (shipFlagsData && shipFlagsData.vn_prefixes) || DEFAULT_VN_PREFIXES;
+    for(var i = 0; i < prefixes.length; i++){
+      var p = prefixes[i];
+      if(key === p || key.indexOf(p + " ") === 0 || key.indexOf(p + "-") === 0){
+        return "vn";
+      }
+    }
+    return "";
+  }
+
+  function extractImoFromText(text){
+    var m = String(text || "").match(/imo\s*[:#\-]?\s*(\d{7})/i);
+    return m ? m[1] : "";
+  }
+
+  function resolveShipFlag(s, preserveUser){
+    if(!s) return;
+    if(preserveUser && s.flagSource === "user" && (s.flagType === "vn" || s.flagType === "foreign")){
+      s.flagGuess = "";
+      return;
+    }
+
+    var noteHit = detectFlagFromNoteText(s.note || "");
+    if(noteHit){
+      s.flagType = noteHit.flagType;
+      s.flagSource = "note";
+      s.flagCountry = noteHit.flagCountry || "";
+      s.flagGuess = "";
+      return;
+    }
+
+    var imo = s.imo || extractImoFromText((s.name || "") + " " + (s.note || ""));
+    if(imo && shipFlagsData.imos && shipFlagsData.imos[imo]){
+      var ghImo = shipFlagsData.imos[imo];
+      s.flagType = ghImo.flag;
+      s.flagSource = "github";
+      s.flagCountry = ghImo.country || "";
+      s.flagGuess = "";
+      return;
+    }
+
+    var key = normalizeShipFlagKey(s.name);
+    if(key && shipFlagsData.ships && shipFlagsData.ships[key]){
+      var ghShip = shipFlagsData.ships[key];
+      s.flagType = ghShip.flag;
+      s.flagSource = "github";
+      s.flagCountry = ghShip.country || "";
+      s.flagGuess = "";
+      return;
+    }
+
+    if(key && userShipFlags && userShipFlags[key]){
+      var uRec = userShipFlags[key];
+      var uFlag = typeof uRec === "string" ? uRec : uRec.flag;
+      if(uFlag === "vn" || uFlag === "foreign"){
+        s.flagType = uFlag;
+        s.flagSource = "history";
+        s.flagCountry = (uRec && uRec.country) || (uFlag === "vn" ? "VN" : "");
+        s.flagGuess = "";
+        return;
+      }
+    }
+
+    s.flagType = "unknown";
+    s.flagSource = "";
+    s.flagCountry = "";
+    s.flagGuess = guessFlagSoftFromName(s.name);
+  }
+
+  function applyFlagBorderRule(s, forceOverrideManual){
+    if(!s) return;
+    if(state.config.autoBorderForeign === false) return;
+    var q = ensureShipQuote(s);
+    if(q.borderManual && !forceOverrideManual) return;
+    if(forceOverrideManual) q.borderManual = false;
+    q.hasBorderFee = (s.flagType === "foreign");
+  }
+
+  function refreshAllShipFlags(preserveUser){
+    state.ships.forEach(function(s){
+      var prev = s.flagType || "unknown";
+      resolveShipFlag(s, preserveUser !== false);
+      if(s.flagType !== prev){
+        applyFlagBorderRule(s, false);
+      }
+    });
+  }
+
+  function setShipFlagByUser(idx, newFlag){
+    var s = state.ships[idx];
+    if(!s) return;
+    var val = (newFlag === "vn" || newFlag === "foreign") ? newFlag : "unknown";
+    var key = normalizeShipFlagKey(s.name);
+    if(val === "unknown"){
+      s.flagType = "unknown";
+      s.flagSource = "";
+      s.flagCountry = "";
+      s.flagGuess = guessFlagSoftFromName(s.name);
+      if(key && userShipFlags[key]){ delete userShipFlags[key]; saveUserShipFlags(); }
+    } else {
+      s.flagType = val;
+      s.flagSource = "user";
+      s.flagCountry = val === "vn" ? "VN" : (s.flagCountry && s.flagCountry !== "VN" ? s.flagCountry : "");
+      s.flagGuess = "";
+      if(key){
+        userShipFlags[key] = { flag: val, country: s.flagCountry, updated_at: isoDate(new Date()) };
+        saveUserShipFlags();
+      }
+    }
+    applyFlagBorderRule(s, true);
+    saveState();
+    renderAll();
+    if(val === "foreign"){
+      showToast("🌐 Đã lưu " + s.name + " = Tàu nước ngoài" + (state.config.autoBorderForeign !== false ? " • Đã bật Biên phòng" : ""));
+    } else if(val === "vn"){
+      showToast("🇻🇳 Đã lưu " + s.name + " = Tàu Việt Nam (đã nhớ cho lần sau)");
+    } else {
+      showToast("❓ Đã đặt " + s.name + " về Chưa rõ quốc tịch");
+    }
+  }
+
+  function buildExportShipFlagsJson(){
+    var mergedShips = {};
+    Object.keys(shipFlagsData.ships || {}).forEach(function(k){
+      mergedShips[k] = Object.assign({}, shipFlagsData.ships[k]);
+    });
+    Object.keys(userShipFlags || {}).forEach(function(k){
+      var u = userShipFlags[k];
+      var fl = typeof u === "string" ? u : (u && u.flag);
+      if(fl === "vn" || fl === "foreign"){
+        mergedShips[k] = {
+          flag: fl,
+          country: (u && u.country) || (fl === "vn" ? "VN" : "")
+        };
+      }
+    });
+    var sortedShips = {};
+    Object.keys(mergedShips).sort().forEach(function(k){ sortedShips[k] = mergedShips[k]; });
+    var out = {
+      version: "1.0",
+      updated_at: isoDate(new Date()),
+      vn_prefixes: (shipFlagsData.vn_prefixes && shipFlagsData.vn_prefixes.length) ? shipFlagsData.vn_prefixes : DEFAULT_VN_PREFIXES,
+      ships: sortedShips
+    };
+    return JSON.stringify(out, null, 2);
+  }
+
+  function syncShipFlagsFromGitHub(silent){
+    var url = (state.config.shipFlagsUrl || DEFAULT_SHIP_FLAGS_URL).trim();
+    if(!url) return;
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 5000) : null;
+    fetch(url + (url.indexOf("?")>-1 ? "&" : "?") + "t=" + Date.now(), ctrl ? { signal: ctrl.signal } : {})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(raw){
+        if(timer) clearTimeout(timer);
+        var parsed = parseShipFlagsPayload(raw);
+        var ghCount = Object.keys(parsed.ships).length;
+        var imoCount = Object.keys(parsed.imos).length;
+        shipFlagsData = parsed;
+        try { localStorage.setItem(SHIP_FLAGS_CACHE_KEY, JSON.stringify(parsed)); } catch(e){}
+        refreshAllShipFlags(true);
+        saveState();
+        renderAll();
+        if(!silent){
+          showToast("✓ Đã đồng bộ " + Math.max(ghCount, imoCount) + " tàu từ GitHub");
+        }
+      })
+      .catch(function(){
+        if(timer) clearTimeout(timer);
+        if(!silent) showToast("Chưa tải được ship_flags.json từ GitHub (đang dùng bộ nhớ máy)");
+        renderSettings();
+      });
+  }
+
+  function flagSourceShortText(s){
+    if(s.flagSource === "github") return "GitHub ✓" + (s.flagCountry && s.flagCountry !== "VN" ? (" • " + s.flagCountry) : "");
+    if(s.flagSource === "user") return "Đã chọn";
+    if(s.flagSource === "history") return "Tự học";
+    if(s.flagSource === "note") return "Từ ghi chú";
+    return "Chưa xác nhận";
+  }
+
   /* ===== BỘ ĐỌC TÊN TÀU, VỊ TRÍ & KHUNG GIỜ HẸN ===== */
   function matchKeywordSafe(normText, kw){
     if(kw.length <= 4 && /^[a-z0-9\s\-]+$/.test(kw)){
@@ -2005,7 +2409,7 @@ textarea{min-height:92px;resize:vertical}
       shipDate = shiftIsoDate(curDate, 1);
     }
 
-    return {
+    var shipObj = {
       id: "s_" + Date.now() + "_" + idx,
       name: name,
       vol: vol,
@@ -2017,8 +2421,14 @@ textarea{min-height:92px;resize:vertical}
       etd: cues.etd,
       urgent: cues.urgent,
       timePref: cues.timePref,
+      flagType: "unknown",
+      flagSource: "",
+      flagCountry: "",
+      flagGuess: "",
       done: false
     };
+    resolveShipFlag(shipObj, false);
+    return shipObj;
   }
 
   function parseMessages(append, silentToast){
@@ -2071,6 +2481,7 @@ textarea{min-height:92px;resize:vertical}
           if(cues.timePref && !prev.timePref) prev.timePref = cues.timePref;
           if(cues.urgent) prev.urgent = true;
           if(!hasExplicitDate && cues.isTomorrow && prev.date === isoDate(new Date())) prev.date = shiftIsoDate(prev.date, 1);
+          resolveShipFlag(prev, true);
         }
       }
     }
@@ -5432,12 +5843,15 @@ textarea{min-height:92px;resize:vertical}
   function ensureShipQuote(s){
     var port = getPort(s.portId, s.portRaw);
     var stdPrice = calcStandardShipPrice(port.km, s.vol);
+    if(!s.flagType) resolveShipFlag(s, true);
+    var autoBorderInit = (state.config.autoBorderForeign !== false && s.flagType === "foreign");
     if(!s.quote || typeof s.quote !== "object"){
       s.quote = {
         unitPrice: stdPrice,
         priceManual: false,
         hasPortFee: !!port.hasPortFee,
-        hasBorderFee: false,
+        hasBorderFee: autoBorderInit,
+        borderManual: false,
         hasPaperFee: false,
         customPortFee: null,
         customBorderFee: null,
@@ -5561,7 +5975,11 @@ textarea{min-height:92px;resize:vertical}
       html += '<div class="' + cardCls + '">';
       html += '<div class="sch-top">';
       html += '<div class="sch-ord">';
+      if(!s.flagType) resolveShipFlag(s, true);
+      var fTypeS = s.flagType || "unknown";
+      var fTagTxt = fTypeS === "vn" ? "🇻🇳 VN" : (fTypeS === "foreign" ? ("🌐 " + (s.flagCountry && s.flagCountry !== "VN" ? s.flagCountry : "Ngoại")) : (s.flagGuess === "vn" ? "❓ VN?" : "❓"));
       html += s.done ? '<span class="sch-done-tag">Đã xong</span>' : ('<span>Thứ tự #' + activeOrderNum + '</span>');
+      html += '<span class="sch-flag-tag ' + fTypeS + '">' + esc(fTagTxt) + '</span>';
       if(s.urgent && !s.done) html += '<span class="sch-urg-tag">Gấp</span>';
       html += '</div>';
       html += '<button type="button" class="sch-done-btn ' + (s.done ? 'is-done' : '') + '" data-action="toggle-done" data-idx="' + idx + '">' + (s.done ? 'Đã xong' : 'Xong') + '</button>';
@@ -5577,6 +5995,12 @@ textarea{min-height:92px;resize:vertical}
       if(isExp){
         html += '<div class="sc-editor">';
         html += '<div class="field"><label>Tên tàu</label><input type="text" data-field="name" data-idx="' + idx + '" value="' + esc(s.name) + '"></div>';
+        html += '<div class="field"><label>Quốc tịch tàu (' + esc(flagSourceShortText(s)) + ')</label>';
+        html += '<div class="flag-seg" style="margin-top:0">';
+        html += '<button type="button" class="flag-btn ' + (fTypeS==="vn"?"active-vn":"") + '" data-action="set-ship-flag" data-idx="' + idx + '" data-flag="vn">🇻🇳 Tàu Việt</button>';
+        html += '<button type="button" class="flag-btn ' + (fTypeS==="foreign"?"active-foreign":"") + '" data-action="set-ship-flag" data-idx="' + idx + '" data-flag="foreign">🌐 Nước ngoài</button>';
+        html += '<button type="button" class="flag-btn ' + (fTypeS==="unknown"?"active-unknown":"") + '" data-action="set-ship-flag" data-idx="' + idx + '" data-flag="unknown">❓ Chưa rõ</button>';
+        html += '</div></div>';
         html += '<div class="btn-row" style="margin-top:0;margin-bottom:7px">';
         html += '<button type="button" class="btn btn-ghost btn-xs" data-action="open-port-modal" data-idx="' + idx + '">Đổi cảng / phao</button>';
         html += '<button type="button" class="btn ' + (s.urgent ? 'btn-danger' : 'btn-ghost') + ' btn-xs" data-action="toggle-urgent" data-idx="' + idx + '">' + (s.urgent ? 'Đang ưu tiên gấp' : 'Đánh dấu gấp') + '</button>';
@@ -5913,6 +6337,10 @@ textarea{min-height:92px;resize:vertical}
 
     if(!listBox) return;
     var sHtml = "";
+    var unknownFlagCount = data.items.filter(function(it){ return (it.ship.flagType || "unknown") === "unknown"; }).length;
+    if(unknownFlagCount > 0){
+      sHtml += '<div class="q-flag-warn">⚠️ Còn <strong>' + unknownFlagCount + ' tàu</strong> chưa rõ quốc tịch (VN / Ngoại) — bấm chọn bên dưới để áp đúng phí Biên phòng &amp; lưu tự học cho lần sau.</div>';
+    }
     data.items.forEach(function(it, orderIdx){
       var sIdx = state.ships.indexOf(it.ship);
       var q = it.quote;
@@ -5934,7 +6362,18 @@ textarea{min-height:92px;resize:vertical}
       sHtml += '<button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px" data-action="toggle-q-custom" data-idx="' + sIdx + '" title="Sửa số tiền phí riêng">' + (isExpCustom ? '▲' : '✏️') + '</button>';
       sHtml += '</div></div>';
 
+      var qFlag = it.ship.flagType || "unknown";
       sHtml += '<div style="font-size:11.5px;color:var(--muted)">📍 ' + esc(shortPortName(it.port, it.ship)) + ' • Dầu ~' + it.legFuelL + 'L (' + fmtK(it.legFuelCost) + ') • CAT ' + fmtK(it.shipCatShare) + '</div>';
+      sHtml += '<div class="flag-seg">';
+      sHtml += '<button type="button" class="flag-btn ' + (qFlag==="vn"?"active-vn":"") + '" data-action="set-ship-flag" data-idx="' + sIdx + '" data-flag="vn">🇻🇳 Tàu Việt</button>';
+      sHtml += '<button type="button" class="flag-btn ' + (qFlag==="foreign"?"active-foreign":"") + '" data-action="set-ship-flag" data-idx="' + sIdx + '" data-flag="foreign">🌐 Nước ngoài' + (qFlag==="foreign" && it.ship.flagCountry && it.ship.flagCountry !== "VN" ? (' (' + esc(it.ship.flagCountry) + ')') : '') + '</button>';
+      sHtml += '<button type="button" class="flag-btn ' + (qFlag==="unknown"?"active-unknown":"") + '" data-action="set-ship-flag" data-idx="' + sIdx + '" data-flag="unknown">❓ Chưa rõ</button>';
+      sHtml += '</div>';
+      sHtml += '<div class="flag-meta-row"><span>🏷️ ' + esc(flagSourceShortText(it.ship)) + '</span>';
+      if(qFlag === "unknown" && it.ship.flagGuess === "vn"){
+        sHtml += '<button type="button" class="flag-hint-btn" data-action="set-ship-flag" data-idx="' + sIdx + '" data-flag="vn">💡 Gợi ý: Tàu Việt? (Chạm xác nhận)</button>';
+      }
+      sHtml += '</div>';
 
       // Bộ chỉnh đơn giá 1 chạm: −5k | Giá | +5k
       sHtml += '<div class="q-stepper">';
@@ -6431,7 +6870,18 @@ textarea{min-height:92px;resize:vertical}
   function renderSettings(){
     var c = state.config;
     document.getElementById("cfgTideUrl").value = c.tideUrl || DEFAULT_TIDE_URL;
+    var sfUrlEl = document.getElementById("cfgShipFlagsUrl");
+    if(sfUrlEl) sfUrlEl.value = c.shipFlagsUrl || DEFAULT_SHIP_FLAGS_URL;
     document.getElementById("cfgOtaUrl").value = c.otaUrl || DEFAULT_OTA_URL;
+    var abfEl = document.getElementById("cfgAutoBorderForeign");
+    if(abfEl) abfEl.checked = c.autoBorderForeign !== false;
+    var sfStEl = document.getElementById("shipFlagsStatusText");
+    if(sfStEl){
+      var ghCnt = Object.keys(shipFlagsData.ships || {}).length;
+      var imoCnt = Object.keys(shipFlagsData.imos || {}).length;
+      var usrCnt = Object.keys(userShipFlags || {}).length;
+      sfStEl.textContent = "✓ Kho GitHub: " + Math.max(ghCnt, imoCnt) + " tàu (cập nhật: " + (shipFlagsData.updated_at || "Offline") + ") • Tự học trên máy: " + usrCnt + " tàu";
+    }
     document.getElementById("cfgCap").value = c.cap;
     document.getElementById("cfgSpeed").value = c.speed;
     document.getElementById("cfgPumpRate").value = c.pumpRate;
@@ -6650,7 +7100,7 @@ textarea{min-height:92px;resize:vertical}
     }
     else if(act === "add-ship"){
       var newId = "s_" + Date.now();
-      state.ships.push({ id:newId, name:"Tàu "+(state.ships.length+1), vol:80, portId:"unknown", portRaw:"", portUnmatched:true, date:state.depDate, note:"", etd:"", urgent:false, timePref:"", done:false });
+      state.ships.push({ id:newId, name:"Tàu "+(state.ships.length+1), vol:80, portId:"unknown", portRaw:"", portUnmatched:true, date:state.depDate, note:"", etd:"", urgent:false, timePref:"", flagType:"unknown", flagSource:"", flagCountry:"", flagGuess:"", done:false });
       state.expandedShipId = newId;
       saveState(); renderAll();
     }
@@ -6696,6 +7146,7 @@ textarea{min-height:92px;resize:vertical}
         q.customPortFee = null;
         q.customBorderFee = null;
         q.customPaperFee = null;
+        applyFlagBorderRule(s, true);
       });
       saveState(); renderQuote(); renderSchedule();
       showToast("✨ Đã áp đơn giá chuẩn 100mt + hệ số sản lượng");
@@ -6783,12 +7234,31 @@ textarea{min-height:92px;resize:vertical}
       state.tideInspectMin = null;
       updateMainTideInspectOverlay();
     }
+    else if(act === "set-ship-flag" && !isNaN(idx)){
+      setShipFlagByUser(idx, actEl.getAttribute("data-flag") || "unknown");
+    }
+    else if(act === "sync-ship-flags"){
+      var sfInSync = document.getElementById("cfgShipFlagsUrl");
+      if(sfInSync && sfInSync.value.trim()){
+        state.config.shipFlagsUrl = sfInSync.value.trim();
+        saveState();
+      }
+      syncShipFlagsFromGitHub(false);
+    }
+    else if(act === "export-ship-flags"){
+      copyText(buildExportShipFlagsJson(), "✓ Đã copy ship_flags.json — dán lên GitHub để lưu chung");
+    }
     else if(act === "sync-tide") syncTideFromGitHub(false);
     else if(act === "check-ota") checkOTA(false);
     else if(act === "apply-ota") applyOTA();
     else if(act === "save-settings"){
       state.config.tideUrl = document.getElementById("cfgTideUrl").value.trim() || DEFAULT_TIDE_URL;
+      var sfIn = document.getElementById("cfgShipFlagsUrl");
+      var prevSfUrl = state.config.shipFlagsUrl || DEFAULT_SHIP_FLAGS_URL;
+      state.config.shipFlagsUrl = (sfIn && sfIn.value.trim()) ? sfIn.value.trim() : DEFAULT_SHIP_FLAGS_URL;
       state.config.otaUrl = document.getElementById("cfgOtaUrl").value.trim() || DEFAULT_OTA_URL;
+      var abfIn = document.getElementById("cfgAutoBorderForeign");
+      state.config.autoBorderForeign = abfIn ? !!abfIn.checked : true;
       state.config.cap = Number(document.getElementById("cfgCap").value) || 330;
       state.config.speed = Number(document.getElementById("cfgSpeed").value) || 10;
       state.config.pumpRate = Number(document.getElementById("cfgPumpRate").value) || 60;
@@ -6825,6 +7295,7 @@ textarea{min-height:92px;resize:vertical}
       state.config.defBorderFee = Number(document.getElementById("cfgDefBorderFee").value) || 300000;
       state.config.defPaperFee = Number(document.getElementById("cfgDefPaperFee").value) || 200000;
       lastParetoKey = ""; saveState(); renderAll(); showToast("✓ Đã lưu định mức & bảng giá");
+      if(state.config.shipFlagsUrl !== prevSfUrl) syncShipFlagsFromGitHub(true);
     }
     else if(act === "reset-app"){
       try { localStorage.removeItem(STORAGE_KEY); } catch(err){}
@@ -6916,7 +7387,7 @@ textarea{min-height:92px;resize:vertical}
       } else {
         q[qf] = rawVal === "" ? null : (Number(rawVal) || 0);
         if(qf === "customPortFee" && q[qf] !== null) q.hasPortFee = true;
-        if(qf === "customBorderFee" && q[qf] !== null) q.hasBorderFee = true;
+        if(qf === "customBorderFee" && q[qf] !== null){ q.hasBorderFee = true; q.borderManual = true; }
         if(qf === "customPaperFee" && q[qf] !== null) q.hasPaperFee = true;
       }
       saveState();
@@ -6955,11 +7426,16 @@ textarea{min-height:92px;resize:vertical}
     if(qc && !isNaN(idx) && state.ships[idx]){
       var q = ensureShipQuote(state.ships[idx]);
       q[qc] = !!e.target.checked;
+      if(qc === "hasBorderFee") q.borderManual = true;
       saveState(); renderQuote(); renderSchedule(); return;
     }
     var f = e.target.getAttribute("data-field");
     if(f && !isNaN(idx) && state.ships[idx]){
       state.ships[idx][f] = f === "vol" ? (Number(e.target.value)||0) : e.target.value;
+      if(f === "name" || f === "note"){
+        resolveShipFlag(state.ships[idx], f === "note");
+        applyFlagBorderRule(state.ships[idx], false);
+      }
       saveState(); renderAI(); renderQuote(); renderSchedule();
     }
   });
@@ -6969,6 +7445,8 @@ textarea{min-height:92px;resize:vertical}
   /* ===== KHỞI ĐỘNG AN TOÀN ===== */
   loadState();
   loadTideCache();
+  loadShipFlagsCache();
+  refreshAllShipFlags(true);
   renderAll();
   var lastClockMinKey = "";
   setInterval(function(){
@@ -6983,6 +7461,7 @@ textarea{min-height:92px;resize:vertical}
     }
   }, 15000);
   syncTideFromGitHub(true);
+  syncShipFlagsFromGitHub(true);
   checkOTA(true);
 
   if("serviceWorker" in navigator){
