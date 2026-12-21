@@ -1,5 +1,5 @@
 {
-  "version": "5.6.6",
-  "build": 566,
-  "notes": "Tích hợp đồng bộ quốc tịch tàu (Tàu Việt / Tàu nước ngoài / Chưa rõ) trực tiếp từ kho GitHub (ship_flags.json hoặc JSON lịch tàu Cảng vụ có cột flag/quoc_tich/mmsi/imo), kết hợp bộ nhớ tự học trên máy, nút chọn 1 chạm ở Lịch Cấp & Báo Giá, nút Copy ship_flags.json để đẩy ngược lên GitHub, và tùy chọn tự tick Biên phòng chỉ cho tàu nước ngoài đã xác nhận."
+  "version": "5.6.7",
+  "build": 567,
+  "notes": "Sửa lỗi ký tự regex (\\b) khi nhận diện từ khóa ghi chú 'foreign', 'flag vn/pan' và mã IMO 7 số trong tên/ghi chú tàu."
 }

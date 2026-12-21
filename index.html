@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AI Điều Độ & Báo Giá Sà Lan v5.6.6</title>
+<title>AI Điều Độ & Báo Giá Sà Lan v5.6.7</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
@@ -847,7 +847,7 @@ textarea{min-height:92px;resize:vertical}
 <body>
 
 <header class="app-header">
-  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.6.6</span></div>
+  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.6.7</span></div>
   <div class="header-pills">
     <div id="liveClock" class="clock-pill">--/-- • --:--</div>
     <div id="tideSyncBadge" class="status-pill">• v7.1.2</div>
@@ -923,7 +923,7 @@ textarea{min-height:92px;resize:vertical}
     <div class="card" id="aiDispatchCard">
       <div class="card-head">
         <span class="card-title">3. AI Điều độ tối ưu</span>
-        <span class="badge badge-purple">AI v5.6.6</span>
+        <span class="badge badge-purple">AI v5.6.7</span>
       </div>
       <div class="ai-subtabs" role="tablist">
         <button type="button" class="ai-subtab-btn active" data-action="ai-subtab" data-sub="analysis">🧠 Phân tích</button>
@@ -1181,10 +1181,10 @@ textarea{min-height:92px;resize:vertical}
       <button type="button" class="acc-head" data-action="toggle-acc" data-acc="ota">
         <div class="acc-title-wrap">
           <span class="acc-title">☁️ GitHub Thủy Triều, Quốc Tịch Tàu &amp; OTA</span>
-          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.6.6</span>
+          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.6.7</span>
         </div>
         <div class="acc-right">
-          <span class="badge badge-green">v5.6.6</span>
+          <span class="badge badge-green">v5.6.7</span>
           <span class="acc-arrow">▾</span>
         </div>
       </button>
@@ -1244,8 +1244,8 @@ textarea{min-height:92px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "5.6.6";
-  var APP_BUILD = 566;
+  var APP_VERSION = "5.6.7";
+  var APP_BUILD = 567;
   var STORAGE_KEY = "barge_ai_v380_state";
   var TIDE_CACHE_KEY = "barge_ai_v380_tide_cache";
   var SHIP_FLAGS_CACHE_KEY = "barge_ai_v380_ship_flags_cache";
@@ -1986,10 +1986,10 @@ textarea{min-height:92px;resize:vertical}
   function detectFlagFromNoteText(note){
     var n = stripAccent(note || "");
     if(!n) return null;
-    if(/(?:tau\s*ngoai|nuoc\s*ngoai|quoc\s*te|foreign|xuat\s*canh|nhap\s*canh|co\s*(?:panama|singapore|liberia|marshall|hong\s*kong|trung\s*quoc|han\s*quoc|nhat\s*ban|malaysia|thai\s*lan|indonesia|cyprus|malta|belize|bahamas)|flag\s*(?:pan|sgp|lbr|mhl|hkg|chn|kor|jpn))/.test(n)){
+    if(/(?:tau\s*ngoai|nuoc\s*ngoai|quoc\s*te|\bforeign\b|xuat\s*canh|nhap\s*canh|co\s*(?:panama|singapore|liberia|marshall|hong\s*kong|trung\s*quoc|han\s*quoc|nhat\s*ban|malaysia|thai\s*lan|indonesia|cyprus|malta|belize|bahamas)|\bflag\s*(?:pan|sgp|lbr|mhl|hkg|chn|kor|jpn)\b)/.test(n)){
       return { flagType: "foreign", flagCountry: "" };
     }
-    if(/(?:tau\s*viet|noi\s*dia|co\s*vn|co\s*viet\s*nam|flag\s*(?:vn|vnm))/.test(n)){
+    if(/(?:tau\s*viet|noi\s*dia|co\s*vn|co\s*viet\s*nam|\bflag\s*(?:vn|vnm)\b)/.test(n)){
       return { flagType: "vn", flagCountry: "VN" };
     }
     return null;
@@ -2013,7 +2013,7 @@ textarea{min-height:92px;resize:vertical}
   }
 
   function extractImoFromText(text){
-    var m = String(text || "").match(/imo\s*[:#\-]?\s*(\d{7})/i);
+    var m = String(text || "").match(/\bimo\s*[:#\-]?\s*(\d{7})\b/i);
     return m ? m[1] : "";
   }
 
