@@ -1889,7 +1889,7 @@ textarea{min-height:92px;resize:vertical}
     } else {
       var volPos = cleanLine.search(volUnitRegex);
       if(volPos === -1) volPos = cleanLine.search(volDashRegex);
-      var leftPart = cleanLine.slice(0, volPos).trim();
+      var leftPart = cleanLine.slice(0, volPos).replace(/[\s\-–|\/]+$/, "").trim();
       var rightPart = cleanLine.slice(volPos + vm[0].length).trim();
       var segs = leftPart.split(/\s*[-–|]\s*|\s+\/\s+/).map(function(p){ return p.trim(); }).filter(Boolean);
       name = cleanShipNameStrict(segs[0] || "");
