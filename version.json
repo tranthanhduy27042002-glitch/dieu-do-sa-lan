@@ -1,5 +1,5 @@
 {
-  "version": "5.6.9",
-  "build": 569,
-  "notes": "Ẩn hiển thị mức ga (~3,0 ga) trong lịch trình và tóm tắt, định vị lại Cảng Rau Quả chung cụm với Cảng Lotus (K16–K18) tại 13.6km, và đồng bộ màu ô chú thích biểu đồ triều theo đúng màu từng đoạn khi chạm soi."
+  "version": "5.7.0",
+  "build": 570,
+  "notes": "Bỏ bước đậu chờ thừa tại mạn tàu sau khi tháo dây: tách khỏi tàu đi ngay ra Mũi Đèn Đỏ / Phao Đường Thủy đậu chờ đón Nước Lớn vào Cảng Rau Quả (hoặc tàu kế tiếp), đồng thời sửa hiển thị đúng thời lượng chạy của chặng [B→C]."
 }

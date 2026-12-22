@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b1120">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AI Điều Độ & Báo Giá Sà Lan v5.6.9</title>
+<title>AI Điều Độ & Báo Giá Sà Lan v5.7.0</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
@@ -866,7 +866,7 @@ textarea{min-height:92px;resize:vertical}
 <body>
 
 <header class="app-header">
-  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.6.9</span></div>
+  <div class="brand">⚓ Điều Độ Sà Lan <span class="ver-tag">v5.7.0</span></div>
   <div class="header-pills">
     <div id="liveClock" class="clock-pill">--/-- • --:--</div>
     <div id="tideSyncBadge" class="status-pill">• v7.1.2</div>
@@ -942,7 +942,7 @@ textarea{min-height:92px;resize:vertical}
     <div class="card" id="aiDispatchCard">
       <div class="card-head">
         <span class="card-title">3. AI Điều độ tối ưu</span>
-        <span class="badge badge-purple">AI v5.6.9</span>
+        <span class="badge badge-purple">AI v5.7.0</span>
       </div>
       <div class="ai-subtabs" role="tablist">
         <button type="button" class="ai-subtab-btn active" data-action="ai-subtab" data-sub="analysis">🧠 Phân tích</button>
@@ -1207,10 +1207,10 @@ textarea{min-height:92px;resize:vertical}
       <button type="button" class="acc-head" data-action="toggle-acc" data-acc="ota">
         <div class="acc-title-wrap">
           <span class="acc-title">☁️ GitHub Thủy Triều, Quốc Tịch Tàu &amp; OTA</span>
-          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.6.9</span>
+          <span class="acc-sub" id="accSubOta">by ThanhDuy2k2 • v5.7.0</span>
         </div>
         <div class="acc-right">
-          <span class="badge badge-green">v5.6.9</span>
+          <span class="badge badge-green">v5.7.0</span>
           <span class="acc-arrow">▾</span>
         </div>
       </button>
@@ -1270,8 +1270,8 @@ textarea{min-height:92px;resize:vertical}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "5.6.9";
-  var APP_BUILD = 569;
+  var APP_VERSION = "5.7.0";
+  var APP_BUILD = 570;
   var STORAGE_KEY = "barge_ai_v380_state";
   var TIDE_CACHE_KEY = "barge_ai_v380_tide_cache";
   var SHIP_FLAGS_CACHE_KEY = "barge_ai_v380_ship_flags_cache";
@@ -3192,19 +3192,21 @@ textarea{min-height:92px;resize:vertical}
     }
     // 2. Nếu ngược nước / ròng mạnh / phải neo chờ giữa sông HOẶC nước đang đứng/yếu mà đợi ngắn bắt được NƯỚC MẠNH
     else if(allowTideWait && travel.dist >= 2){
+      var atHomeDock = (fromPort && fromPort.id === PORTS[0].id);
+      var segAAlreadyClear = !!(travel.isTwoTide && travel.segA && travel.segA.againstDist < 1.0 && travel.segA.strongAgainstDist < 0.8);
       var hasAgainst = (travel.strongAgainstDist >= 0.8 || travel.againstDist >= 1.0 || (travel.segA && travel.segA.againstDist >= 1.0));
-      var hasLongMidWait = (travel.midWaitMin >= 45);
-      var isWeakOrSlack = (!hasAgainst && !hasLongMidWait && !isUrgent && travel.dist >= 4 && (travel.avgSigned < 16 || travel.strongFavDist < travel.dist * 0.35));
+      // Khi vừa bơm xong tại tàu khách (!atHomeDock) và chặng A->B đã thuận, TÁCH KHỎI TÀU NGAY để ra Phao Đường Thủy / ngã ba đậu chờ thay vì nán lại mạn tàu!
+      var hasLongMidWait = (atHomeDock && travel.midWaitMin >= 45);
+      var isWeakOrSlack = (atHomeDock && !hasAgainst && !hasLongMidWait && !isUrgent && travel.dist >= 4 && (travel.avgSigned < 16 || travel.strongFavDist < travel.dist * 0.35));
 
-      if(hasAgainst || hasLongMidWait || (preferStrongRide && isWeakOrSlack)){
+      if((hasAgainst && !(segAAlreadyClear && !atHomeDock)) || hasLongMidWait || (preferStrongRide && isWeakOrSlack)){
         var hasStrongA = (travel.strongAgainstDist >= 0.8) || (travel.segA && travel.segA.strongAgainstDist >= 0.8);
         var enforceDeadA = (cons.deadline !== null) && (isUrgent || (curMin + travel.runMin) < cons.deadline);
         var maxWaitA = (hasAgainst || hasLongMidWait)
           ? ((isUrgent && cons.deadline === null) ? (hasStrongA ? 90 : 30) : 360)
           : 120;
-        var atHomeDock = (fromPort && fromPort.id === PORTS[0].id);
-        var midWaitWeight = atHomeDock ? 0.38 : 0.34;
-        var waitAWeight = atHomeDock ? 0.28 : 0.31;
+        var midWaitWeight = atHomeDock ? 0.38 : 0.12;
+        var waitAWeight = atHomeDock ? 0.28 : 0.65;
         var basePenA = travel.strongAgainstDist * 450 + travel.againstDist * 105 + travel.fuelRun * 24 - travel.strongFavDist * 16 + travel.midWaitMin * midWaitWeight;
         var bestWA = 0, bestTrA = travel, bestGainA = 0;
 
@@ -3334,11 +3336,13 @@ textarea{min-height:92px;resize:vertical}
       };
     }
 
-    // 2 con nước ngược chiều (VD: từ Đồng Nai -> Mũi Đèn Đỏ [Nước Ròng] -> Cảng Rau Quả [Nước Lớn])
+    // 2 con nước ngược chiều (VD: từ tàu ở SGPT/Đồng Nai -> tách tàu ra Mũi Đèn Đỏ / Phao Đường Thủy [Nước Ròng] đợi luôn -> đón Nước Lớn vào Cảng Rau Quả)
+    var atHomeA = (fromPort && fromPort.id === PORTS[0].id);
     var bestPair = null;
     for(var wA = 0; wA <= 720; wA += 15){
       var rA = simulateSingleSegment(segs[0], depDate, curMin + wA);
-      if(rA.againstDist > 0 || rA.strongAgainstDist > 0 || rA.avgSigned < 6) continue;
+      var minRateA = (!atHomeA && wA === 0) ? 0 : 6;
+      if(rA.againstDist > 0 || rA.strongAgainstDist > 0 || rA.avgSigned < minRateA) continue;
       var arrB = rA.arriveMin;
       var foundB = null, foundWB = 0;
       for(var wB = 0; wB <= 720; wB += 15){
@@ -3356,12 +3360,16 @@ textarea{min-height:92px;resize:vertical}
         }
       }
       if(!foundB) continue;
+      // Bơm xong tại tàu khách (!atHomeA): TÁCH KHỎI TÀU NGAY (wA sớm nhất, ưu tiên wA=0) ra điểm B (Phao Đường Thủy / Mũi Đèn Đỏ) đậu chờ nước lớn!
+      if(!atHomeA){
+        bestPair = { wA: wA, wB: foundWB, rA: rA, rB: foundB, score: 0 };
+        break;
+      }
       var finishMin = foundB.arriveMin;
       var pairScore = finishMin + foundWB * 0.15 - (rA.strongFavDist + foundB.strongFavDist) * 2;
       if(!bestPair || pairScore < bestPair.score){
         bestPair = { wA: wA, wB: foundWB, rA: rA, rB: foundB, score: pairScore };
       }
-      // Đã có phương án đi ngay khớp giao triều (wB === 0) thì dừng sớm
       if(foundWB === 0 && wA <= 240) break;
     }
 
@@ -5818,8 +5826,9 @@ textarea{min-height:92px;resize:vertical}
             anHtml += '<div class="tl-sub">' + esc(rlD.midWait.reason) + '</div></div>';
           }
 
+          var dActSegB = rlD.isStandby ? ('Vào Rau Quả ' + fmtDur(rlD.segB.runMin)) : ('Về bến ' + fmtDur(rlD.segB.runMin));
           anHtml += '<div class="tl-step ' + rSegBCls + '"><span class="tl-dot"></span>';
-          anHtml += '<div class="tl-time"><span>' + (rlD.isStandby ? '⚓ ' : '↩️ ') + rlD.segB.departStr + ' → ' + rlD.segB.arriveStr + ' • [B→C]</span><span>' + dActD + '</span></div>';
+          anHtml += '<div class="tl-time"><span>' + (rlD.isStandby ? '⚓ ' : '↩️ ') + rlD.segB.departStr + ' → ' + rlD.segB.arriveStr + ' • [B→C]</span><span>' + dActSegB + '</span></div>';
           anHtml += '<div class="tl-desc">Từ <strong>' + esc(rlD.segB.fromLabel) + '</strong> → <strong>' + dArrD + '</strong> (' + rlD.segB.dist + ' km • ' + rlD.segB.avgSpeed + ' km/h)</div>';
           anHtml += '<div class="tl-sub">🌊 ' + esc(rlD.segB.tideLabel) + ' • ' + rlD.segB.fuelPerKm.toFixed(2).replace('.',',') + 'L/km • Dầu ~' + rlD.segB.fuelRun.toFixed(1) + 'L</div></div>';
         } else {
