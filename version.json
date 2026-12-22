@@ -1,5 +1,5 @@
 {
-  "version": "5.6.8",
-  "build": 568,
-  "notes": "Cập nhật nhận diện cảng SGPT = Cảng Sài Gòn Petro (6.4km, tự nhận diện lại các tàu cũ), bỏ toàn bộ ô tick ở phần Định giá nhanh từng tàu và chuyển sang cơ chế tự động tính tiền Biên phòng (theo Tàu Việt / Nước ngoài) và phí Cảng (theo vị trí cảng)."
+  "version": "5.6.9",
+  "build": 569,
+  "notes": "Ẩn hiển thị mức ga (~3,0 ga) trong lịch trình và tóm tắt, định vị lại Cảng Rau Quả chung cụm với Cảng Lotus (K16–K18) tại 13.6km, và đồng bộ màu ô chú thích biểu đồ triều theo đúng màu từng đoạn khi chạm soi."
 }
